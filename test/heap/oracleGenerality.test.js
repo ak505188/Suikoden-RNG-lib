@@ -37,7 +37,7 @@ const ORACLES = [
     timed: true,
     rounds: 2,
     casts: [1, 2],
-    gap: { free: 0, menu: 550 },
+    gap: { free: 0, menu: 470 },
   },
   {
     name: 'kobold2',
@@ -45,7 +45,7 @@ const ORACLES = [
     dir: 'oracle_kobold2',
     enemies: [ENEMY_KEYS.KOBOLD_BOW, ENEMY_KEYS.KOBOLD_BOW],
     index: 0,
-    gap: { free: 0, menu: 300 },
+    gap: { free: 0, menu: 210 },
   },
   {
     name: 'banshee',
@@ -54,7 +54,7 @@ const ORACLES = [
     enemies: [ENEMY_KEYS.BANSHEE],
     index: 0,
     timed: true,
-    gap: { free: 1, menu: 2350 },
+    gap: { free: 1, menu: 2150 },
   },
   {
     name: 'wyvern',
@@ -63,7 +63,7 @@ const ORACLES = [
     enemies: [ENEMY_KEYS.WYVERN],
     index: 1,
     timed: true,
-    gap: { free: 0, menu: 1050 },
+    gap: { free: 0, menu: 940 },
   },
   // the fast party (L-fire: McDohl and Luc act before the monsters): the same fights
   {
@@ -73,7 +73,7 @@ const ORACLES = [
     enemies: [ENEMY_KEYS.KOBOLD_BOW, ENEMY_KEYS.KOBOLD_BOW],
     fast: true,
     index: 0,
-    gap: { free: 0, menu: 300 },
+    gap: { free: 0, menu: 210 },
   },
   {
     name: 'banshee',
@@ -84,7 +84,7 @@ const ORACLES = [
     timed: true,
     fast: true,
     index: 0,
-    gap: { free: 1, menu: 2350 },
+    gap: { free: 1, menu: 2230 },
   },
   {
     name: 'wyvern',
@@ -95,7 +95,7 @@ const ORACLES = [
     timed: true,
     fast: true,
     index: 1,
-    gap: { free: 0, menu: 1050 },
+    gap: { free: 0, menu: 940 },
   },
   // Dwarf Lv21 (ASK 36 part 4): an Attack-only monster of another family (a hit builds the generic spark only, a miss nothing)
   {
@@ -105,7 +105,7 @@ const ORACLES = [
     enemies: [ENEMY_KEYS.DWARF],
     fast: true,
     index: 0,
-    gap: { free: 0, menu: 150 },
+    gap: { free: 0, menu: 70 },
   },
   {
     name: 'dwarf',
@@ -113,7 +113,7 @@ const ORACLES = [
     dir: 'oracle_dwarf_slow',
     enemies: [ENEMY_KEYS.DWARF],
     index: 0,
-    gap: { free: 0, menu: 150 },
+    gap: { free: 0, menu: 70 },
   },
   // Viperman Lv30 + Delf Lv25 (ASK 38): a mixed group whose two Attacks run concurrently; Delf dies in a later round, so two rounds
   {
@@ -124,7 +124,7 @@ const ORACLES = [
     index: 0,
     rounds: 2,
     casts: [1],
-    gap: { free: 20, menu: 600 },
+    gap: { free: 20, menu: 480 },
   },
   {
     name: 'viperman_delf',
@@ -135,7 +135,7 @@ const ORACLES = [
     index: 0,
     rounds: 2,
     casts: [1],
-    gap: { free: 20, menu: 600 },
+    gap: { free: 20, menu: 480 },
   },
   // Devil Armor Lv27 (ASK 36 part 4): the Multi-hit on three members every round
   {
@@ -145,7 +145,7 @@ const ORACLES = [
     enemies: [ENEMY_KEYS.DEVIL_ARMOR],
     index: 1,
     casts: [1, 2, 3],
-    gap: { free: 80, menu: 1150 },
+    gap: { free: 80, menu: 1050 },
   },
   {
     name: 'devil_armor',
@@ -155,7 +155,7 @@ const ORACLES = [
     fast: true,
     index: 1,
     casts: [1, 2, 3],
-    gap: { free: 80, menu: 1150 },
+    gap: { free: 80, menu: 1050 },
   },
 ];
 const run = /** @type {any} */ (Rounds).runs.find(

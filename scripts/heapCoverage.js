@@ -7,6 +7,7 @@
 //   1  events only: ENEMY_MOVE_EVENTS has its moves (or the family's), no words
 //   0  nothing: a fight with this enemy leaves the model's words unknown (its casts are flagged uncertain by `uncertainCasts`)
 import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { ENEMIES } from '../lib/Game/Bestiary/Enemies.js';
 import { AREAS } from '../lib/Game/Bestiary/Areas.js';
 import { ENEMY_MOVES, ENEMY_AI } from '../lib/Game/Battle/EnemyAI.js';
@@ -48,7 +49,7 @@ function level(key) {
   return 0;
 }
 
-const rows = Object.keys(ENEMIES).map((key) => {
+export const rows = Object.keys(ENEMIES).map((key) => {
   const moves = Object.keys(ENEMY_MOVES).filter((m) => m === key || m.startsWith(`${key}_`));
   return {
     key,
@@ -122,5 +123,7 @@ const lines = [
     ),
   '',
 ];
-fs.writeFileSync(new URL('../lib/Game/Heap/COVERAGE.md', import.meta.url), lines.join('\n'));
-console.log(lines.slice(0, 8).join('\n'));
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  fs.writeFileSync(new URL('../lib/Game/Heap/COVERAGE.md', import.meta.url), lines.join('\n'));
+  console.log(lines.slice(0, 8).join('\n'));
+}

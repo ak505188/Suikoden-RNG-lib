@@ -115,6 +115,28 @@ const ORACLES = [
     index: 0,
     gap: { free: 0, menu: 3000 },
   },
+  // Viperman Lv30 + Delf Lv25 (ASK 38): a mixed group whose two Attacks run concurrently; Delf dies in a later round, so two rounds
+  {
+    name: 'viperman_delf',
+    label: 'Viperman and Delf',
+    dir: 'oracle_viperman_delf_slow',
+    enemies: [ENEMY_KEYS.VIPERMAN, ENEMY_KEYS.DELF],
+    index: 0,
+    rounds: 2,
+    casts: [1],
+    gap: { free: 20, menu: 2000 },
+  },
+  {
+    name: 'viperman_delf',
+    label: 'Viperman and Delf, fast party',
+    dir: 'oracle_viperman_delf_fast',
+    enemies: [ENEMY_KEYS.VIPERMAN, ENEMY_KEYS.DELF],
+    fast: true,
+    index: 0,
+    rounds: 2,
+    casts: [1],
+    gap: { free: 20, menu: 2000 },
+  },
   // Devil Armor Lv27 (ASK 36 part 4): the Multi-hit on three members every round
   {
     name: 'devil_armor',

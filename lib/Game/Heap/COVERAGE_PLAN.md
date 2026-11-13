@@ -28,6 +28,14 @@ Move families (the classification decides how many recordings are really needed)
 5. **Verification and ratchet** (this repo): the generic oracle test runs every manifest entry; a coverage test fails if an enemy's level drops or a verified package gains a wrong word. An enemy without events leaves its words unknown (`uncertainCasts` > 0), so partial coverage is honest.
 6. **Code-modelled families** (this repo + agent decode): each new Special family (the 57 custom moves cluster into a few builders) gets a decode request like ASK 36 / 41 / 45 and a model; the ring family (Siren, Banshee) and the wrapper-object family (Clay Doll, Kobold mage, Crystal Core) exist.
 
+## State of the tooling (2026-11-13)
+
+- `scripts/heapCoverage.js` -> `COVERAGE.md`; `test/heap/coverage.test.js` ratchets every enemy's level (`scripts/updateCoverageBaseline.js` after it grows).
+- `scripts/generateMoveEvents.js` (from the agent's `ask47_<enemy>.json`, with `enemy_keys`, move names, slots and per-round variants) -> `GeneratedMoveEvents.js`; `GeneratedMoves.js` derives the simulator's events, tick groups (per First / Fast timing variant) and late frees; `EnemyMoveEvents.js` fills only the enemies without a hand-written entry. `test/heap/generatedMoveEvents.test.js` shows the derivation equals the hand-written tables for Banshee, Clay Doll, Devil Armor and Wyvern.
+- `scripts/generateMoveWords.js` (word tables, from `ask45_<enemy>_words_v10.json`; its enemy / move mapping is still a hand table: next to automate with the extractor's names).
+- `scripts/importOracle.js` registers a package (`oracles.json`) for the generic oracle test.
+- Missing: group splits by monster (the extractor gives `slot`; a multi-slot group needs the ASK 38 style split), hit / miss labels, and the Special families' code models.
+
 ## Estimates (rough)
 
 - Default-AI generic Attack enemies (68): after 6-8 signature oracles, a 1-seed check each; mostly machine time, little decoding.

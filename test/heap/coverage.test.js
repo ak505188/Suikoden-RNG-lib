@@ -9,7 +9,10 @@ import { rows } from '../../scripts/heapCoverage.js';
  */
 const baseline = /** @type {Record<string, number>} */ (
   JSON.parse(
-    fs.readFileSync(new URL('../fixtures/heap/tables/coverage_baseline.json', import.meta.url), 'utf8'),
+    fs.readFileSync(
+      new URL('../fixtures/heap/tables/coverage_baseline.json', import.meta.url),
+      'utf8',
+    ),
   )
 );
 

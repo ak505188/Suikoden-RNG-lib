@@ -1,6 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert';
 import { GENERATED_MOVE_EVENTS } from '../../lib/Game/Heap/GeneratedMoveEvents.js';
+import { deriveMoveTables } from '../../lib/Game/Heap/GeneratedMoves.js';
 import { ENEMY_MOVE_EVENTS, ENEMY_MOVE_EVENT_TICKS } from '../../lib/Game/Heap/EnemyMoveEvents.js';
 
 /**
@@ -52,5 +53,23 @@ describe('generated move events equal the hand-written ones', () => {
         );
       });
     }
+  }
+});
+
+describe('the derived move tables (GeneratedMoves.js) equal the hand-written ones where both exist', () => {
+  const derived = deriveMoveTables();
+  for (const key of ['BANSHEE', 'DEVIL_ARMOR', 'WYVERN', 'CLAY_DOLL']) {
+    it(`${key}: the events of every move, the tick groups of every timing variant the hand-written table has`, () => {
+      for (const [name, events] of Object.entries(derived.events[key] ?? {}))
+        assert.deepStrictEqual(events, ENEMY_MOVE_EVENTS[key]?.[name], `${key}.${name} events`);
+      let compared = 0;
+      for (const [timing, groups] of Object.entries(derived.ticks[key] ?? {})) {
+        const hand = ENEMY_MOVE_EVENT_TICKS[key]?.[timing];
+        if (!hand) continue;
+        assert.deepStrictEqual(merged(groups), merged(hand), `${key}.${timing} ticks`);
+        compared++;
+      }
+      assert.ok(compared > 0);
+    });
   }
 });

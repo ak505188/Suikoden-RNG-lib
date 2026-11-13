@@ -265,11 +265,17 @@ for (const oracle of ORACLES) {
     }
     for (let r = 1; r <= before + 1; r++) {
       round.n = r;
-      for (const c of battle.party.combatants.slice(0, 6)) {
+      const casters = new Set([
+        3,
+        ...Object.keys(CASTS[spell].acts).map(Number),
+        ...Object.keys(CASTS[spell].runes).map(Number),
+      ]);
+      battle.party.combatants.slice(0, 6).forEach((c, i) => {
         if (c.HP > 0) c.HP = c.stats.HP - 1;
-        // (the recording's caster is never silenced: the monsters' status rolls of the earlier rounds may land, the harness casts anyway)
-        if (r === before + 1) c.status[STATUS.SILENCE] = false;
-      }
+        // (the recording's casters are never silenced: the monsters' status rolls of the earlier rounds may land on them, the harness casts anyway;
+        // the other members keep their status, so no second icon is made for them)
+        if (r === before + 1 && casters.has(i)) c.status[STATUS.SILENCE] = false;
+      });
       const actions = Array(6).fill(defend);
       if (r === before + 1) {
         on = true;

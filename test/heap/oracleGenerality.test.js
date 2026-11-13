@@ -37,7 +37,7 @@ const ORACLES = [
     timed: true,
     rounds: 2,
     casts: [1, 2],
-    gap: { free: 0, menu: 2750 },
+    gap: { free: 0, menu: 1550 },
   },
   {
     name: 'kobold2',
@@ -63,7 +63,7 @@ const ORACLES = [
     enemies: [ENEMY_KEYS.WYVERN],
     index: 1,
     timed: true,
-    gap: { free: 0, menu: 2650 },
+    gap: { free: 0, menu: 1820 },
   },
   // the fast party (L-fire: McDohl and Luc act before the monsters): the same fights
   {
@@ -95,7 +95,7 @@ const ORACLES = [
     timed: true,
     fast: true,
     index: 1,
-    gap: { free: 0, menu: 2650 },
+    gap: { free: 0, menu: 1820 },
   },
   // Dwarf Lv21 (ASK 36 part 4): an Attack-only monster of another family (a hit builds the generic spark only, a miss nothing)
   {
@@ -145,7 +145,7 @@ const ORACLES = [
     enemies: [ENEMY_KEYS.DEVIL_ARMOR],
     index: 1,
     casts: [1, 2, 3],
-    gap: { free: 80, menu: 2400 },
+    gap: { free: 80, menu: 2330 },
   },
   {
     name: 'devil_armor',
@@ -155,7 +155,7 @@ const ORACLES = [
     fast: true,
     index: 1,
     casts: [1, 2, 3],
-    gap: { free: 80, menu: 2400 },
+    gap: { free: 80, menu: 2330 },
   },
 ];
 const run = /** @type {any} */ (Rounds).runs.find(

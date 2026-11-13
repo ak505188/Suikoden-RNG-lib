@@ -112,7 +112,8 @@ describe("a party Attack that kills allocates over the last move's blocks", () =
     });
     // (the hit child ran on the effect-script engine: the words it wrote and the Special did not overwrite stay known; the rounds test above shows none is wrong)
     // (the rebuilt menu's packet buffers hold the words the menu left past its stream, which the real arenas confirm (arena diff): ~1.6k known)
-    assert.ok(known < 2000, `${known}`);
+    // (+ the rebuilt menu object's ~570 words the build writes in full: the gradients' primitives and the table of ones)
+    assert.ok(known < 2800, `${known}`);
   });
 });
 

@@ -124,7 +124,7 @@ const ORACLES = [
     index: 0,
     rounds: 2,
     casts: [1],
-    gap: { free: 20, menu: 480 },
+    gap: { free: 20, menu: 230 },
   },
   {
     name: 'viperman_delf',
@@ -135,7 +135,7 @@ const ORACLES = [
     index: 0,
     rounds: 2,
     casts: [1],
-    gap: { free: 20, menu: 480 },
+    gap: { free: 20, menu: 230 },
   },
   // Devil Armor Lv27 (ASK 36 part 4): the Multi-hit on three members every round
   {

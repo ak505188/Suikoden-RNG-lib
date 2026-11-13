@@ -42,6 +42,46 @@ for (const [file, moves] of Object.entries(MOVES)) {
     (out[enemy] ??= {})[name] = table;
   }
 }
+
+// Viperman + Delf: one combined allocation list per round (ASK 38 timing: Delf's first five triples, Viperman's 116 and five triples, Delf's other five triples, Delf's
+// spark, Viperman's spark); the 52-allocation type splits into the two monsters' own lists
+{
+  const types = JSON.parse(fs.readFileSync(`${DIR}/ask45_viperman_delf_words_v10.json`, 'utf8'));
+  const type = types.find(
+    (/** @type {{ signature_len: number, allocs: { size: number }[] }} */ t) =>
+      t.signature_len === 52 && t.allocs[15].size === 116,
+  );
+  if (type) {
+    /** @type {[number, [number, number][]][]} */
+    const viperman = [];
+    /** @type {[number, [number, number][]][]} */
+    const delf = [];
+    for (const alloc of type.allocs) {
+      const i = alloc.index;
+      /** @type {[number, number]} */
+      const where =
+        i < 15
+          ? [1, i]
+          : i < 31
+            ? [0, i - 15]
+            : i < 46
+              ? [1, i - 16]
+              : i < 49
+                ? [1, i - 16]
+                : [0, i - 49 + 16];
+      const words = alloc.words
+        .filter(
+          (/** @type {[number, string, string | null]} */ w) => KEEP.test(w[1]) && w[2] !== null,
+        )
+        .map((/** @type {[number, string, string]} */ w) => [w[0], parseInt(w[2], 16) >>> 0]);
+      if (words.length) (where[0] ? delf : viperman).push([where[1], words]);
+    }
+    out.VIPERMAN = { Attack: viperman };
+    out.DELF = Object.fromEntries(
+      ['AttackHit', 'Attack', 'AttackC', 'AttackD'].map((name) => [name, delf]),
+    );
+  }
+}
 const body = JSON.stringify(out);
 fs.writeFileSync(
   new URL('../lib/Game/Heap/EnemyMoveWords.js', import.meta.url),

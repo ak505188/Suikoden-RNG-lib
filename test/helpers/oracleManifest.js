@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import { ENEMY_KEYS } from '../../lib/Game/Keys.js';
 
 /**
@@ -13,7 +14,7 @@ import { ENEMY_KEYS } from '../../lib/Game/Keys.js';
  *  - a Wyvern, the breath (Wind or Fire by the script's roll, the move's recorded hit frame as the battle's timing input): the layout, the HP, free memory and the menu are exact (the draw index follows the battle's ticks)
  * @type {{ name: string, label: string, dir: string, enemies: string[], timed?: boolean, fast?: boolean, index: number, rounds?: number, casts?: number[], gap: { free: number, menu: number }, }[]}
  */
-export const ORACLES = [
+const HAND_WRITTEN = [
   {
     name: 'clay_doll',
     label: 'a Clay Doll',
@@ -144,3 +145,14 @@ export const ORACLES = [
     gap: { free: 80, menu: 1050 },
   },
 ];
+
+/**
+ * The entries `scripts/importOracle.js` registered (enemies as ENEMY_KEYS names); the oracle test and the coverage report take both.
+ * @type {typeof HAND_WRITTEN}
+ */
+const IMPORTED = (() => {
+  const file = new URL('../fixtures/heap/oracles.json', import.meta.url);
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
+})();
+
+export const ORACLES = [...HAND_WRITTEN, ...IMPORTED];

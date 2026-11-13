@@ -144,7 +144,7 @@ const ORACLES = [
     dir: 'oracle_devil_armor_slow',
     enemies: [ENEMY_KEYS.DEVIL_ARMOR],
     index: 1,
-    casts: [1, 2, 3], // (not reproduced: every cast after its moves is uncertain, `CAST_UNCONFIRMED`)
+    casts: [1, 2, 3],
     gap: { free: 80, menu: 2950 },
   },
   {

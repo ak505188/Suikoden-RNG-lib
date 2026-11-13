@@ -1,0 +1,110 @@
+[
+ {
+  "name": "hell_hound",
+  "label": "a Hell Hound",
+  "dir": "oracle_hell_hound_slow",
+  "enemies": [
+   "HELL_HOUND_1"
+  ],
+  "index": 0,
+  "rounds": 3,
+  "seeds": [
+   "9e3779b1"
+  ],
+  "casts": [],
+  "gap": {
+   "free": 0,
+   "menu": 70
+  }
+ },
+ {
+  "name": "crimson_dwarf",
+  "label": "a Crimson Dwarf",
+  "dir": "oracle_crimson_dwarf_slow",
+  "enemies": [
+   "CRIMSON_DWARF"
+  ],
+  "index": 0,
+  "rounds": 3,
+  "seeds": [
+   "9e3779b1"
+  ],
+  "casts": [],
+  "gap": {
+   "free": 0,
+   "menu": 70
+  }
+ },
+ {
+  "name": "larvae",
+  "label": "a Larvae",
+  "dir": "oracle_larvae_slow",
+  "enemies": [
+   "LARVAE"
+  ],
+  "index": 0,
+  "rounds": 3,
+  "seeds": [
+   "9e3779b1"
+  ],
+  "casts": [],
+  "gap": {
+   "free": 0,
+   "menu": 70
+  }
+ },
+ {
+  "name": "orc",
+  "label": "an Orc",
+  "dir": "oracle_orc_slow",
+  "enemies": [
+   "ORC"
+  ],
+  "index": 0,
+  "rounds": 3,
+  "seeds": [
+   "9e3779b1"
+  ],
+  "casts": [],
+  "gap": {
+   "free": 0,
+   "menu": 70
+  }
+ },
+ {
+  "name": "simurgh",
+  "label": "a Simurgh",
+  "dir": "oracle_simurgh_slow",
+  "enemies": [
+   "SIMURGH"
+  ],
+  "index": 0,
+  "rounds": 3,
+  "seeds": [
+   "9e3779b1"
+  ],
+  "casts": [],
+  "gap": {
+   "free": 0,
+   "menu": 70
+  }
+ },
+ {
+  "name": "grizzly_bear",
+  "label": "a Grizzly Bear",
+  "dir": "oracle_grizzly_bear_slow",
+  "enemies": [
+   "GRIZZLY_BEAR"
+  ],
+  "index": 0,
+  "rounds": 3,
+  "seeds": [
+   "9e3779b1"
+  ],
+  "casts": [],
+  "gap": {
+   "free": 0,
+   "menu": 70
+  }
+ }
+]

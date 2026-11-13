@@ -76,7 +76,7 @@ const setRune = (/** @type {Battle} */ battle, /** @type {number} */ i, /** @typ
   );
 
 for (const oracle of ORACLES) {
-  for (const seed of ['9e3779b1', '3c6ef362', 'daa66d13']) {
+  for (const seed of oracle.seeds ?? ['9e3779b1', '3c6ef362', 'daa66d13']) {
     describe(`${oracle.label}, seed ${seed}`, () => {
       it('the recorded layout and HP, no wrong word in free memory or the menu', () => {
         const { heap, battle, rng, load, round } = start(oracle, seed);

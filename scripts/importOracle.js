@@ -1,6 +1,6 @@
-// Imports an oracle package of the Suikoden-Bizhawk-HUD recordings (enemy_profiles/vfx_effects/oracle_gen) as test fixtures and registers it in test/fixtures/heap/oracles.json,
+// Imports an oracle package of the Suikoden-Bizhawk-HUD recordings (enemy_profiles/vfx_effects/oracle_gen) as test fixtures and registers it in test/fixtures/heap/tables/oracles.json,
 // which test/helpers/oracleManifest.js appends to the hand-written entries: a new enemy then needs no test edit.
-// usage: node scripts/importOracle.js --from <oracle_gen dir> --name <package name> --enemies KEY[,KEY] --index <F1 draw index of round 1> [--label "a Dwarf"] [--timed] [--rounds N] [--casts 1,2,3]
+// usage: node scripts/importOracle.js --from <oracle_gen dir> --name <package name> --enemies KEY[,KEY] --index <F1 draw index of round 1> [--label "a Dwarf"] [--timed] [--rounds N] [--casts 1,2,3] [--seeds 9e3779b1,...]
 //                                    [--gap-free N] [--gap-menu N] [--parties slow,fast]
 // Files copied, per party (slow = L-fire-slow, fast = L-fire): <name>_<party>_<seed>_r<k>_prompt.{bin,json} into test/fixtures/heap/oracle_<name>_<slow|fast>/ (plus its hits.json when
 // --timed: <from>/<name>_<party>_hits.json), the cast files heap_after_move_words_<name>_<party>_cast_r<k>.txt into test/fixtures/heap/. Without --gap-* the gap ceilings start loose
@@ -24,7 +24,7 @@ if (!from || !name || !enemies || Number.isNaN(index)) {
   process.exit(1);
 }
 const FIXTURES = new URL('../test/fixtures/heap/', import.meta.url).pathname;
-const registry = path.join(FIXTURES, 'oracles.json');
+const registry = path.join(FIXTURES, 'tables', 'oracles.json');
 /** @type {Record<string, unknown>[]} */
 const entries = fs.existsSync(registry) ? JSON.parse(fs.readFileSync(registry, 'utf8')) : [];
 const PARTY = { slow: 'L-fire-slow', fast: 'L-fire' };
@@ -60,6 +60,7 @@ for (const party of /** @type {('slow' | 'fast')[]} */ (
     ...(party === 'fast' ? { fast: true } : {}),
     index,
     ...(arg('--rounds') ? { rounds: Number(arg('--rounds')) } : {}),
+    ...(arg('--seeds') ? { seeds: arg('--seeds')?.split(',') } : {}),
     casts: arg('--casts')?.split(',').map(Number) ?? (casts.length ? [1, 2, 3] : []),
     gap: { free: Number(arg('--gap-free') ?? 100), menu: Number(arg('--gap-menu') ?? 6000) },
   };

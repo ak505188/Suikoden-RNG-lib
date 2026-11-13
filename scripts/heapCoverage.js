@@ -62,6 +62,9 @@ export const rows = Object.keys(ENEMIES).map((key) => {
     events: Object.keys(ENEMY_MOVE_EVENTS[key] ?? {}),
     words: Object.keys(ENEMY_MOVE_WORDS[key] ?? {}),
     oracle: ORACLES.filter((o) => o.enemies.includes(key)).map((o) => (o.fast ? 'fast' : 'slow')),
+    casts:
+      ORACLES.some((o) => o.enemies.includes(key) && (o.casts?.length ?? 0) > 0) ||
+      OTHER_ORACLES.includes(key),
     level: level(key),
   };
 });
@@ -98,6 +101,7 @@ const lines = [
   '',
   `- enemies: ${rows.length} (${rows.filter((r) => r.groups > 0).length} appear in random encounters), by level: ${[3, 2, 1, 0].map((l) => `L${l} ${rows.filter((r) => r.level === l).length}`).join(', ')}`,
   `- random-encounter groups: ${total}; every enemy at level >= 1: ${nCovered}; every enemy verified (level 3): ${nFully}`,
+  `- of the verified enemies, ${rows.filter((r) => r.level === 3 && r.casts).length} also have the five spells' casts verified (the others: rounds only, layout / HP / menu / free memory)`,
   `- custom AI (scripted moves): ${rows.filter((r) => r.ai === 'custom').length} enemies; default AI (Attack only): ${rows.filter((r) => r.ai === 'default').length}`,
   '',
   '## Next recordings (the enemy whose oracle completes the most groups first)',
@@ -113,13 +117,13 @@ const lines = [
   '',
   '## Every enemy',
   '',
-  '| enemy | LVL | level | groups | AI | scripted moves | events | words | oracle |',
-  '|---|---|---|---|---|---|---|---|---|',
+  '| enemy | LVL | level | groups | AI | scripted moves | events | words | oracle | casts verified |',
+  '|---|---|---|---|---|---|---|---|---|---|',
   ...rows
     .sort((a, b) => b.level - a.level || b.groups - a.groups)
     .map(
       (r) =>
-        `| ${r.name} (${r.key}) | ${ENEMIES[/** @type {keyof typeof ENEMIES} */ (r.key)]?.LVL} | ${r.level} | ${r.groups} | ${r.ai} | ${r.moves.join(', ')} | ${r.events.join(', ')} | ${r.words.join(', ')} | ${r.oracle.join(', ')} |`,
+        `| ${r.name} (${r.key}) | ${ENEMIES[/** @type {keyof typeof ENEMIES} */ (r.key)]?.LVL} | ${r.level} | ${r.groups} | ${r.ai} | ${r.moves.join(', ')} | ${r.events.join(', ')} | ${r.words.join(', ')} | ${r.oracle.join(', ')} | ${r.casts ? 'yes' : 'no'} |`,
     ),
   '',
 ];

@@ -37,7 +37,7 @@ const ORACLES = [
     timed: true,
     rounds: 2,
     casts: [1, 2],
-    gap: { free: 0, menu: 3000 },
+    gap: { free: 0, menu: 2800 },
   },
   {
     name: 'kobold2',
@@ -54,7 +54,7 @@ const ORACLES = [
     enemies: [ENEMY_KEYS.BANSHEE],
     index: 0,
     timed: true,
-    gap: { free: 1, menu: 6000 },
+    gap: { free: 1, menu: 4100 },
   },
   {
     name: 'wyvern',
@@ -63,7 +63,7 @@ const ORACLES = [
     enemies: [ENEMY_KEYS.WYVERN],
     index: 1,
     timed: true,
-    gap: { free: 0, menu: 3000 },
+    gap: { free: 0, menu: 2700 },
   },
   // the fast party (L-fire: McDohl and Luc act before the monsters): the same fights
   {
@@ -84,7 +84,7 @@ const ORACLES = [
     timed: true,
     fast: true,
     index: 0,
-    gap: { free: 1, menu: 6000 },
+    gap: { free: 1, menu: 3600 },
   },
   {
     name: 'wyvern',
@@ -95,7 +95,7 @@ const ORACLES = [
     timed: true,
     fast: true,
     index: 1,
-    gap: { free: 0, menu: 3000 },
+    gap: { free: 0, menu: 2700 },
   },
   // Dwarf Lv21 (ASK 36 part 4): an Attack-only monster of another family (a hit builds the generic spark only, a miss nothing)
   {
@@ -105,7 +105,7 @@ const ORACLES = [
     enemies: [ENEMY_KEYS.DWARF],
     fast: true,
     index: 0,
-    gap: { free: 0, menu: 3000 },
+    gap: { free: 0, menu: 150 },
   },
   {
     name: 'dwarf',
@@ -113,7 +113,7 @@ const ORACLES = [
     dir: 'oracle_dwarf_slow',
     enemies: [ENEMY_KEYS.DWARF],
     index: 0,
-    gap: { free: 0, menu: 3000 },
+    gap: { free: 0, menu: 150 },
   },
   // Viperman Lv30 + Delf Lv25 (ASK 38): a mixed group whose two Attacks run concurrently; Delf dies in a later round, so two rounds
   {
@@ -124,7 +124,7 @@ const ORACLES = [
     index: 0,
     rounds: 2,
     casts: [1],
-    gap: { free: 20, menu: 2000 },
+    gap: { free: 20, menu: 600 },
   },
   {
     name: 'viperman_delf',
@@ -135,7 +135,7 @@ const ORACLES = [
     index: 0,
     rounds: 2,
     casts: [1],
-    gap: { free: 20, menu: 2000 },
+    gap: { free: 20, menu: 600 },
   },
   // Devil Armor Lv27 (ASK 36 part 4): the Multi-hit on three members every round
   {
@@ -145,7 +145,7 @@ const ORACLES = [
     enemies: [ENEMY_KEYS.DEVIL_ARMOR],
     index: 1,
     casts: [], // (the Devil Armor's AI waits for free members: the battle starts its move after the cast the recording started it before)
-    gap: { free: 80, menu: 3300 },
+    gap: { free: 80, menu: 2950 },
   },
   {
     name: 'devil_armor',
@@ -155,7 +155,7 @@ const ORACLES = [
     fast: true,
     index: 1,
     casts: [],
-    gap: { free: 80, menu: 3300 },
+    gap: { free: 80, menu: 2950 },
   },
 ];
 const run = /** @type {any} */ (Rounds).runs.find(

@@ -144,7 +144,7 @@ const ORACLES = [
     dir: 'oracle_devil_armor_slow',
     enemies: [ENEMY_KEYS.DEVIL_ARMOR],
     index: 1,
-    casts: [], // (the Devil Armor's AI waits for free members: the battle starts its move after the cast the recording started it before)
+    casts: [1, 2, 3], // (not reproduced: every cast after its moves is uncertain, `CAST_UNCONFIRMED`)
     gap: { free: 80, menu: 2950 },
   },
   {
@@ -154,7 +154,7 @@ const ORACLES = [
     enemies: [ENEMY_KEYS.DEVIL_ARMOR],
     fast: true,
     index: 1,
-    casts: [],
+    casts: [1, 2, 3],
     gap: { free: 80, menu: 2950 },
   },
 ];

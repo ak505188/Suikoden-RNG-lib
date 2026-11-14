@@ -1575,5 +1575,46 @@
       "free": 53,
       "menu": 1089
     }
+  },
+  {
+    "name": "devil_shield",
+    "label": "devil_shield",
+    "dir": "oracle_devil_shield_slow",
+    "enemies": [
+      "DEVIL_SHIELD",
+      "DEVIL_SHIELD"
+    ],
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 2,
+      "menu": 2003
+    }
+  },
+  {
+    "name": "devil_shield",
+    "label": "devil_shield, fast party",
+    "dir": "oracle_devil_shield_fast",
+    "enemies": [
+      "DEVIL_SHIELD",
+      "DEVIL_SHIELD"
+    ],
+    "fast": true,
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 2,
+      "menu": 2724
+    }
   }
 ]

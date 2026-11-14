@@ -103,3 +103,5 @@ Registered now: 36 enemies at level 3, 119 of 243 groups fully verified. Still o
 - Flying Squirrel: Bucket 20% icon on the hit (`ENEMY_STATUS_ICON`), Oannes: its Special rolls Poison 30% and builds the icon (heapAtApply like the Dagon, icon after the spark: `at` 21).
 - `scripts/learnPacketScratch.js` now also learns the words a missed Attack draws (`KEY.Attack`) and the combination of moves in a round (`A+B`), which is the open "missed-Attack words" item for the enemies whose words are skipped; only Oannes was run so far (re-run it for the six enemies to turn their missed-Attack words into gaps).
 - Oannes Special words are skipped in `generateMoveWords.js` (4 samples, target-dependent words).
+
+- Devil Shield registered (2 shields): the two stale free-memory words (merged-away allocator header at 0x80188578 after two Specials in a round) and the scene words of the Special / missed Attack rounds are learned by `learnPacketScratch.js` (now also learns absolute free-memory words under the key `free`, and names a second use of a move in a round `...x2`). Gaps are large (~1300-2700 words after Specials).

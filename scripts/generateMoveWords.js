@@ -2,6 +2,8 @@
 // usage: node scripts/generateMoveWords.js [<Suikoden-Bizhawk-HUD>/enemy_profiles/vfx_effects]
 // then: npx prettier --write lib/Game/Heap/EnemyMoveWords.js
 import fs from 'node:fs';
+import { GENERATED_MOVE_EVENTS } from '../lib/Game/Heap/GeneratedMoveEvents.js';
+import { deriveMoveTables } from '../lib/Game/Heap/GeneratedMoves.js';
 
 const DIR =
   process.argv[2] ?? '/home/alex/Projects/Suikoden-Bizhawk-HUD/enemy_profiles/vfx_effects';
@@ -80,6 +82,41 @@ for (const [file, moves] of Object.entries(MOVES)) {
     out.DELF = Object.fromEntries(
       ['AttackHit', 'Attack', 'AttackC', 'AttackD'].map((name) => [name, delf]),
     );
+  }
+}
+// every other package with a one-kind extractor entry: the table of the allocation count that the derived move's events have (the move name from the labelled types)
+{
+  // (moves whose table states a wrong word in an oracle: left to the events only; SKIP env for experiments)
+  const SKIP = new Set((process.env.SKIP ?? '').split(',').filter(Boolean));
+  const HAND = new Set(['wyvern', 'clay_doll', 'devil_armor', 'viperman_delf', 'banshee']);
+  const derived = deriveMoveTables(GENERATED_MOVE_EVENTS);
+  for (const file of fs.readdirSync(DIR).filter((f) => /^ask45_.*_words_v10\.json$/.test(f))) {
+    const pkg = file.slice(6, -15);
+    const data = GENERATED_MOVE_EVENTS[pkg];
+    if (HAND.has(pkg) || !data || new Set(data.enemyKeys).size !== 1) continue;
+    const key = data.enemyKeys[0];
+    if (out[key]) continue;
+    const types = JSON.parse(fs.readFileSync(`${DIR}/${file}`, 'utf8'));
+    for (const [name, events] of Object.entries(derived.events[key] ?? {})) {
+      const allocs = events.filter((e) => e > 0).length;
+      const type = types.find(
+        (/** @type {{ signature_len: number }} */ t) => t.signature_len === allocs,
+      );
+      if (!type) continue;
+      /** @type {[number, [number, number][]][]} */
+      const table = [];
+      for (const alloc of type.allocs) {
+        const words = alloc.words
+          .filter(
+            (/** @type {[number, string, string | null]} */ w) => KEEP.test(w[1]) && w[2] !== null,
+          )
+          .map((/** @type {[number, string, string]} */ w) => [w[0], parseInt(w[2], 16) >>> 0]);
+        if (words.length) table.push([alloc.index, words]);
+      }
+      // (a missed Attack's table states a wrong word in the Death Boar, Death Machine, Kobold, Ninja, Earth Golem and Rock Buster oracles, and the Ninja's Special: events only there)
+      if (name === 'Attack' || (name === 'Special' && key.startsWith('NINJA'))) continue;
+      if (table.length && !SKIP.has(`${key}.${name}`)) (out[key] ??= {})[name] = table;
+    }
   }
 }
 const body = JSON.stringify(out);

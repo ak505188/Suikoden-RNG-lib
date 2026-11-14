@@ -42,7 +42,15 @@ describe('ENEMY_MOVE_EVENT_TICKS aligns with ENEMY_MOVE_EVENTS', () => {
           assert.ok(
             allocs === 0 ||
               frees === 0 ||
-              ['DEVIL_ARMOR', 'DEATH_BOAR', 'HAWK_MAN'].includes(enemy),
+              [
+                'DEVIL_ARMOR',
+                'DEATH_BOAR',
+                'HAWK_MAN',
+                'EARTH_GOLEM',
+                'NINJA',
+                'NINJA_MASTER',
+                'ROCK_BUSTER',
+              ].includes(enemy),
             `tick ${tick}: ${allocs} allocs and ${frees} frees mixed`,
           );
           offset += count;

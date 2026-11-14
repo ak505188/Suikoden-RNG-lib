@@ -1,0 +1,19 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x8018a230", "0x80188ab8"],
+  "build": "v10",
+  "fight": "rock_buster, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018d8b8", "0x8018d848", "0x8018d6d8", "0x8018d568", "0x8018d990", "0x8018d4e0", "0x8018d4c8", "0x8018d358", "0x8018d1e8", "0x8018d508", "0x8018d130", "0x8018d100", "0x8018cf90", "0x8018ce20", "0x8018d188", "0x8018cd70", "0x8018cd40", "0x8018cbd0", "0x8018ca60", "0x8018cdc0", "0x8018c990", "0x8018c950", "0x8018c7e0", "0x8018c670", "0x8018ca00", "0x8018c5d0", "0x8018c5a8", "0x8018c438", "0x8018c2c8", "0x8018c610", "0x8018c240", "0x8018c228", "0x8018c0b8", "0x8018bf48", "0x8018c268", "0x8018bd78", "0x8018bcb8", "0x8018bb48", "0x8018b9d8", "0x8018bee8", "0x8018b9a8", "0x8018d9f0", "0x8018a230", "0x80188ab8"],
+  "file": "rock_buster_L-fire-slow_3c6ef362_r2_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7547]],
+  "freeListRaw": [["0x80182000", 3414]],
+  "menuState": "0x8018d9f0",
+  "moment": "Fight prompt of round 2",
+  "name": "rock_buster_L-fire-slow_3c6ef362_r2_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire-slow",
+  "round": 2,
+  "rover": "0x80182000",
+  "seed": "0x3c6ef362"
+}

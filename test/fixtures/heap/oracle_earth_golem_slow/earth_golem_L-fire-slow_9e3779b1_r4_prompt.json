@@ -1,0 +1,19 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x801896f0", "0x80187f78"],
+  "build": "v10",
+  "fight": "earth_golem, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018cd78", "0x8018cd08", "0x8018cb98", "0x8018ca28", "0x8018ce50", "0x8018c9a0", "0x8018c988", "0x8018c818", "0x8018c6a8", "0x8018c9c8", "0x8018c5f0", "0x8018c5c0", "0x8018c450", "0x8018c2e0", "0x8018c648", "0x8018c230", "0x8018c200", "0x8018c090", "0x8018bf20", "0x8018c280", "0x8018be50", "0x8018be10", "0x8018bca0", "0x8018bb30", "0x8018bec0", "0x8018ba90", "0x8018ba68", "0x8018b8f8", "0x8018b788", "0x8018bad0", "0x8018b700", "0x8018b6e8", "0x8018b578", "0x8018b408", "0x8018b728", "0x8018b238", "0x8018b178", "0x8018b008", "0x8018ae98", "0x8018b3a8", "0x8018ae68", "0x8018ceb0", "0x801896f0", "0x80187f78"],
+  "file": "earth_golem_L-fire-slow_9e3779b1_r4_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7187]],
+  "freeListRaw": [["0x80182000", 3054]],
+  "menuState": "0x8018ceb0",
+  "moment": "Fight prompt of round 4",
+  "name": "earth_golem_L-fire-slow_9e3779b1_r4_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire-slow",
+  "round": 4,
+  "rover": "0x80182000",
+  "seed": "0x9e3779b1"
+}

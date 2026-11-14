@@ -340,5 +340,278 @@
       "free": 0,
       "menu": 251
     }
+  },
+  {
+    "name": "creeper",
+    "label": "a Creeper",
+    "dir": "oracle_creeper_slow",
+    "enemies": [
+      "CREEPER"
+    ],
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 58
+    }
+  },
+  {
+    "name": "creeper",
+    "label": "a Creeper, fast party",
+    "dir": "oracle_creeper_fast",
+    "enemies": [
+      "CREEPER"
+    ],
+    "fast": true,
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 58
+    }
+  },
+  {
+    "name": "rock_buster",
+    "label": "a Rock Buster",
+    "dir": "oracle_rock_buster_slow",
+    "enemies": [
+      "ROCK_BUSTER"
+    ],
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 2748
+    }
+  },
+  {
+    "name": "rock_buster",
+    "label": "a Rock Buster, fast party",
+    "dir": "oracle_rock_buster_fast",
+    "enemies": [
+      "ROCK_BUSTER"
+    ],
+    "fast": true,
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 2748
+    }
+  },
+  {
+    "name": "phantom",
+    "label": "a Phantom",
+    "dir": "oracle_phantom_slow",
+    "enemies": [
+      "PHANTOM"
+    ],
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 240
+    }
+  },
+  {
+    "name": "phantom",
+    "label": "a Phantom, fast party",
+    "dir": "oracle_phantom_fast",
+    "enemies": [
+      "PHANTOM"
+    ],
+    "fast": true,
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 240
+    }
+  },
+  {
+    "name": "mirage",
+    "label": "a Mirage",
+    "dir": "oracle_mirage_slow",
+    "enemies": [
+      "MIRAGE_2"
+    ],
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 240
+    }
+  },
+  {
+    "name": "mirage",
+    "label": "a Mirage, fast party",
+    "dir": "oracle_mirage_fast",
+    "enemies": [
+      "MIRAGE_2"
+    ],
+    "fast": true,
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 240
+    }
+  },
+  {
+    "name": "earth_golem",
+    "label": "an Earth Golem",
+    "dir": "oracle_earth_golem_slow",
+    "enemies": [
+      "EARTH_GOLEM"
+    ],
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 2682
+    }
+  },
+  {
+    "name": "earth_golem",
+    "label": "an Earth Golem, fast party",
+    "dir": "oracle_earth_golem_fast",
+    "enemies": [
+      "EARTH_GOLEM"
+    ],
+    "fast": true,
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 2682
+    }
+  },
+  {
+    "name": "magus",
+    "label": "a Magus",
+    "dir": "oracle_magus_slow",
+    "enemies": [
+      "MAGUS"
+    ],
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 2600
+    }
+  },
+  {
+    "name": "magus",
+    "label": "a Magus, fast party",
+    "dir": "oracle_magus_fast",
+    "enemies": [
+      "MAGUS"
+    ],
+    "fast": true,
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 2600
+    }
+  },
+  {
+    "name": "rabbit_bird",
+    "label": "a Rabbit Bird",
+    "dir": "oracle_rabbit_bird_slow",
+    "enemies": [
+      "RABBIT_BIRD"
+    ],
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 33,
+      "menu": 898
+    }
+  },
+  {
+    "name": "rabbit_bird",
+    "label": "a Rabbit Bird, fast party",
+    "dir": "oracle_rabbit_bird_fast",
+    "enemies": [
+      "RABBIT_BIRD"
+    ],
+    "fast": true,
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 33,
+      "menu": 898
+    }
   }
 ]

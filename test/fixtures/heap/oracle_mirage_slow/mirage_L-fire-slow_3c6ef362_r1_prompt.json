@@ -1,0 +1,19 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x80189790", "0x80188018"],
+  "build": "v10",
+  "fight": "mirage, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018ce18", "0x8018cda8", "0x8018cc38", "0x8018cac8", "0x8018cef0", "0x8018ca40", "0x8018ca28", "0x8018c8b8", "0x8018c748", "0x8018ca68", "0x8018c690", "0x8018c660", "0x8018c4f0", "0x8018c380", "0x8018c6e8", "0x8018c2d0", "0x8018c2a0", "0x8018c130", "0x8018bfc0", "0x8018c320", "0x8018bef0", "0x8018beb0", "0x8018bd40", "0x8018bbd0", "0x8018bf60", "0x8018bb30", "0x8018bb08", "0x8018b998", "0x8018b828", "0x8018bb70", "0x8018b7a0", "0x8018b788", "0x8018b618", "0x8018b4a8", "0x8018b7c8", "0x8018b2d8", "0x8018b218", "0x8018b0a8", "0x8018af38", "0x8018b448", "0x8018af08", "0x8018cf50", "0x80189790", "0x80188018"],
+  "file": "mirage_L-fire-slow_3c6ef362_r1_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7207]],
+  "freeListRaw": [["0x80182000", 3074]],
+  "menuState": "0x8018cf50",
+  "moment": "Fight prompt of round 1",
+  "name": "mirage_L-fire-slow_3c6ef362_r1_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire-slow",
+  "round": 1,
+  "rover": "0x80182000",
+  "seed": "0x3c6ef362"
+}

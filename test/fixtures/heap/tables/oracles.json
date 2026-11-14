@@ -1,110 +1,344 @@
 [
- {
-  "name": "hell_hound",
-  "label": "a Hell Hound",
-  "dir": "oracle_hell_hound_slow",
-  "enemies": [
-   "HELL_HOUND_1"
-  ],
-  "index": 0,
-  "rounds": 3,
-  "seeds": [
-   "9e3779b1"
-  ],
-  "casts": [],
-  "gap": {
-   "free": 0,
-   "menu": 70
+  {
+    "name": "hell_hound",
+    "label": "a Hell Hound",
+    "dir": "oracle_hell_hound_slow",
+    "enemies": [
+      "HELL_HOUND_1"
+    ],
+    "index": 0,
+    "rounds": 3,
+    "seeds": [
+      "9e3779b1"
+    ],
+    "casts": [],
+    "gap": {
+      "free": 0,
+      "menu": 70
+    }
+  },
+  {
+    "name": "crimson_dwarf",
+    "label": "a Crimson Dwarf",
+    "dir": "oracle_crimson_dwarf_slow",
+    "enemies": [
+      "CRIMSON_DWARF"
+    ],
+    "index": 0,
+    "rounds": 3,
+    "seeds": [
+      "9e3779b1"
+    ],
+    "casts": [],
+    "gap": {
+      "free": 0,
+      "menu": 70
+    }
+  },
+  {
+    "name": "larvae",
+    "label": "a Larvae",
+    "dir": "oracle_larvae_slow",
+    "enemies": [
+      "LARVAE"
+    ],
+    "index": 0,
+    "rounds": 3,
+    "seeds": [
+      "9e3779b1"
+    ],
+    "casts": [],
+    "gap": {
+      "free": 0,
+      "menu": 70
+    }
+  },
+  {
+    "name": "orc",
+    "label": "an Orc",
+    "dir": "oracle_orc_slow",
+    "enemies": [
+      "ORC"
+    ],
+    "index": 0,
+    "rounds": 3,
+    "seeds": [
+      "9e3779b1"
+    ],
+    "casts": [],
+    "gap": {
+      "free": 0,
+      "menu": 70
+    }
+  },
+  {
+    "name": "simurgh",
+    "label": "a Simurgh",
+    "dir": "oracle_simurgh_slow",
+    "enemies": [
+      "SIMURGH"
+    ],
+    "index": 0,
+    "rounds": 3,
+    "seeds": [
+      "9e3779b1"
+    ],
+    "casts": [],
+    "gap": {
+      "free": 0,
+      "menu": 70
+    }
+  },
+  {
+    "name": "grizzly_bear",
+    "label": "a Grizzly Bear",
+    "dir": "oracle_grizzly_bear_slow",
+    "enemies": [
+      "GRIZZLY_BEAR"
+    ],
+    "index": 0,
+    "rounds": 3,
+    "seeds": [
+      "9e3779b1"
+    ],
+    "casts": [],
+    "gap": {
+      "free": 0,
+      "menu": 70
+    }
+  },
+  {
+    "name": "death_boar",
+    "label": "a Death Boar",
+    "dir": "oracle_death_boar_slow",
+    "enemies": [
+      "DEATH_BOAR"
+    ],
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 352
+    }
+  },
+  {
+    "name": "death_boar",
+    "label": "a Death Boar, fast party",
+    "dir": "oracle_death_boar_fast",
+    "enemies": [
+      "DEATH_BOAR"
+    ],
+    "fast": true,
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 352
+    }
+  },
+  {
+    "name": "eagle_man",
+    "label": "an Eagle Man",
+    "dir": "oracle_eagle_man_slow",
+    "enemies": [
+      "EAGLE_MAN"
+    ],
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 228
+    }
+  },
+  {
+    "name": "eagle_man",
+    "label": "an Eagle Man, fast party",
+    "dir": "oracle_eagle_man_fast",
+    "enemies": [
+      "EAGLE_MAN"
+    ],
+    "fast": true,
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 228
+    }
+  },
+  {
+    "name": "ivy",
+    "label": "an Ivy",
+    "dir": "oracle_ivy_slow",
+    "enemies": [
+      "IVY"
+    ],
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 386
+    }
+  },
+  {
+    "name": "ivy",
+    "label": "an Ivy, fast party",
+    "dir": "oracle_ivy_fast",
+    "enemies": [
+      "IVY"
+    ],
+    "fast": true,
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 386
+    }
+  },
+  {
+    "name": "mad_ivy",
+    "label": "a Mad Ivy",
+    "dir": "oracle_mad_ivy_slow",
+    "enemies": [
+      "MAD_IVY"
+    ],
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 386
+    }
+  },
+  {
+    "name": "mad_ivy",
+    "label": "a Mad Ivy, fast party",
+    "dir": "oracle_mad_ivy_fast",
+    "enemies": [
+      "MAD_IVY"
+    ],
+    "fast": true,
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 386
+    }
+  },
+  {
+    "name": "death_machine_a",
+    "label": "a Death Machine (sword)",
+    "dir": "oracle_death_machine_a_slow",
+    "enemies": [
+      "DEATH_MACHINE_SWORD"
+    ],
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 253
+    }
+  },
+  {
+    "name": "death_machine_a",
+    "label": "a Death Machine (sword), fast party",
+    "dir": "oracle_death_machine_a_fast",
+    "enemies": [
+      "DEATH_MACHINE_SWORD"
+    ],
+    "fast": true,
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 253
+    }
+  },
+  {
+    "name": "death_machine_b",
+    "label": "a Death Machine (spear)",
+    "dir": "oracle_death_machine_b_slow",
+    "enemies": [
+      "DEATH_MACHINE_SPEAR"
+    ],
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 251
+    }
+  },
+  {
+    "name": "death_machine_b",
+    "label": "a Death Machine (spear), fast party",
+    "dir": "oracle_death_machine_b_fast",
+    "enemies": [
+      "DEATH_MACHINE_SPEAR"
+    ],
+    "fast": true,
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 251
+    }
   }
- },
- {
-  "name": "crimson_dwarf",
-  "label": "a Crimson Dwarf",
-  "dir": "oracle_crimson_dwarf_slow",
-  "enemies": [
-   "CRIMSON_DWARF"
-  ],
-  "index": 0,
-  "rounds": 3,
-  "seeds": [
-   "9e3779b1"
-  ],
-  "casts": [],
-  "gap": {
-   "free": 0,
-   "menu": 70
-  }
- },
- {
-  "name": "larvae",
-  "label": "a Larvae",
-  "dir": "oracle_larvae_slow",
-  "enemies": [
-   "LARVAE"
-  ],
-  "index": 0,
-  "rounds": 3,
-  "seeds": [
-   "9e3779b1"
-  ],
-  "casts": [],
-  "gap": {
-   "free": 0,
-   "menu": 70
-  }
- },
- {
-  "name": "orc",
-  "label": "an Orc",
-  "dir": "oracle_orc_slow",
-  "enemies": [
-   "ORC"
-  ],
-  "index": 0,
-  "rounds": 3,
-  "seeds": [
-   "9e3779b1"
-  ],
-  "casts": [],
-  "gap": {
-   "free": 0,
-   "menu": 70
-  }
- },
- {
-  "name": "simurgh",
-  "label": "a Simurgh",
-  "dir": "oracle_simurgh_slow",
-  "enemies": [
-   "SIMURGH"
-  ],
-  "index": 0,
-  "rounds": 3,
-  "seeds": [
-   "9e3779b1"
-  ],
-  "casts": [],
-  "gap": {
-   "free": 0,
-   "menu": 70
-  }
- },
- {
-  "name": "grizzly_bear",
-  "label": "a Grizzly Bear",
-  "dir": "oracle_grizzly_bear_slow",
-  "enemies": [
-   "GRIZZLY_BEAR"
-  ],
-  "index": 0,
-  "rounds": 3,
-  "seeds": [
-   "9e3779b1"
-  ],
-  "casts": [],
-  "gap": {
-   "free": 0,
-   "menu": 70
-  }
- }
 ]

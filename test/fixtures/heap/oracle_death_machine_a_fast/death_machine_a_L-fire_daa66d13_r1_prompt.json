@@ -1,0 +1,19 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x80189f10", "0x80188798"],
+  "build": "v10",
+  "fight": "death_machine_a, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018d598", "0x8018d528", "0x8018d3b8", "0x8018d248", "0x8018d670", "0x8018d1c0", "0x8018d1a8", "0x8018d038", "0x8018cec8", "0x8018d1e8", "0x8018ce10", "0x8018cde0", "0x8018cc70", "0x8018cb00", "0x8018ce68", "0x8018ca50", "0x8018ca20", "0x8018c8b0", "0x8018c740", "0x8018caa0", "0x8018c670", "0x8018c630", "0x8018c4c0", "0x8018c350", "0x8018c6e0", "0x8018c2b0", "0x8018c288", "0x8018c118", "0x8018bfa8", "0x8018c2f0", "0x8018bf20", "0x8018bf08", "0x8018bd98", "0x8018bc28", "0x8018bf48", "0x8018ba58", "0x8018b998", "0x8018b828", "0x8018b6b8", "0x8018bbc8", "0x8018b688", "0x8018d6d0", "0x80189f10", "0x80188798"],
+  "file": "death_machine_a_L-fire_daa66d13_r1_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7447]],
+  "freeListRaw": [["0x80182000", 3314]],
+  "menuState": "0x8018d6d0",
+  "moment": "Fight prompt of round 1",
+  "name": "death_machine_a_L-fire_daa66d13_r1_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire",
+  "round": 1,
+  "rover": "0x80182000",
+  "seed": "0xdaa66d13"
+}

@@ -38,9 +38,11 @@ describe('ENEMY_MOVE_EVENT_TICKS aligns with ENEMY_MOVE_EVENTS', () => {
           const slice = events.slice(offset, offset + count);
           const allocs = slice.filter((e) => e > 0).length;
           const frees = slice.filter((e) => e < 0).length;
-          // (Devil Armor's Multi-hit builds a spark and frees two blocks in one frame, as recorded)
+          // (Devil Armor's Multi-hit builds a spark and frees two blocks in one frame, as recorded; so do the Death Boar's and the Hawk Man's launches: the extractor's frames)
           assert.ok(
-            allocs === 0 || frees === 0 || enemy === 'DEVIL_ARMOR',
+            allocs === 0 ||
+              frees === 0 ||
+              ['DEVIL_ARMOR', 'DEATH_BOAR', 'HAWK_MAN'].includes(enemy),
             `tick ${tick}: ${allocs} allocs and ${frees} frees mixed`,
           );
           offset += count;

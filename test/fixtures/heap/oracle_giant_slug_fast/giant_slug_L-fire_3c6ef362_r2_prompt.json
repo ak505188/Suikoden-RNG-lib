@@ -1,0 +1,19 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x8018a700", "0x80188f88"],
+  "build": "v10",
+  "fight": "giant_slug, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018ddb8", "0x8018dd48", "0x8018dbd8", "0x8018da68", "0x8018de90", "0x8018d9c0", "0x8018d998", "0x8018d828", "0x8018d6b8", "0x8018da08", "0x8018d600", "0x8018d5d0", "0x8018d460", "0x8018d2f0", "0x8018d658", "0x8018d240", "0x8018d210", "0x8018d0a0", "0x8018cf30", "0x8018d290", "0x8018ce60", "0x8018ce20", "0x8018ccb0", "0x8018cb40", "0x8018ced0", "0x8018caa0", "0x8018ca78", "0x8018c908", "0x8018c798", "0x8018cae0", "0x8018c710", "0x8018c6f8", "0x8018c588", "0x8018c418", "0x8018c738", "0x8018c248", "0x8018c188", "0x8018c018", "0x8018bea8", "0x8018c3b8", "0x8018be78", "0x8018def0", "0x8018a700", "0x80188f88"],
+  "file": "giant_slug_L-fire_3c6ef362_r2_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7707]],
+  "freeListRaw": [["0x80182000", 3568]],
+  "menuState": "0x8018def0",
+  "moment": "Fight prompt of round 2",
+  "name": "giant_slug_L-fire_3c6ef362_r2_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire",
+  "round": 2,
+  "rover": "0x80182000",
+  "seed": "0x3c6ef362"
+}

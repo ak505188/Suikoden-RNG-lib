@@ -851,5 +851,489 @@
       "free": 0,
       "menu": 108
     }
+  },
+  {
+    "name": "imperial_guards_sabre",
+    "label": "imperial_guards_sabre",
+    "dir": "oracle_imperial_guards_sabre_slow",
+    "enemies": [
+      "IMPERIAL_GUARDS_SABRE",
+      "IMPERIAL_GUARDS_SABRE"
+    ],
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 109
+    }
+  },
+  {
+    "name": "imperial_guards_sabre",
+    "label": "imperial_guards_sabre, fast party",
+    "dir": "oracle_imperial_guards_sabre_fast",
+    "enemies": [
+      "IMPERIAL_GUARDS_SABRE",
+      "IMPERIAL_GUARDS_SABRE"
+    ],
+    "fast": true,
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 110
+    }
+  },
+  {
+    "name": "veteran_soldier_sabre",
+    "label": "veteran_soldier_sabre",
+    "dir": "oracle_veteran_soldier_sabre_slow",
+    "enemies": [
+      "VETERAN_SOLDIER_SABRE",
+      "VETERAN_SOLDIER_SABRE"
+    ],
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 109
+    }
+  },
+  {
+    "name": "veteran_soldier_sabre",
+    "label": "veteran_soldier_sabre, fast party",
+    "dir": "oracle_veteran_soldier_sabre_fast",
+    "enemies": [
+      "VETERAN_SOLDIER_SABRE",
+      "VETERAN_SOLDIER_SABRE"
+    ],
+    "fast": true,
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 110
+    }
+  },
+  {
+    "name": "giant_snail",
+    "label": "giant_snail",
+    "dir": "oracle_giant_snail_slow",
+    "enemies": [
+      "GIANT_SNAIL"
+    ],
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 933
+    }
+  },
+  {
+    "name": "giant_snail",
+    "label": "giant_snail, fast party",
+    "dir": "oracle_giant_snail_fast",
+    "enemies": [
+      "GIANT_SNAIL"
+    ],
+    "fast": true,
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 940
+    }
+  },
+  {
+    "name": "grave_master",
+    "label": "grave_master",
+    "dir": "oracle_grave_master_slow",
+    "enemies": [
+      "GRAVE_MASTER"
+    ],
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 292
+    }
+  },
+  {
+    "name": "grave_master",
+    "label": "grave_master, fast party",
+    "dir": "oracle_grave_master_fast",
+    "enemies": [
+      "GRAVE_MASTER"
+    ],
+    "fast": true,
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 291
+    }
+  },
+  {
+    "name": "colossus",
+    "label": "colossus",
+    "dir": "oracle_colossus_slow",
+    "enemies": [
+      "COLOSSUS"
+    ],
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 107
+    }
+  },
+  {
+    "name": "colossus",
+    "label": "colossus, fast party",
+    "dir": "oracle_colossus_fast",
+    "enemies": [
+      "COLOSSUS"
+    ],
+    "fast": true,
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 107
+    }
+  },
+  {
+    "name": "giant_slug",
+    "label": "giant_slug",
+    "dir": "oracle_giant_slug_slow",
+    "enemies": [
+      "GIANT_SLUG",
+      "GIANT_SLUG"
+    ],
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 2194
+    }
+  },
+  {
+    "name": "giant_slug",
+    "label": "giant_slug, fast party",
+    "dir": "oracle_giant_slug_fast",
+    "enemies": [
+      "GIANT_SLUG",
+      "GIANT_SLUG"
+    ],
+    "fast": true,
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 2194
+    }
+  },
+  {
+    "name": "hell_hound_2",
+    "label": "hell_hound_2",
+    "dir": "oracle_hell_hound_2_slow",
+    "enemies": [
+      "HELL_HOUND_2",
+      "HELL_HOUND_2",
+      "HELL_HOUND_2",
+      "NINJA",
+      "NINJA"
+    ],
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 1089
+    }
+  },
+  {
+    "name": "hell_hound_2",
+    "label": "hell_hound_2, fast party",
+    "dir": "oracle_hell_hound_2_fast",
+    "enemies": [
+      "HELL_HOUND_2",
+      "HELL_HOUND_2",
+      "HELL_HOUND_2",
+      "NINJA",
+      "NINJA"
+    ],
+    "fast": true,
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 1148
+    }
+  },
+  {
+    "name": "sorcerer",
+    "label": "sorcerer",
+    "dir": "oracle_sorcerer_slow",
+    "enemies": [
+      "SORCERER"
+    ],
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 1009
+    }
+  },
+  {
+    "name": "sorcerer",
+    "label": "sorcerer, fast party",
+    "dir": "oracle_sorcerer_fast",
+    "enemies": [
+      "SORCERER"
+    ],
+    "fast": true,
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 1008
+    }
+  },
+  {
+    "name": "mirage_wm5",
+    "label": "mirage_wm5",
+    "dir": "oracle_mirage_wm5_slow",
+    "enemies": [
+      "MIRAGE",
+      "MIRAGE"
+    ],
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 809
+    }
+  },
+  {
+    "name": "mirage_wm5",
+    "label": "mirage_wm5, fast party",
+    "dir": "oracle_mirage_wm5_fast",
+    "enemies": [
+      "MIRAGE",
+      "MIRAGE"
+    ],
+    "fast": true,
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 782
+    }
+  },
+  {
+    "name": "shadow_man",
+    "label": "shadow_man",
+    "dir": "oracle_shadow_man_slow",
+    "enemies": [
+      "SHADOW_MAN"
+    ],
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 289
+    }
+  },
+  {
+    "name": "shadow_man",
+    "label": "shadow_man, fast party",
+    "dir": "oracle_shadow_man_fast",
+    "enemies": [
+      "SHADOW_MAN"
+    ],
+    "fast": true,
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 289
+    }
+  },
+  {
+    "name": "nightmare",
+    "label": "nightmare",
+    "dir": "oracle_nightmare_slow",
+    "enemies": [
+      "NIGHTMARE"
+    ],
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 1072
+    }
+  },
+  {
+    "name": "nightmare",
+    "label": "nightmare, fast party",
+    "dir": "oracle_nightmare_fast",
+    "enemies": [
+      "NIGHTMARE"
+    ],
+    "fast": true,
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 1095
+    }
+  },
+  {
+    "name": "red_soldier_ant",
+    "label": "red_soldier_ant",
+    "dir": "oracle_red_soldier_ant_slow",
+    "enemies": [
+      "RED_SOLDIER_ANT"
+    ],
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 56
+    }
+  },
+  {
+    "name": "red_soldier_ant",
+    "label": "red_soldier_ant, fast party",
+    "dir": "oracle_red_soldier_ant_fast",
+    "enemies": [
+      "RED_SOLDIER_ANT"
+    ],
+    "fast": true,
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 56
+    }
   }
 ]

@@ -1,0 +1,19 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x80188f50", "0x801877d8"],
+  "build": "v10",
+  "fight": "sorcerer, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018c5d8", "0x8018c568", "0x8018c3f8", "0x8018c288", "0x8018c6b0", "0x8018c200", "0x8018c1e8", "0x8018c078", "0x8018bf08", "0x8018c228", "0x8018be50", "0x8018be20", "0x8018bcb0", "0x8018bb40", "0x8018bea8", "0x8018ba90", "0x8018ba60", "0x8018b8f0", "0x8018b780", "0x8018bae0", "0x8018b6b0", "0x8018b670", "0x8018b500", "0x8018b390", "0x8018b720", "0x8018b2f0", "0x8018b2c8", "0x8018b158", "0x8018afe8", "0x8018b330", "0x8018af60", "0x8018af48", "0x8018add8", "0x8018ac68", "0x8018af88", "0x8018aa98", "0x8018a9d8", "0x8018a868", "0x8018a6f8", "0x8018ac08", "0x8018a6c8", "0x8018c710", "0x80188f50", "0x801877d8"],
+  "file": "sorcerer_L-fire-slow_9e3779b1_r1_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 6943]],
+  "freeListRaw": [["0x80182000", 2810]],
+  "menuState": "0x8018c710",
+  "moment": "Fight prompt of round 1",
+  "name": "sorcerer_L-fire-slow_9e3779b1_r1_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire-slow",
+  "round": 1,
+  "rover": "0x80182000",
+  "seed": "0x9e3779b1"
+}

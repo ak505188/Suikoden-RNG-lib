@@ -9,7 +9,7 @@ import RNG from '../lib/rng.js';
 import VfxHeap from '../lib/Game/Heap/VfxHeap.js';
 import Enemy from '../lib/Game/Battle/Enemy.js';
 import { EnemyParty, PlayerParty } from '../lib/Game/Battle/Party.js';
-import Battle from '../lib/Game/Battle/Battle.js';
+import Battle, { BATTLE_STATUS } from '../lib/Game/Battle/Battle.js';
 import { defend } from '../test/helpers/heapScenarios.js';
 import Rounds from '../test/fixtures/enemies/crystal_core_lv60_hp5000_rounds.json' with { type: 'json' };
 
@@ -77,6 +77,7 @@ for (const name of names) {
         for (const c of battle.party.combatants.slice(0, 6)) if (c.HP > 0) c.HP = c.stats.HP - 1;
         rng.raw = (parseInt(seed, 16) + r) >>> 0;
         chosen = [];
+        if (battle.status !== BATTLE_STATUS.IN_PROGRESS) break;
         battle.playTurn(Array(6).fill(defend));
         const real = data.rounds.find(
           (/** @type {any} */ x) =>

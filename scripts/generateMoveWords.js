@@ -88,7 +88,14 @@ for (const [file, moves] of Object.entries(MOVES)) {
 {
   // (moves whose table states a wrong word in an oracle: left to the events only; SKIP env for experiments)
   const SKIP = new Set((process.env.SKIP ?? '').split(',').filter(Boolean));
-  const HAND = new Set(['wyvern', 'clay_doll', 'devil_armor', 'viperman_delf', 'banshee']);
+  const HAND = new Set([
+    'wyvern',
+    'clay_doll',
+    'devil_armor',
+    'viperman_delf',
+    'banshee',
+    'siren53',
+  ]);
   const derived = deriveMoveTables(GENERATED_MOVE_EVENTS);
   for (const file of fs.readdirSync(DIR).filter((f) => /^ask45_.*_words_v10\.json$/.test(f))) {
     const pkg = file.slice(6, -15);

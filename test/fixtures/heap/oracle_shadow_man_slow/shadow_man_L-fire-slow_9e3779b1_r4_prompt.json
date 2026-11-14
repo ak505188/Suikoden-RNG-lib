@@ -1,0 +1,19 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x80189c10", "0x80188498"],
+  "build": "v10",
+  "fight": "shadow_man, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018d298", "0x8018d228", "0x8018d0b8", "0x8018cf48", "0x8018d370", "0x8018cec0", "0x8018cea8", "0x8018cd38", "0x8018cbc8", "0x8018cee8", "0x8018cb10", "0x8018cae0", "0x8018c970", "0x8018c800", "0x8018cb68", "0x8018c750", "0x8018c720", "0x8018c5b0", "0x8018c440", "0x8018c7a0", "0x8018c370", "0x8018c330", "0x8018c1c0", "0x8018c050", "0x8018c3e0", "0x8018bfb0", "0x8018bf88", "0x8018be18", "0x8018bca8", "0x8018bff0", "0x8018bc20", "0x8018bc08", "0x8018ba98", "0x8018b928", "0x8018bc48", "0x8018b758", "0x8018b698", "0x8018b528", "0x8018b3b8", "0x8018b8c8", "0x8018b388", "0x8018d3d0", "0x80189c10", "0x80188498"],
+  "file": "shadow_man_L-fire-slow_9e3779b1_r4_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7351]],
+  "freeListRaw": [["0x80182000", 3218]],
+  "menuState": "0x8018d3d0",
+  "moment": "Fight prompt of round 4",
+  "name": "shadow_man_L-fire-slow_9e3779b1_r4_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire-slow",
+  "round": 4,
+  "rover": "0x80182000",
+  "seed": "0x9e3779b1"
+}

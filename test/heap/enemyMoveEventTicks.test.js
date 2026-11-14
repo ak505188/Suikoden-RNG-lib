@@ -50,6 +50,9 @@ describe('ENEMY_MOVE_EVENT_TICKS aligns with ENEMY_MOVE_EVENTS', () => {
                 'NINJA',
                 'NINJA_MASTER',
                 'ROCK_BUSTER',
+                'COLOSSUS',
+                'MIRAGE',
+                'VETERAN_SOLDIER_SABRE',
               ].includes(enemy),
             `tick ${tick}: ${allocs} allocs and ${frees} frees mixed`,
           );

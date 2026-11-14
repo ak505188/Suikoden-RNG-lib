@@ -73,4 +73,11 @@ Registered now: 36 enemies at level 3, 119 of 243 groups fully verified. Still o
 
 - Devil Shield (two Specials in a round): layout, HP and menu exact, 2 words in free memory wrong (old allocator boundary words under the Specials' blocks: the order of the frees between the two shields is not exact, so a merged-away header holds other data in the game). Magic Shield: 4 packet-buffer scene words after a Special round. Both labelled (labels in scripts/data/moveLabels.json) but not registered.
 - Kobold mage group: needs the extractor's actor key per move type (ASK 49 question 1).
-- Batch 2 (ASK 49) waits for the user's go in the RE agent's session.
+
+## Batch 2 (ASK 49, imported 2026-11-14)
+
+- Registered as full oracles (0 wrong words, casts verified): imperial_guards_sabre, veteran_soldier_sabre, giant_snail, grave_master, colossus, giant_slug, hell_hound_2 (3 hounds + 2 Ninja), sorcerer, mirage_wm5, shadow_man, nightmare, red_soldier_ant.
+- Imported but failing, so unregistered and excluded from `generateMoveEvents.js` (`EXCLUDE`): flying_squirrel (fails on 3 of 6 seed/party runs), demon_sorcerer, shadow, red_elemental (3 RE + Clay Doll), hell_unicorn, oannes, holly_boy_1, holly_boy_2 (fights end early; holly_boy_2 also crashes the labeller with an address outside the arena).
+- Stage A checks (elite_soldier_1, red_slime, bonbon, roc, kobold_sword, furfur) are spark-only like the Dwarf: default tables.
+- The extractor now gives `actor_key` per move type (null in mixed groups: use `event_slots`) and `confidence` / `prefix_of_groups` per ask45 group (pool low-confidence misses with their hit type): not used yet.
+- `siren53` is in the `generateMoveWords.js` HAND list: its auto table broke the hand-verified Siren oracle.

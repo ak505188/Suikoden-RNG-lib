@@ -72,8 +72,20 @@ function relabel(name, data) {
 
 /** @type {Record<string, { enemyKeys: string[], rounds: { party: string, round: number, start_offset: number | null, first_idx: number, ticks: number, frames: number, move_type: number, variant: number }[], types: { id: number, name: string, slot: number | null, samples: number, signature: number[], variants: Variant[] }[] }>} */
 const out = {};
+// packages whose oracle does not replay yet (their tables would feed the derived ones): Holly Boys end their fights early, the others are open (COVERAGE_PLAN.md)
+const EXCLUDE = new Set([
+  'flying_squirrel',
+  'demon_sorcerer',
+  'shadow',
+  'red_elemental',
+  'holly_boy_1',
+  'holly_boy_2',
+  'hell_unicorn',
+  'oannes',
+]);
 for (const file of fs.readdirSync(DIR).filter((f) => /^ask47_.*\.json$/.test(f))) {
   const name = file.slice(6, -5);
+  if (EXCLUDE.has(name)) continue;
   const raw = JSON.parse(fs.readFileSync(`${DIR}/${file}`, 'utf8'));
   const data = { ...raw, ...relabel(name, raw) };
   data.move_types = data.types;

@@ -81,3 +81,25 @@ Registered now: 36 enemies at level 3, 119 of 243 groups fully verified. Still o
 - Stage A checks (elite_soldier_1, red_slime, bonbon, roc, kobold_sword, furfur) are spark-only like the Dwarf: default tables.
 - The extractor now gives `actor_key` per move type (null in mixed groups: use `event_slots`) and `confidence` / `prefix_of_groups` per ask45 group (pool low-confidence misses with their hit type): not used yet.
 - `siren53` is in the `generateMoveWords.js` HAND list: its auto table broke the hand-verified Siren oracle.
+
+### Batch 2 diagnosis (2026-11-14)
+
+- Demon Sorcerer, Hell Unicorn, Shadow now replay as oracles (0 wrong). A Special draws into the Fight menu's blocks (packet buffers, the big menu object block): the words it overwrites are learned from the oracles' wrong words by `scripts/learnPacketScratch.js` into `PacketScratch.js` (`KEY.Move` -> menu block index -> offsets) and are unknown after such a round. These are real gaps (Shadow ~755, Hell Unicorn ~2500 words a round), not guesses. Re-run the script (with the packages) whenever the move tables change.
+- Flying Squirrel: the hit rolls Bucket (20): `ENEMY_STATUS_ICON` / `ENEMY_START_OFFSET` entries added, layout now exact on every run but one (fast party, seed 3c6ef362 round 2: the sim builds an icon at the second squirrel's hit that the recording lacks: the Bucket roll's rand order, a battle-model question). Not registered.
+- Oannes: its hits build status icons too (no status in its attack timings yet), the Special has a 4-block variant. Not registered.
+- Red Elemental (+ Clay Doll) needs the extractor's `event_slots`; Holly Boys end their fights early. Not registered.
+
+### ASK 50 answers (2026-11-14) and what they showed
+
+- Oannes: its hit lands Poison (2 of 59 hits, ~3%; both in seed 3c6ef362 round 2, slow member 3 and fast member 1); the icon is built in the hit's spark frame; the 4-alloc block (ra 0x800f1270) is the formation move-up after enemy slot 8 dies. A Poison reactionStatus at chance 20 with an icon entry made things worse (the sim landed it in fast 3c6ef362 round 1 and not in slow round 2): the chance and roll position are not right yet. Not registered.
+- Flying Squirrel fast 3c6ef362 round 2: the recording has the Bucket icon on the second hit and the sim's roll is the same (rand 5166, 15, tick 168 = frame 170), so the roll model is right. The difference is in the freed hole at the top of the arena: real 60 units at 0x801902b8, sim 90 units at 0x801901c8 (same end): the recording keeps 240 more persistent bytes there than the sim's 160-byte icon. Unresolved: ask the agent for the allocation list of that round. Not registered.
+- Red Elemental: event_slots are complete for the Attacks; the Specials (types 6, 8) are only partly attributed (a splitting rule is proposed in the agent's notes, not validated).
+
+- Magic Shield: its 4 wrong packet-buffer words after a Special round are what `PacketScratch.js` now holds (`MAGIC_SHIELD.Special`): registered as an oracle, 0 wrong.
+
+### Squirrel and Oannes registered (2026-11-14, ASK 50 / 51)
+
+- The extractor's type for two monsters of one kind covers the whole round (the Squirrel's and the Oannes' 6-allocation hit = both sparks): a hit is the generic spark ([52,80,80,-2,-3,-1]) hand-written in `EnemyMoveEvents.js`. With the doubled list the icon landed 240 bytes too low (the extra spark triple was transient everywhere else). Other two-of-a-kind groups may carry the same latent doubling; they pass because the extra blocks are freed again.
+- Flying Squirrel: Bucket 20% icon on the hit (`ENEMY_STATUS_ICON`), Oannes: its Special rolls Poison 30% and builds the icon (heapAtApply like the Dagon, icon after the spark: `at` 21).
+- `scripts/learnPacketScratch.js` now also learns the words a missed Attack draws (`KEY.Attack`) and the combination of moves in a round (`A+B`), which is the open "missed-Attack words" item for the enemies whose words are skipped; only Oannes was run so far (re-run it for the six enemies to turn their missed-Attack words into gaps).
+- Oannes Special words are skipped in `generateMoveWords.js` (4 samples, target-dependent words).

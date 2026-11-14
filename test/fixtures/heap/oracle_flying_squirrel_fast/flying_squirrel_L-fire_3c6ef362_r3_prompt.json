@@ -1,0 +1,19 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x80189840", "0x801880c8"],
+  "build": "v10",
+  "fight": "flying_squirrel, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018cef8", "0x8018ce88", "0x8018cd18", "0x8018cba8", "0x8018cfd0", "0x8018cb00", "0x8018cad8", "0x8018c968", "0x8018c7f8", "0x8018cb48", "0x8018c740", "0x8018c710", "0x8018c5a0", "0x8018c430", "0x8018c798", "0x8018c380", "0x8018c350", "0x8018c1e0", "0x8018c070", "0x8018c3d0", "0x8018bfa0", "0x8018bf60", "0x8018bdf0", "0x8018bc80", "0x8018c010", "0x8018bbe0", "0x8018bbb8", "0x8018ba48", "0x8018b8d8", "0x8018bc20", "0x8018b850", "0x8018b838", "0x8018b6c8", "0x8018b558", "0x8018b878", "0x8018b388", "0x8018b2c8", "0x8018b158", "0x8018afe8", "0x8018b4f8", "0x8018afb8", "0x8018d030", "0x80189840", "0x801880c8"],
+  "file": "flying_squirrel_L-fire_3c6ef362_r3_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7235], ["0x801902b8", 60]],
+  "freeListRaw": [["0x801902b8", 60], ["0x80182000", 3096]],
+  "menuState": "0x8018d030",
+  "moment": "Fight prompt of round 3",
+  "name": "flying_squirrel_L-fire_3c6ef362_r3_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire",
+  "round": 3,
+  "rover": "0x801902b8",
+  "seed": "0x3c6ef362"
+}

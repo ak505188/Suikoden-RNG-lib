@@ -1,0 +1,19 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x8018a6b0", "0x80188f38"],
+  "build": "v10",
+  "fight": "oannes, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018dd68", "0x8018dcf8", "0x8018db88", "0x8018da18", "0x8018de40", "0x8018d970", "0x8018d948", "0x8018d7d8", "0x8018d668", "0x8018d9b8", "0x8018d5b0", "0x8018d580", "0x8018d410", "0x8018d2a0", "0x8018d608", "0x8018d1f0", "0x8018d1c0", "0x8018d050", "0x8018cee0", "0x8018d240", "0x8018ce10", "0x8018cdd0", "0x8018cc60", "0x8018caf0", "0x8018ce80", "0x8018ca50", "0x8018ca28", "0x8018c8b8", "0x8018c748", "0x8018ca90", "0x8018c6c0", "0x8018c6a8", "0x8018c538", "0x8018c3c8", "0x8018c6e8", "0x8018c1f8", "0x8018c138", "0x8018bfc8", "0x8018be58", "0x8018c368", "0x8018be28", "0x8018dea0", "0x8018a6b0", "0x80188f38"],
+  "file": "oannes_L-fire-slow_3c6ef362_r3_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7697], ["0x80191128", 30]],
+  "freeListRaw": [["0x80191128", 30], ["0x80182000", 3558]],
+  "menuState": "0x8018dea0",
+  "moment": "Fight prompt of round 3",
+  "name": "oannes_L-fire-slow_3c6ef362_r3_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire-slow",
+  "round": 3,
+  "rover": "0x80191128",
+  "seed": "0x3c6ef362"
+}

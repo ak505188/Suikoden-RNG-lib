@@ -1,0 +1,19 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x80189930", "0x801881b8"],
+  "build": "v10",
+  "fight": "flying_squirrel, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018cfe8", "0x8018cf78", "0x8018ce08", "0x8018cc98", "0x8018d0c0", "0x8018cbf0", "0x8018cbc8", "0x8018ca58", "0x8018c8e8", "0x8018cc38", "0x8018c830", "0x8018c800", "0x8018c690", "0x8018c520", "0x8018c888", "0x8018c470", "0x8018c440", "0x8018c2d0", "0x8018c160", "0x8018c4c0", "0x8018c090", "0x8018c050", "0x8018bee0", "0x8018bd70", "0x8018c100", "0x8018bcd0", "0x8018bca8", "0x8018bb38", "0x8018b9c8", "0x8018bd10", "0x8018b940", "0x8018b928", "0x8018b7b8", "0x8018b648", "0x8018b968", "0x8018b478", "0x8018b3b8", "0x8018b248", "0x8018b0d8", "0x8018b5e8", "0x8018b0a8", "0x8018d120", "0x80189930", "0x801881b8"],
+  "file": "flying_squirrel_L-fire-slow_3c6ef362_r4_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7265], ["0x801903a8", 30]],
+  "freeListRaw": [["0x801903a8", 30], ["0x80182000", 3126]],
+  "menuState": "0x8018d120",
+  "moment": "Fight prompt of round 4",
+  "name": "flying_squirrel_L-fire-slow_3c6ef362_r4_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire-slow",
+  "round": 4,
+  "rover": "0x801903a8",
+  "seed": "0x3c6ef362"
+}

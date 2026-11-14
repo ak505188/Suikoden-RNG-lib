@@ -87,7 +87,11 @@ for (const [file, moves] of Object.entries(MOVES)) {
 // every other package with a one-kind extractor entry: the table of the allocation count that the derived move's events have (the move name from the labelled types)
 {
   // (moves whose table states a wrong word in an oracle: left to the events only; SKIP env for experiments)
-  const SKIP = new Set((process.env.SKIP ?? '').split(',').filter(Boolean));
+  const SKIP = new Set([
+    // (Oannes' Special: its spark's words follow the target's position and the table has 4 samples: a wrong word in the 3c6ef362 oracle)
+    'OANNES.Special',
+    ...(process.env.SKIP ?? '').split(',').filter(Boolean),
+  ]);
   const HAND = new Set([
     'wyvern',
     'clay_doll',

@@ -1,0 +1,302 @@
+[
+ {
+  "HP": 322,
+  "key": "KASUMI",
+  "rune": {
+   "id": 21
+  },
+  "MP": [
+   3,
+   1,
+   0,
+   0
+  ],
+  "EXP": 100,
+  "LVL": 41,
+  "id": 23,
+  "stats": {
+   "PWR": 122,
+   "SKL": 151,
+   "DEF": 66,
+   "SPD": 1,
+   "MGC": 52,
+   "LUK": 92,
+   "HP": 322
+  },
+  "weapon": {
+   "lvl": 6,
+   "runePiece": {
+    "amount": 0,
+    "element": "NONE"
+   }
+  },
+  "inventory": [
+   {
+    "slot": "HEAD",
+    "id": 1
+   },
+   {
+    "slot": "BODY",
+    "id": 12
+   },
+   {
+    "slot": "SHIELD",
+    "id": 67
+   },
+   {
+    "slot": "ACCESSORY_1",
+    "id": 38
+   },
+   {
+    "id": 65
+   }
+  ],
+  "status": {
+   "balloon": 0,
+   "poison": false
+  }
+ },
+ {
+  "HP": 297,
+  "key": "CAMILLE",
+  "rune": {
+   "id": 2
+  },
+  "MP": [
+   5,
+   4,
+   3,
+   1
+  ],
+  "EXP": 137,
+  "LVL": 30,
+  "id": 3,
+  "stats": {
+   "PWR": 61,
+   "SKL": 72,
+   "DEF": 59,
+   "SPD": 64,
+   "MGC": 150,
+   "LUK": 84,
+   "HP": 297
+  },
+  "weapon": {
+   "lvl": 2,
+   "runePiece": {
+    "amount": 0,
+    "element": "NONE"
+   }
+  },
+  "inventory": [
+   {
+    "id": 13,
+    "slot": "BODY",
+    "locked": true
+   },
+   {
+    "id": 52,
+    "slot": "ACCESSORY_1",
+    "locked": true
+   },
+   {
+    "id": 62
+   },
+   {
+    "id": 164
+   }
+  ],
+  "status": {
+   "balloon": 0,
+   "poison": false
+  }
+ },
+ {
+  "HP": 488,
+  "key": "PAHN",
+  "rune": {
+   "id": 6
+  },
+  "MP": [
+   4,
+   2,
+   1,
+   0
+  ],
+  "EXP": 174,
+  "LVL": 44,
+  "id": 6,
+  "stats": {
+   "PWR": 139,
+   "SKL": 88,
+   "DEF": 127,
+   "SPD": 77,
+   "MGC": 38,
+   "LUK": 70,
+   "HP": 488
+  },
+  "weapon": {
+   "lvl": 5,
+   "runePiece": {
+    "amount": 0,
+    "element": "NONE"
+   }
+  },
+  "inventory": [
+   {
+    "slot": "BODY",
+    "id": 13
+   },
+   {
+    "slot": "ACCESSORY_1",
+    "id": 51
+   }
+  ],
+  "status": {
+   "balloon": 0,
+   "poison": false
+  }
+ },
+ {
+  "HP": 412,
+  "key": "CLEO",
+  "rune": {
+   "id": 1
+  },
+  "MP": [
+   7,
+   5,
+   3,
+   1
+  ],
+  "EXP": 211,
+  "LVL": 38,
+  "id": 1,
+  "stats": {
+   "PWR": 98,
+   "SKL": 110,
+   "DEF": 92,
+   "SPD": 1,
+   "MGC": 95,
+   "LUK": 79,
+   "HP": 412
+  },
+  "weapon": {
+   "lvl": 7,
+   "runePiece": {
+    "amount": 0,
+    "element": "NONE"
+   }
+  },
+  "inventory": [
+   {
+    "slot": "BODY",
+    "id": 13
+   }
+  ],
+  "status": {
+   "balloon": 0,
+   "poison": false
+  }
+ },
+ {
+  "HP": 365,
+  "key": "GREMIO",
+  "rune": {
+   "id": 29
+  },
+  "MP": [
+   6,
+   4,
+   2,
+   0
+  ],
+  "EXP": 248,
+  "LVL": 35,
+  "id": 2,
+  "stats": {
+   "PWR": 118,
+   "SKL": 96,
+   "DEF": 104,
+   "SPD": 88,
+   "MGC": 41,
+   "LUK": 63,
+   "HP": 365
+  },
+  "weapon": {
+   "lvl": 4,
+   "runePiece": {
+    "amount": 0,
+    "element": "NONE"
+   }
+  },
+  "inventory": [
+   {
+    "id": 81
+   },
+   {
+    "quantity": 254,
+    "id": 73
+   },
+   {
+    "id": 17
+   },
+   {
+    "id": 144
+   },
+   {
+    "quantity": 1,
+    "id": 72
+   }
+  ],
+  "status": {
+   "balloon": 0,
+   "poison": false
+  }
+ },
+ {
+  "HP": 270,
+  "key": "KAMANDOL",
+  "rune": {
+   "id": 30
+  },
+  "MP": [
+   9,
+   7,
+   5,
+   3
+  ],
+  "EXP": 285,
+  "LVL": 46,
+  "id": 67,
+  "stats": {
+   "PWR": 48,
+   "SKL": 66,
+   "DEF": 61,
+   "SPD": 52,
+   "MGC": 171,
+   "LUK": 58,
+   "HP": 270
+  },
+  "weapon": {
+   "lvl": 3,
+   "runePiece": {
+    "amount": 0,
+    "element": "NONE"
+   }
+  },
+  "inventory": [
+   {
+    "slot": "BODY",
+    "id": 11
+   },
+   {
+    "slot": "ACCESSORY_1",
+    "id": 28
+   }
+  ],
+  "status": {
+   "balloon": 0,
+   "poison": false
+  }
+ }
+]

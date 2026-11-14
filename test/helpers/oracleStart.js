@@ -8,16 +8,27 @@ import { STATUS } from '../../lib/Game/Constants.js';
 import { RUNES } from '../../lib/Game/Magic/Runes.js';
 import { CASTS, defend } from './heapScenarios.js';
 import Rounds from '../fixtures/enemies/crystal_core_lv60_hp5000_rounds.json' with { type: 'json' };
+import NSlow from '../fixtures/heap/tables/parties/N-slow.json' with { type: 'json' };
+import NFast from '../fixtures/heap/tables/parties/N-fast.json' with { type: 'json' };
 
 const run = /** @type {any} */ (Rounds).runs.find(
   (/** @type {any} */ r) => r.scenario === 'kill_spell',
 );
 
+// The oracle's recorded party, by `oracle.party` ('L' when absent, the two generality-batch characters derived from the Crystal Core fixture with slots 0/3 slowed for the 'slow'
+// tag; 'N' is ASK 52's party, recorded with its own slow/fast character files, so no SPD hack is needed). Every oracle so far uses 'L' or 'N'; a third party adds a case here.
+/** @type {Record<string, { slow: string, fast: string }>} */
+export const PARTY_TAGS = {
+  L: { slow: 'L-fire-slow', fast: 'L-fire' },
+  N: { slow: 'N-slow', fast: 'N-fast' },
+};
+
 /** @param {(typeof import('./oracleManifest.js').ORACLES)[number]} oracle @param {string} seed */
 export function startOracle(oracle, seed) {
+  const tag = PARTY_TAGS[oracle.party ?? 'L'][oracle.fast ? 'fast' : 'slow'];
   const dir = new URL(`../fixtures/heap/${oracle.dir}/`, import.meta.url);
   const load = (/** @type {number} */ r) => {
-    const stem = `${oracle.name}_${oracle.fast ? 'L-fire' : 'L-fire-slow'}_${seed}_r${r}_prompt`;
+    const stem = `${oracle.name}_${tag}_${seed}_r${r}_prompt`;
     return {
       sidecar: JSON.parse(fs.readFileSync(new URL(`${stem}.json`, dir), 'utf8')),
       arena: new Uint8Array(fs.readFileSync(new URL(`${stem}.bin`, dir))),
@@ -32,12 +43,21 @@ export function startOracle(oracle, seed) {
       battleBlocks: [Number(first.sidecar.battleBlocks[0]), Number(first.sidecar.battleBlocks[1])],
     },
     // (the draw index at the first prompt: the recorded F1 index of round 1; the later rounds' follow from the battle's ticks, ASK 35)
-    { party: oracle.fast ? 'L-fire' : 'L-fire-slow', index: oracle.index, menuFrames: 19 },
+    { party: tag, index: oracle.index, menuFrames: 19 },
   );
-  const characters = structuredClone(run.characters);
-  if (!oracle.fast) {
-    characters[0].stats.SPD = 1;
-    characters[3].stats.SPD = 1;
+  let characters;
+  if (oracle.party === 'N') {
+    // (N-slow / N-fast list their characters as Kasumi, Camille, Pahn, Cleo, Gremio, Kamandol; the Fight menu's rows for this formation
+    // are Cleo, Pahn, Gremio, Kasumi, Camille, Kamandol (read back from the ASK 52 recording's window 0: a battle-slot order, not the file's).
+    // Both already carry the slowed slots' SPD 1 in battle-slot order (0 and 3 = Cleo, Kasumi).
+    const order = [3, 2, 4, 0, 1, 5];
+    characters = order.map((i) => structuredClone(oracle.fast ? NFast : NSlow)[i]);
+  } else {
+    characters = structuredClone(run.characters);
+    if (!oracle.fast) {
+      characters[0].stats.SPD = 1;
+      characters[3].stats.SPD = 1;
+    }
   }
   const rng = new RNG(0);
   const round = { n: 1 };

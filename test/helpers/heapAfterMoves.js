@@ -45,7 +45,8 @@ export function liveWords(move, kind = 'after_move', suffix = '') {
   const rows = {};
   const text = fs.readFileSync(new URL(`heap_${kind}_words_${move}${suffix}.txt`, DIR), 'utf8');
   for (const line of text.split('\n')) {
-    const m = line.match(/^(\w+) seed (\w+) \| (.*)$/);
+    // (a later extractor annotates the row with the enemy's moves before the spell name, `[moves r1=...] FlamingArrow seed ... | ...`: skipped)
+    const m = line.match(/^(?:\[.*?\]\s*)?(\w+) seed (\w+) \| (.*)$/);
     if (m) ((rows[m[1]] ??= {})[m[2]] ??= []).push(m[3]);
   }
   /** @type {Record<string, Record<string, any>>} */

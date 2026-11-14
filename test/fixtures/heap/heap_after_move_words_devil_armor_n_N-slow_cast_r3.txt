@@ -1,0 +1,17 @@
+oracle casts: devil_armor_n party N-slow, 2 Defend rounds before the cast (cast = round 3, RNG seed + round), enemy force 10
+[moves r1=AttackHit(223f e1:f032>f030>f0c0) r2=AttackHit(203f e1:f030>f032>f0c0)] FlamingArrow seed 9e3779b1 | live 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 | rand calls real 516, from live words 516, baked 516 | ctx 80190610 | enemyFirst=false allocsBeforeCtx=32
+[moves r1=AttackHit(223f e1:f032>f030>f0c0) r2=AttackHit(203f e1:f030>f032>f0c0)] FlamingArrow seed 3c6ef362 | live 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 | rand calls real 512, from live words 512, baked 512 | ctx 80190610 | enemyFirst=false allocsBeforeCtx=32
+[moves r1=AttackHit(223f e1:f032>f030>f0c0) r2=AttackHit(203f e1:f030>f032>f0c0)] FlamingArrow seed daa66d13 | live 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 | rand calls real 516, from live words 516, baked 516 | ctx 80190610 | enemyFirst=false allocsBeforeCtx=32
+[moves r1=AttackHit(223f e1:f032>f030>f0c0) r2=AttackHit(203f e1:f030>f032>f0c0)] Explosion seed 9e3779b1: only 0 of 30 particle allocs / ctx nil
+[moves r1=AttackHit(223f e1:f032>f030>f0c0) r2=AttackHit(203f e1:f030>f032>f0c0)] Explosion seed 3c6ef362: only 0 of 30 particle allocs / ctx nil
+[moves r1=AttackHit(223f e1:f032>f030>f0c0) r2=AttackHit(203f e1:f030>f032>f0c0)] Explosion seed daa66d13: only 0 of 30 particle allocs / ctx nil
+[moves r1=AttackHit(223f e1:f032>f030>f0c0) r2=AttackHit(203f e1:f030>f032>f0c0)] Thor seed 9e3779b1: only 0 of 20 particle allocs / ctx nil
+[moves r1=AttackHit(223f e1:f032>f030>f0c0) r2=AttackHit(203f e1:f030>f032>f0c0)] Thor seed 3c6ef362: only 0 of 20 particle allocs / ctx nil
+[moves r1=AttackHit(223f e1:f032>f030>f0c0) r2=AttackHit(203f e1:f030>f032>f0c0)] Thor seed daa66d13: only 0 of 20 particle allocs / ctx nil
+[moves r1=AttackHit(223f e1:f032>f030>f0c0) r2=AttackHit(203f e1:f030>f032>f0c0)] BlackShadow seed 9e3779b1: struct alloc never seen
+[moves r1=AttackHit(223f e1:f032>f030>f0c0) r2=AttackHit(203f e1:f030>f032>f0c0)] BlackShadow seed 3c6ef362: struct alloc never seen
+[moves r1=AttackHit(223f e1:f032>f030>f0c0) r2=AttackHit(203f e1:f030>f032>f0c0)] BlackShadow seed daa66d13: struct alloc never seen
+[moves r1=AttackHit(223f e1:f032>f030>f0c0) r2=AttackHit(203f e1:f030>f032>f0c0)] Hell seed 9e3779b1: struct alloc never seen
+[moves r1=AttackHit(223f e1:f032>f030>f0c0) r2=AttackHit(203f e1:f030>f032>f0c0)] Hell seed 3c6ef362: struct alloc never seen
+[moves r1=AttackHit(223f e1:f032>f030>f0c0) r2=AttackHit(203f e1:f030>f032>f0c0)] Hell seed daa66d13: struct alloc never seen
+done

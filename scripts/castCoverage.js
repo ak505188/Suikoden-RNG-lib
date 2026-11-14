@@ -4,13 +4,13 @@
 // usage: node scripts/castCoverage.js
 import fs from 'node:fs';
 import { ORACLES } from '../test/helpers/oracleManifest.js';
-import { castOracle } from '../test/helpers/oracleStart.js';
+import { castOracle, PARTY_TAGS } from '../test/helpers/oracleStart.js';
 import { liveWords } from '../test/helpers/heapAfterMoves.js';
 
 /** @type {Record<string, { casts: number, unknown: number, bySpell: Record<string, number> }>} */
 const out = {};
 for (const oracle of ORACLES) {
-  const tag = oracle.fast ? 'L-fire' : 'L-fire-slow';
+  const tag = PARTY_TAGS[oracle.party ?? 'L'][oracle.fast ? 'fast' : 'slow'];
   const entry = (out[`${oracle.name}${oracle.fast ? '/fast' : ''}`] = {
     casts: 0,
     unknown: 0,

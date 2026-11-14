@@ -12,7 +12,7 @@ import { RUNES } from '../../lib/Game/Magic/Runes.js';
 import { CASTS, defend } from '../helpers/heapScenarios.js';
 import { liveList, liveWords } from '../helpers/heapAfterMoves.js';
 import { ORACLES } from '../helpers/oracleManifest.js';
-import { startOracle, castOracle } from '../helpers/oracleStart.js';
+import { startOracle, castOracle, PARTY_TAGS } from '../helpers/oracleStart.js';
 import Rounds from '../fixtures/enemies/crystal_core_lv60_hp5000_rounds.json' with { type: 'json' };
 
 const start = startOracle;
@@ -53,7 +53,7 @@ for (const oracle of ORACLES) {
     const live = liveWords(
       /** @type {any} */ (oracle.name),
       'after_move',
-      `_${oracle.fast ? 'L-fire' : 'L-fire-slow'}_cast_r${before + 1}`,
+      `_${PARTY_TAGS[oracle.party ?? 'L'][oracle.fast ? 'fast' : 'slow']}_cast_r${before + 1}`,
     );
     describe(`${oracle.label}: the spells cast after ${before} Defend round(s)`, () => {
       for (const spell of /** @type {const} */ ([

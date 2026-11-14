@@ -1616,5 +1616,46 @@
       "free": 2,
       "menu": 2724
     }
+  },
+  {
+    "name": "devil_armor_n",
+    "label": "a Devil Armor (N party)",
+    "dir": "oracle_devil_armor_n_slow",
+    "enemies": [
+      "DEVIL_ARMOR"
+    ],
+    "party": "N",
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 100,
+      "menu": 6000
+    }
+  },
+  {
+    "name": "devil_armor_n",
+    "label": "a Devil Armor (N party), fast party",
+    "dir": "oracle_devil_armor_n_fast",
+    "enemies": [
+      "DEVIL_ARMOR"
+    ],
+    "fast": true,
+    "party": "N",
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 100,
+      "menu": 6000
+    }
   }
 ]

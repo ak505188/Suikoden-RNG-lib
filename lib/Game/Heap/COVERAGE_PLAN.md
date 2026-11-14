@@ -105,3 +105,7 @@ Registered now: 36 enemies at level 3, 119 of 243 groups fully verified. Still o
 - Oannes Special words are skipped in `generateMoveWords.js` (4 samples, target-dependent words).
 
 - Devil Shield registered (2 shields): the two stale free-memory words (merged-away allocator header at 0x80188578 after two Specials in a round) and the scene words of the Special / missed Attack rounds are learned by `learnPacketScratch.js` (now also learns absolute free-memory words under the key `free`, and names a second use of a move in a round `...x2`). Gaps are large (~1300-2700 words after Specials).
+
+### Missed-Attack word tables back (2026-11-14)
+
+The ask45 tables of a missed Attack are generated again, under the name `AttackMiss` (a landed Attack takes the hit's events and no table; hand-written `Attack` tables still serve both). Where they state wrong words in an oracle, `learnPacketScratch.js` (run over every registered oracle) turns those into unknown words: Kobold bow, Ninja, Mirage, Hell Hound 2, Oannes, Devil Shield have entries; Death Boar, Death Machine, Earth Golem and Rock Buster need none now.

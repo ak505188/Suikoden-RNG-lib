@@ -14,7 +14,7 @@ for (const k of Object.keys(PACKET_SCRATCH)) delete PACKET_SCRATCH[k];
 /** @type {Record<string, Record<string, Set<number>>>} */
 const found = {};
 for (const oracle of ORACLES.filter((o) => packages.includes(o.name))) {
-  for (const seed of ['9e3779b1', '3c6ef362', 'daa66d13']) {
+  for (const seed of oracle.seeds ?? ['9e3779b1', '3c6ef362', 'daa66d13']) {
     const { heap, battle, rng, load, round } = startOracle(oracle, seed);
     /** @type {string[]} */
     let moves = [];

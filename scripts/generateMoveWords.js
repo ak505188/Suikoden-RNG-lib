@@ -125,8 +125,9 @@ for (const [file, moves] of Object.entries(MOVES)) {
         if (words.length) table.push([alloc.index, words]);
       }
       // (a missed Attack's table states a wrong word in the Death Boar, Death Machine, Kobold, Ninja, Earth Golem and Rock Buster oracles, and the Ninja's Special: events only there)
-      if (name === 'Attack' || (name === 'Special' && key.startsWith('NINJA'))) continue;
-      if (table.length && !SKIP.has(`${key}.${name}`)) (out[key] ??= {})[name] = table;
+      if (name === 'Special' && key.startsWith('NINJA')) continue;
+      if (table.length && !SKIP.has(`${key}.${name}`))
+        (out[key] ??= {})[name === 'Attack' ? 'AttackMiss' : name] = table;
     }
   }
 }

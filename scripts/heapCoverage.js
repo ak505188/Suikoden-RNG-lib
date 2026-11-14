@@ -49,6 +49,32 @@ function level(key) {
   return 0;
 }
 
+// scripts/castCoverage.js: the recorded casts of each oracle and how many read a word the simulator cannot give (the metric that matters: every move frees what it allocates, the unknown words lie mostly where no spell allocates)
+/** @type {Record<string, { casts: number, unknown: number }>} */
+const CAST_COVERAGE = (() => {
+  try {
+    return JSON.parse(
+      fs.readFileSync(
+        new URL('../test/fixtures/heap/tables/cast_coverage.json', import.meta.url),
+        'utf8',
+      ),
+    );
+  } catch {
+    return {};
+  }
+})();
+const castStatsOf = (/** @type {string} */ key) => {
+  let casts = 0;
+  let unknown = 0;
+  for (const o of ORACLES)
+    if (o.enemies.includes(key)) {
+      const e = CAST_COVERAGE[`${o.name}${o.fast ? '/fast' : ''}`];
+      casts += e?.casts ?? 0;
+      unknown += e?.unknown ?? 0;
+    }
+  return { casts, unknown };
+};
+
 export const rows = Object.keys(ENEMIES).map((key) => {
   const moves = Object.keys(ENEMY_MOVES).filter((m) => m === key || m.startsWith(`${key}_`));
   return {
@@ -65,6 +91,7 @@ export const rows = Object.keys(ENEMIES).map((key) => {
     casts:
       ORACLES.some((o) => o.enemies.includes(key) && (o.casts?.length ?? 0) > 0) ||
       OTHER_ORACLES.includes(key),
+    castStats: castStatsOf(key),
     level: level(key),
   };
 });
@@ -102,6 +129,7 @@ const lines = [
   `- enemies: ${rows.length} (${rows.filter((r) => r.groups > 0).length} appear in random encounters), by level: ${[3, 2, 1, 0].map((l) => `L${l} ${rows.filter((r) => r.level === l).length}`).join(', ')}`,
   `- random-encounter groups: ${total}; every enemy at level >= 1: ${nCovered}; every enemy verified (level 3): ${nFully}`,
   `- of the verified enemies, ${rows.filter((r) => r.level === 3 && r.casts).length} also have the five spells' casts verified (the others: rounds only, layout / HP / menu / free memory)`,
+  `- recorded spell casts: ${Object.values(CAST_COVERAGE).reduce((n, e) => n + e.casts, 0)}, of which ${Object.values(CAST_COVERAGE).reduce((n, e) => n + e.unknown, 0)} read a word the simulator cannot give (scripts/castCoverage.js; the rest read only known words, none wrong)`,
   `- custom AI (scripted moves): ${rows.filter((r) => r.ai === 'custom').length} enemies; default AI (Attack only): ${rows.filter((r) => r.ai === 'default').length}`,
   '',
   '## Next recordings (the enemy whose oracle completes the most groups first)',
@@ -117,13 +145,13 @@ const lines = [
   '',
   '## Every enemy',
   '',
-  '| enemy | LVL | level | groups | AI | scripted moves | events | words | oracle | casts verified |',
-  '|---|---|---|---|---|---|---|---|---|---|',
+  '| enemy | LVL | level | groups | AI | scripted moves | events | words | oracle | casts verified | casts reading unknown words |',
+  '|---|---|---|---|---|---|---|---|---|---|---|',
   ...rows
     .sort((a, b) => b.level - a.level || b.groups - a.groups)
     .map(
       (r) =>
-        `| ${r.name} (${r.key}) | ${ENEMIES[/** @type {keyof typeof ENEMIES} */ (r.key)]?.LVL} | ${r.level} | ${r.groups} | ${r.ai} | ${r.moves.join(', ')} | ${r.events.join(', ')} | ${r.words.join(', ')} | ${r.oracle.join(', ')} | ${r.casts ? 'yes' : 'no'} |`,
+        `| ${r.name} (${r.key}) | ${ENEMIES[/** @type {keyof typeof ENEMIES} */ (r.key)]?.LVL} | ${r.level} | ${r.groups} | ${r.ai} | ${r.moves.join(', ')} | ${r.events.join(', ')} | ${r.words.join(', ')} | ${r.oracle.join(', ')} | ${r.casts ? 'yes' : 'no'} | ${r.castStats.casts ? `${r.castStats.unknown} of ${r.castStats.casts}` : ''} |`,
     ),
   '',
 ];

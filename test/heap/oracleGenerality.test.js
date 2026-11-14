@@ -12,7 +12,7 @@ import { RUNES } from '../../lib/Game/Magic/Runes.js';
 import { CASTS, defend } from '../helpers/heapScenarios.js';
 import { liveList, liveWords } from '../helpers/heapAfterMoves.js';
 import { ORACLES } from '../helpers/oracleManifest.js';
-import { startOracle } from '../helpers/oracleStart.js';
+import { startOracle, castOracle } from '../helpers/oracleStart.js';
 import Rounds from '../fixtures/enemies/crystal_core_lv60_hp5000_rounds.json' with { type: 'json' };
 
 const start = startOracle;
@@ -43,56 +43,11 @@ for (const oracle of ORACLES) {
     });
   }
 
-  /** @param {string} seed @param {number} before @param {string} spell */
-  const cast = (seed, before, spell) => {
-    const { heap, battle, rng, round } = start(oracle, seed);
-    const out = { calls: -1, pred: /** @type {any} */ (null), uncertain: -1 };
-    let on = false;
-    for (const method of /** @type {const} */ (['castSpell', 'castFlamingArrow'])) {
-      const original = /** @type {(...a: any[]) => any} */ (heap[method]).bind(heap);
-      /** @type {any} */ (heap)[method] = (/** @type {any[]} */ ...args) => {
-        const r = /** @type {RNG} */ (args[args.length - 1]);
-        const begin = r.count;
-        const result = original(...args);
-        if (on) out.calls = r.count - begin;
-        return result;
-      };
-    }
-    for (const method of /** @type {const} */ (['predictParticles', 'predictSoulEater'])) {
-      const original = /** @type {(...a: any[]) => any} */ (heap[method]).bind(heap);
-      /** @type {any} */ (heap)[method] = (/** @type {any[]} */ ...args) => {
-        const result = original(...args);
-        if (on) out.pred = result;
-        return result;
-      };
-    }
-    for (let r = 1; r <= before + 1; r++) {
-      round.n = r;
-      const casters = new Set([
-        3,
-        ...Object.keys(CASTS[spell].acts).map(Number),
-        ...Object.keys(CASTS[spell].runes).map(Number),
-      ]);
-      battle.party.combatants.slice(0, 6).forEach((c, i) => {
-        if (c.HP > 0) c.HP = c.stats.HP - 1;
-        // (the recording's casters are never silenced: the monsters' status rolls of the earlier rounds may land on them, the harness casts anyway;
-        // the other members keep their status, so no second icon is made for them)
-        if (r === before + 1 && casters.has(i)) c.status[STATUS.SILENCE] = false;
-      });
-      const actions = Array(6).fill(defend);
-      if (r === before + 1) {
-        on = true;
-        if (spell !== 'Thor') setRune(battle, 3, 2);
-        for (const [i, id] of Object.entries(CASTS[spell].runes))
-          setRune(battle, Number(i), /** @type {number} */ (id));
-        for (const [i, a] of Object.entries(CASTS[spell].acts)) actions[Number(i)] = a;
-      }
-      rng.raw = (parseInt(seed, 16) + r) >>> 0;
-      battle.playTurn(actions);
-    }
-    out.uncertain = heap.uncertainCasts;
-    return out;
-  };
+  const cast = (
+    /** @type {string} */ seed,
+    /** @type {number} */ before,
+    /** @type {string} */ spell,
+  ) => castOracle(oracle, seed, before, spell);
 
   for (const before of oracle.casts ?? [1, 2, 3]) {
     const live = liveWords(

@@ -1,0 +1,485 @@
+{
+ "clay_doll": {
+  "casts": 30,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "kobold2": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "banshee": {
+  "casts": 45,
+  "unknown": 6,
+  "bySpell": {
+   "Explosion": 6
+  }
+ },
+ "wyvern": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "kobold2/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "banshee/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "wyvern/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "dwarf/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "dwarf": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "viperman_delf": {
+  "casts": 15,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "viperman_delf/fast": {
+  "casts": 15,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "devil_armor": {
+  "casts": 45,
+  "unknown": 27,
+  "bySpell": {
+   "Explosion": 9,
+   "BlackShadow": 9,
+   "Hell": 9
+  }
+ },
+ "devil_armor/fast": {
+  "casts": 45,
+  "unknown": 9,
+  "bySpell": {
+   "Explosion": 9
+  }
+ },
+ "hell_hound": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "crimson_dwarf": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "larvae": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "orc": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "simurgh": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "grizzly_bear": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "death_boar": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "death_boar/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "eagle_man": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "eagle_man/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "ivy": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "ivy/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "mad_ivy": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "mad_ivy/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "death_machine_a": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "death_machine_a/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "death_machine_b": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "death_machine_b/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "creeper": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "creeper/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "rock_buster": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "rock_buster/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "phantom": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "phantom/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "mirage": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "mirage/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "earth_golem": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "earth_golem/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "magus": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "magus/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "rabbit_bird": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "rabbit_bird/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "dagon": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "dagon/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "holly_fairy": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "holly_fairy/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "ninja": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "ninja/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "ninja_master": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "ninja_master/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "hawk_man": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "hawk_man/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "elite_soldier": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "elite_soldier/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "imperial_guards_sabre": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "imperial_guards_sabre/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "veteran_soldier_sabre": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "veteran_soldier_sabre/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "giant_snail": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "giant_snail/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "grave_master": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "grave_master/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "colossus": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "colossus/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "giant_slug": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "giant_slug/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "hell_hound_2": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "hell_hound_2/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "sorcerer": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "sorcerer/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "mirage_wm5": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "mirage_wm5/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "shadow_man": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "shadow_man/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "nightmare": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "nightmare/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "red_soldier_ant": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "red_soldier_ant/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "demon_sorcerer": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "demon_sorcerer/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "shadow": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "shadow/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "hell_unicorn": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "hell_unicorn/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "magic_shield": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "magic_shield/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "flying_squirrel": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "flying_squirrel/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "oannes": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "oannes/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "devil_shield": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "devil_shield/fast": {
+  "casts": 0,
+  "unknown": 0,
+  "bySpell": {}
+ }
+}

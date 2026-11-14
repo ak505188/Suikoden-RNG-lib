@@ -68,3 +68,9 @@ Registered now: 36 enemies at level 3, 119 of 243 groups fully verified. Still o
 ## Word tables, automatic (2026-11-13)
 
 `generateMoveWords.js` now maps every one-kind package's ask45 table to the derived move by allocation count (no hand mapping). Kept: the hit tables (AttackHit) and the Specials of Rock Buster, Earth Golem, Magus, Dagon, Magic Shield, Devil Shield. Left to events only: every missed Attack (its tables state a wrong word in six enemies' oracles) and the Ninja's Special. Menu gaps a round: Rock Buster 2748 -> 527, Earth Golem 2682 -> 493, Magus 2600 -> 1025; the others unchanged (their words were already carried).
+
+## Open after batch 1 (2026-11-13)
+
+- Devil Shield (two Specials in a round): layout, HP and menu exact, 2 words in free memory wrong (old allocator boundary words under the Specials' blocks: the order of the frees between the two shields is not exact, so a merged-away header holds other data in the game). Magic Shield: 4 packet-buffer scene words after a Special round. Both labelled (labels in scripts/data/moveLabels.json) but not registered.
+- Kobold mage group: needs the extractor's actor key per move type (ASK 49 question 1).
+- Batch 2 (ASK 49) waits for the user's go in the RE agent's session.

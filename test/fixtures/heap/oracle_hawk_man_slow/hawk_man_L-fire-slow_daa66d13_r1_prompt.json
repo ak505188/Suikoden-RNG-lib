@@ -1,0 +1,19 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x80189c80", "0x80188508"],
+  "build": "v10",
+  "fight": "hawk_man, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018d338", "0x8018d2c8", "0x8018d158", "0x8018cfe8", "0x8018d410", "0x8018cf40", "0x8018cf18", "0x8018cda8", "0x8018cc38", "0x8018cf88", "0x8018cb80", "0x8018cb50", "0x8018c9e0", "0x8018c870", "0x8018cbd8", "0x8018c7c0", "0x8018c790", "0x8018c620", "0x8018c4b0", "0x8018c810", "0x8018c3e0", "0x8018c3a0", "0x8018c230", "0x8018c0c0", "0x8018c450", "0x8018c020", "0x8018bff8", "0x8018be88", "0x8018bd18", "0x8018c060", "0x8018bc90", "0x8018bc78", "0x8018bb08", "0x8018b998", "0x8018bcb8", "0x8018b7c8", "0x8018b708", "0x8018b598", "0x8018b428", "0x8018b938", "0x8018b3f8", "0x8018d470", "0x80189c80", "0x80188508"],
+  "file": "hawk_man_L-fire-slow_daa66d13_r1_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7371]],
+  "freeListRaw": [["0x80182000", 3232]],
+  "menuState": "0x8018d470",
+  "moment": "Fight prompt of round 1",
+  "name": "hawk_man_L-fire-slow_daa66d13_r1_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire-slow",
+  "round": 1,
+  "rover": "0x80182000",
+  "seed": "0xdaa66d13"
+}

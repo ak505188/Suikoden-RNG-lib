@@ -1,0 +1,19 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x8018a060", "0x801888e8"],
+  "build": "v10",
+  "fight": "elite_soldier, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018d718", "0x8018d6a8", "0x8018d538", "0x8018d3c8", "0x8018d7f0", "0x8018d320", "0x8018d2f8", "0x8018d188", "0x8018d018", "0x8018d368", "0x8018cf60", "0x8018cf30", "0x8018cdc0", "0x8018cc50", "0x8018cfb8", "0x8018cba0", "0x8018cb70", "0x8018ca00", "0x8018c890", "0x8018cbf0", "0x8018c7c0", "0x8018c780", "0x8018c610", "0x8018c4a0", "0x8018c830", "0x8018c400", "0x8018c3d8", "0x8018c268", "0x8018c0f8", "0x8018c440", "0x8018c070", "0x8018c058", "0x8018bee8", "0x8018bd78", "0x8018c098", "0x8018bba8", "0x8018bae8", "0x8018b978", "0x8018b808", "0x8018bd18", "0x8018b7d8", "0x8018d850", "0x8018a060", "0x801888e8"],
+  "file": "elite_soldier_L-fire_9e3779b1_r2_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7495]],
+  "freeListRaw": [["0x80182000", 3356]],
+  "menuState": "0x8018d850",
+  "moment": "Fight prompt of round 2",
+  "name": "elite_soldier_L-fire_9e3779b1_r2_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire",
+  "round": 2,
+  "rover": "0x80182000",
+  "seed": "0x9e3779b1"
+}

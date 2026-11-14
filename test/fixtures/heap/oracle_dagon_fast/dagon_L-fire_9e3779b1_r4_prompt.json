@@ -1,0 +1,19 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x8018a990", "0x80189218"],
+  "build": "v10",
+  "fight": "dagon, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018e018", "0x8018dfa8", "0x8018de38", "0x8018dcc8", "0x8018e0f0", "0x8018dc40", "0x8018dc28", "0x8018dab8", "0x8018d948", "0x8018dc68", "0x8018d890", "0x8018d860", "0x8018d6f0", "0x8018d580", "0x8018d8e8", "0x8018d4d0", "0x8018d4a0", "0x8018d330", "0x8018d1c0", "0x8018d520", "0x8018d0f0", "0x8018d0b0", "0x8018cf40", "0x8018cdd0", "0x8018d160", "0x8018cd30", "0x8018cd08", "0x8018cb98", "0x8018ca28", "0x8018cd70", "0x8018c9a0", "0x8018c988", "0x8018c818", "0x8018c6a8", "0x8018c9c8", "0x8018c4d8", "0x8018c418", "0x8018c2a8", "0x8018c138", "0x8018c648", "0x8018c108", "0x8018e150", "0x8018a990", "0x80189218"],
+  "file": "dagon_L-fire_9e3779b1_r4_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7783]],
+  "freeListRaw": [["0x80182000", 3650]],
+  "menuState": "0x8018e150",
+  "moment": "Fight prompt of round 4",
+  "name": "dagon_L-fire_9e3779b1_r4_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire",
+  "round": 4,
+  "rover": "0x80182000",
+  "seed": "0x9e3779b1"
+}

@@ -24,11 +24,59 @@ function pack(events) {
   return { events: events.map((e) => e[1]), groups };
 }
 
+// scripts/labelMoveTypes.js: the move the simulator's AI chose per recorded round, which names the variants (the extractor's names are the footprint's guess)
+const LABELS = (() => {
+  try {
+    return JSON.parse(fs.readFileSync(new URL('./data/moveLabels.json', import.meta.url), 'utf8'));
+  } catch {
+    return {};
+  }
+})();
+
+/**
+ * The extractor's types regrouped by the label of their rounds: each (type, variant) goes to the type of its label (the extractor's name where its rounds have none or disagree).
+ * @param {string} name @param {any} data @returns {{ types: any[], rounds: any[] }}
+ */
+function relabel(name, data) {
+  const labels = LABELS[name];
+  if (!labels) return { types: data.move_types, rounds: data.rounds };
+  /** @type {any[]} */
+  const types = [];
+  /** @type {Map<string, number>} */
+  const variantIndex = new Map();
+  const rounds = data.rounds.map((/** @type {any} */ r) => {
+    const t = data.move_types.find((/** @type {any} */ x) => x.id === r.move_type);
+    const label =
+      labels[`${r.party}/${String(r.file).slice(-8)}/${r.round}`] ?? /** @type {string} */ (t.name);
+    let target = types.find((x) => x.origin === t.id && x.name === label);
+    if (!target) {
+      target = { ...t, id: types.length, name: label, samples: 0, variants: [], origin: t.id };
+      types.push(target);
+    }
+    // (a variant whose rounds carry two labels is copied: the same events, each label's own rounds)
+    const key = `${target.id}|${r.variant}`;
+    let vi = variantIndex.get(key);
+    if (vi === undefined) {
+      vi = target.variants.length;
+      variantIndex.set(key, vi);
+      target.variants.push({ ...t.variants[r.variant], count: 0, parties: [] });
+    }
+    const variant = target.variants[vi];
+    variant.count++;
+    target.samples++;
+    if (!variant.parties.includes(r.party)) variant.parties.push(r.party);
+    return { ...r, move_type: target.id, variant: vi };
+  });
+  return { types, rounds };
+}
+
 /** @type {Record<string, { enemyKeys: string[], rounds: { party: string, round: number, start_offset: number | null, first_idx: number, ticks: number, frames: number, move_type: number, variant: number }[], types: { id: number, name: string, slot: number | null, samples: number, signature: number[], variants: Variant[] }[] }>} */
 const out = {};
 for (const file of fs.readdirSync(DIR).filter((f) => /^ask47_.*\.json$/.test(f))) {
   const name = file.slice(6, -5);
-  const data = JSON.parse(fs.readFileSync(`${DIR}/${file}`, 'utf8'));
+  const raw = JSON.parse(fs.readFileSync(`${DIR}/${file}`, 'utf8'));
+  const data = { ...raw, ...relabel(name, raw) };
+  data.move_types = data.types;
   out[name] = {
     enemyKeys: data.enemy_keys,
     rounds: data.rounds.map((/** @type {Record<string, number | string | null>} */ r) => ({

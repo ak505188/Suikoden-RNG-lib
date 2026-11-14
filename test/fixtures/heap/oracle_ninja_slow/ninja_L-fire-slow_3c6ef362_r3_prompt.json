@@ -1,0 +1,19 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x80189e70", "0x801886f8"],
+  "build": "v10",
+  "fight": "ninja, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018d4f8", "0x8018d488", "0x8018d318", "0x8018d1a8", "0x8018d5d0", "0x8018d120", "0x8018d108", "0x8018cf98", "0x8018ce28", "0x8018d148", "0x8018cd70", "0x8018cd40", "0x8018cbd0", "0x8018ca60", "0x8018cdc8", "0x8018c9b0", "0x8018c980", "0x8018c810", "0x8018c6a0", "0x8018ca00", "0x8018c5d0", "0x8018c590", "0x8018c420", "0x8018c2b0", "0x8018c640", "0x8018c210", "0x8018c1e8", "0x8018c078", "0x8018bf08", "0x8018c250", "0x8018be80", "0x8018be68", "0x8018bcf8", "0x8018bb88", "0x8018bea8", "0x8018b9b8", "0x8018b8f8", "0x8018b788", "0x8018b618", "0x8018bb28", "0x8018b5e8", "0x8018d630", "0x80189e70", "0x801886f8"],
+  "file": "ninja_L-fire-slow_3c6ef362_r3_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7427]],
+  "freeListRaw": [["0x80182000", 3294]],
+  "menuState": "0x8018d630",
+  "moment": "Fight prompt of round 3",
+  "name": "ninja_L-fire-slow_3c6ef362_r3_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire-slow",
+  "round": 3,
+  "rover": "0x80182000",
+  "seed": "0x3c6ef362"
+}

@@ -14,7 +14,7 @@
     "casts": [],
     "gap": {
       "free": 0,
-      "menu": 70
+      "menu": 57
     }
   },
   {
@@ -32,7 +32,7 @@
     "casts": [],
     "gap": {
       "free": 0,
-      "menu": 70
+      "menu": 56
     }
   },
   {
@@ -50,7 +50,7 @@
     "casts": [],
     "gap": {
       "free": 0,
-      "menu": 70
+      "menu": 55
     }
   },
   {
@@ -68,7 +68,7 @@
     "casts": [],
     "gap": {
       "free": 0,
-      "menu": 70
+      "menu": 54
     }
   },
   {
@@ -86,7 +86,7 @@
     "casts": [],
     "gap": {
       "free": 0,
-      "menu": 70
+      "menu": 52
     }
   },
   {
@@ -104,7 +104,7 @@
     "casts": [],
     "gap": {
       "free": 0,
-      "menu": 70
+      "menu": 54
     }
   },
   {
@@ -318,7 +318,7 @@
     ],
     "gap": {
       "free": 0,
-      "menu": 251
+      "menu": 249
     }
   },
   {
@@ -377,7 +377,7 @@
     ],
     "gap": {
       "free": 0,
-      "menu": 58
+      "menu": 57
     }
   },
   {
@@ -455,7 +455,7 @@
     ],
     "gap": {
       "free": 0,
-      "menu": 240
+      "menu": 236
     }
   },
   {
@@ -494,7 +494,7 @@
     ],
     "gap": {
       "free": 0,
-      "menu": 240
+      "menu": 236
     }
   },
   {
@@ -591,7 +591,7 @@
     ],
     "gap": {
       "free": 33,
-      "menu": 898
+      "menu": 904
     }
   },
   {
@@ -611,7 +611,245 @@
     ],
     "gap": {
       "free": 33,
-      "menu": 898
+      "menu": 904
+    }
+  },
+  {
+    "name": "dagon",
+    "label": "a Dagon",
+    "dir": "oracle_dagon_slow",
+    "enemies": [
+      "DAGON"
+    ],
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 53,
+      "menu": 1009
+    }
+  },
+  {
+    "name": "dagon",
+    "label": "a Dagon, fast party",
+    "dir": "oracle_dagon_fast",
+    "enemies": [
+      "DAGON"
+    ],
+    "fast": true,
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 52
+    }
+  },
+  {
+    "name": "holly_fairy",
+    "label": "a Holly Fairy",
+    "dir": "oracle_holly_fairy_slow",
+    "enemies": [
+      "HOLLY_FAIRY"
+    ],
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 105
+    }
+  },
+  {
+    "name": "holly_fairy",
+    "label": "a Holly Fairy, fast party",
+    "dir": "oracle_holly_fairy_fast",
+    "enemies": [
+      "HOLLY_FAIRY"
+    ],
+    "fast": true,
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 53,
+      "menu": 1052
+    }
+  },
+  {
+    "name": "ninja",
+    "label": "a Ninja",
+    "dir": "oracle_ninja_slow",
+    "enemies": [
+      "NINJA"
+    ],
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 1102
+    }
+  },
+  {
+    "name": "ninja",
+    "label": "a Ninja, fast party",
+    "dir": "oracle_ninja_fast",
+    "enemies": [
+      "NINJA"
+    ],
+    "fast": true,
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 1102
+    }
+  },
+  {
+    "name": "ninja_master",
+    "label": "a Ninja Master",
+    "dir": "oracle_ninja_master_slow",
+    "enemies": [
+      "NINJA_MASTER"
+    ],
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 1078
+    }
+  },
+  {
+    "name": "ninja_master",
+    "label": "a Ninja Master, fast party",
+    "dir": "oracle_ninja_master_fast",
+    "enemies": [
+      "NINJA_MASTER"
+    ],
+    "fast": true,
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 1078
+    }
+  },
+  {
+    "name": "hawk_man",
+    "label": "two Hawk Men",
+    "dir": "oracle_hawk_man_slow",
+    "enemies": [
+      "HAWK_MAN",
+      "HAWK_MAN"
+    ],
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 498
+    }
+  },
+  {
+    "name": "hawk_man",
+    "label": "two Hawk Men, fast party",
+    "dir": "oracle_hawk_man_fast",
+    "enemies": [
+      "HAWK_MAN",
+      "HAWK_MAN"
+    ],
+    "fast": true,
+    "index": 1,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 496
+    }
+  },
+  {
+    "name": "elite_soldier",
+    "label": "two Elite Soldiers",
+    "dir": "oracle_elite_soldier_slow",
+    "enemies": [
+      "ELITE_SOLDIER_2",
+      "ELITE_SOLDIER_2"
+    ],
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 109
+    }
+  },
+  {
+    "name": "elite_soldier",
+    "label": "two Elite Soldiers, fast party",
+    "dir": "oracle_elite_soldier_fast",
+    "enemies": [
+      "ELITE_SOLDIER_2",
+      "ELITE_SOLDIER_2"
+    ],
+    "fast": true,
+    "index": 0,
+    "rounds": 3,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 108
     }
   }
 ]

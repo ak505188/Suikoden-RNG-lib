@@ -9,7 +9,29 @@ Read it before touching `lib/Game/Heap`. It states what we are building, what ex
 cloned with the battle and is part of its state key). `index` is the draw buffer index of the first round (the recorded F1 index, 0 or 1). A monster's timed moves (the Wyvern's and the Banshee's hit ticks, Devil Shield, mage Kobold) need the battle's `timingEvents` input as before. Everything the simulator derives is exact where it is known; where a spell reads a stale word it cannot give, `heap.uncertainCasts` counts
 the casts concerned (a search should rate such a path uncertain). Open: see sections 7e-7f (the Crystal Core Special's ring objects' packet words and G4 systems, the Clay Doll and Wyvern Wind objects, other monsters' moves without an oracle). Tests: `test/heap/publicApi.test.js`.
 
-### Status, 2026-11-13 (read this before the older sections)
+### Status, 2026-11-15 (read this before the older sections)
+
+Full suite: 65625 of 65625 tests pass (`node --test`), zero failures, after a week of generality work past Crystal Core (ASK 29-63 in
+`2026-11-09_vfx_simulator_status.md`). Two things closed out this week that were open for a while:
+
+- **The cast-duration bug is fixed, not worked around.** `Spell.frames` (`lib/Game/Magic/Spells.js`) was measured in emulator frames
+  including lag, but `Battle.castMagic()`/`continueMagic()` uses it directly as a battle-tick count -- a units mismatch that made every
+  cast round's simulated length wrong by hundreds of ticks. Invisible until a round's exact tick count mattered (Devil Shield's two
+  Specials in one round, ASK 59-60) rather than just its parity. All five spells (Explosion, Black Shadow, Thor, Flaming Arrows, Hell)
+  now have real, measured battle-tick `frames` values; `CAST_ROUND_TOGGLE` (a hardcoded recorded-parity stopgap for Death Machine) is
+  gone, no longer needed once the underlying timing was right.
+- **New oracles past Crystal Core, all five spells exact:** Death Machine (sword and spear, both parties -- the hit shape's spark
+  between its two attack waves is also confirmed exact, `EnemyMoveEvents.js`), grave_master, Mirage (both `MIRAGE` and the `MIRAGE_2`
+  mapping), magic_shield, magus, devil_shield (including a round with two Devil Shields casting Special in the same round, which needed
+  its own `ENEMY_MOVE_LATE`/`ROUND_TICK_OFFSET` handling and exposed a real data bug: the extractor's generated event table for Devil
+  Shield's Special had concatenated two creatures' cycles into one 732-event table instead of one 366-event cycle).
+
+Each of these came from the same pattern: ask the RE agent for existing data or a short recording before guessing, test every change
+against the full suite immediately, and when something breaks a previously-passing test, that's new information, not noise -- it found
+real bugs every time (ASK 55's `this.index` lookup, ASK 58's late-free-group scoping, ASK 59's doubled event table, ASK 62's units
+mismatch). Full thread: `2026-11-09_vfx_simulator_status.md`, ASK 55 onward.
+
+### Status, 2026-11-13 (superseded by the above; kept for the per-fight detail below)
 
 Oracles the simulator is played against by `Battle` (`test/heap/oracleGenerality.test.js`, `oracleSiren.test.js`, the Crystal Core ratchet): the arena at every prompt and the five spells' stale words at the casts, against recordings of the real game.
 
@@ -21,6 +43,9 @@ Oracles the simulator is played against by `Battle` (`test/heap/oracleGenerality
 | Wyvern, slow and fast                   | layout, HP, free memory, the menu; Wind and Fire moves                                                                                                          | Explosion after a 307-frame round (the cursor word's phase)                                                                              |
 | Clay Doll (Attack hit / miss / Special) | layout, free memory                                                                                                                                             | the Special's 12 objects' words (rules in ASK 36 part 1, not written), Explosion in 3 contexts                                           |
 | two Sirens Lv53                         | layout, free memory (rings, wrapper objects, links), the menu; all five spells                                                                                  | the Special's other unmodelled draws                                                                                                     |
+| Death Machine (sword / spear), both parties | layout, free memory, the menu, all five spells incl. the hit shape's spark between its two attack waves; the cast-round parity (no recorded-parity table needed now) | -                                                                                                                                         |
+| grave_master, Mirage (`MIRAGE` and `MIRAGE_2`), both parties | layout, free memory, all five spells                                                                                                                            | -                                                                                                                                         |
+| magic_shield, magus, devil_shield, both parties | layout, free memory, all five spells (devil_shield incl. the round where both of its creatures cast Special together)                                           | -                                                                                                                                         |
 
 A search reads `heap.uncertainCasts` (the casts that read a word the model could not give) and rates such paths uncertain; every other cast is exact. Not modelled at all: monsters without an oracle (their moves leave the heap model as it was, flagged as unmodelled in the round), the party's non-Defend actions other than the recorded ones (they taint the five spells instead).
 

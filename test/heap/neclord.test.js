@@ -183,4 +183,91 @@ describe("Neclord's Castle on the heap model", () => {
     // (one word is left unknown, the allocator padding of a block the cast never reads)
     assert.ok(right >= 700, `${right} words claimed`);
   });
+
+  it("a Bats opener: the words Hell reads are the real arena's just before the cast (F1bsB), none claimed wrong", async () => {
+    // (Hell's struct lies where Black Shadow's does: its 40 slots' 8 input words each, the accumulator and the increment)
+    const { heap, battle, rng } = await start('F1bsB_before_round1_prompt', 1);
+    rng.raw = 0xc8dff797;
+    battle.playTurn(Array(6).fill(DEFEND));
+    /** @type {Map<number, { unknown: boolean, word: number }>} */
+    const seen = new Map();
+    const predict = heap.predictSoulEater.bind(heap);
+    heap.predictSoulEater = (/** @type {'BlackShadow' | 'Hell'} */ spell) => {
+      const p = predict(spell);
+      const state = heap.castState();
+      const inputs = [p.structPtr + 0x3c, p.structPtr + 0x40];
+      for (let i = 0; i < 40; i++)
+        for (const offset of [0x1c, 0x20, 0x24, 0x30, 0x34, 0x38, 0x3c, 0x40])
+          inputs.push(p.structPtr + 0x44 + 0x44 * i + offset);
+      for (const a of inputs)
+        seen.set(a, {
+          unknown: state.unknown.has(a) && !state.known.has(a),
+          word: (state.known.get(a) ?? state.heap.u32(a)) >>> 0,
+        });
+      return p;
+    };
+    rng.raw = 0x6a2d97b4;
+    battle.playTurn([DEFEND, DEFEND, DEFEND, { type: ACTION_TYPES.RUNE, slot: 2 }, DEFEND, DEFEND]);
+    const real = fs.readFileSync(new URL('F1bsB_pre_bs.bin', DIR));
+    let right = 0;
+    for (const [a, { unknown, word }] of seen) {
+      assert.ok(!unknown, `word ${a.toString(16)} is unknown`);
+      assert.strictEqual(real.readUInt32LE(a - 0x80182000), word, `word ${a.toString(16)}`);
+      right++;
+    }
+    assert.ok(right >= 320, `${right} input words`);
+    assert.strictEqual(heap.uncertainCasts, 0);
+  });
+
+  // ASK 75: Hero's Hell in round 2 of the three flows, recorded: the RNG calls the real cast made (from the replay's per-frame rand counts, from the state its burn began
+  // in), the scale accumulator and increment the cast's setup left, and the 40 slots' scale words at its capture moment
+  const HELL = JSON.parse(fs.readFileSync(new URL('hell_casts.json', DIR), 'utf8'));
+  const HELL_FLOWS = /** @type {const} */ ([
+    ['H1', 'Wind', 'F1_before_round1_prompt', 0, 0xc8dff797],
+    ['H2', 'Lightning', 'Fs1_before_round1_prompt', 0, 0x12345678],
+    ['H3', 'Bats', 'F1bsB_before_round1_prompt', 1, 0xc8dff797],
+  ]);
+  for (const [tag, opener, prompt, viktorSpeed, seed] of HELL_FLOWS)
+    it(`a ${opener} opener's Hell burns the real cast's RNG calls and reads its words, certain (${tag})`, async () => {
+      const real = HELL[tag];
+      const { heap, battle, rng } = await start(prompt, viktorSpeed);
+      rng.raw = seed;
+      battle.playTurn(Array(6).fill(DEFEND));
+      // (the cast starts from the state the recorded burn began in)
+      const startState = new RNG(0);
+      startState.raw = parseInt(real.initialState, 16);
+      startState.jump(real.randBefore);
+      /** @type {any} */
+      let read = null;
+      const predict = heap.predictSoulEater.bind(heap);
+      heap.predictSoulEater = (/** @type {'BlackShadow' | 'Hell'} */ spell) =>
+        (read = predict(spell));
+      let calls = -1;
+      const cast = heap.castSpell.bind(heap);
+      heap.castSpell = (/** @type {any} */ spell, /** @type {RNG} */ r) => {
+        r.raw = startState.raw;
+        const before = r.count;
+        const out = cast(spell, r);
+        calls = r.count - before;
+        return out;
+      };
+      rng.raw = 0x6a2d97b4;
+      battle.playTurn([
+        DEFEND,
+        DEFEND,
+        DEFEND,
+        { type: ACTION_TYPES.RUNE, slot: 2 },
+        DEFEND,
+        DEFEND,
+      ]);
+      assert.strictEqual(calls, real.calls);
+      assert.deepStrictEqual(
+        Array.from(read.scale, (w) => w >>> 0),
+        real.scale,
+      );
+      assert.strictEqual(read.scaleAccumInit, real.accum);
+      assert.strictEqual(read.scaleIncrement, real.increment);
+      assert.strictEqual(read.unknownWords, 0);
+      assert.strictEqual(heap.uncertainCasts, 0);
+    });
 });

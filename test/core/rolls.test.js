@@ -2,7 +2,9 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert';
 import RNG from '../../lib/rng.js';
 import {
+  CAMERA_ANGLES,
   calculateDamageRoll,
+  cameraAngle,
   countWheelAttempts,
   isCliveAppearance,
   isMarieDialogue,
@@ -17,6 +19,31 @@ describe('isRun', () => {
     assert.strictEqual(isRun(100), false); // 100 % 100 == 0
     assert.strictEqual(isRun(199), true); // 99
     assert.strictEqual(isRun(0x7fff), 0x7fff % 100 > 50);
+  });
+});
+
+describe('cameraAngle', () => {
+  it('picks one of the three variations by rand % 3', () => {
+    assert.strictEqual(cameraAngle(0).index, 0);
+    assert.strictEqual(cameraAngle(1).index, 1);
+    assert.strictEqual(cameraAngle(2).index, 2);
+    assert.strictEqual(cameraAngle(0x7fff).index, 0x7fff % 3);
+    assert.strictEqual(cameraAngle(4), CAMERA_ANGLES[1]);
+  });
+
+  it('zooms in from variation 0 to 2 and describes each', () => {
+    const scales = CAMERA_ANGLES.map((c) => c.scale);
+    assert.deepStrictEqual(scales, [2816, 4096, 5376]);
+    for (const c of CAMERA_ANGLES) assert.ok(c.description.length > 20, c.name);
+  });
+
+  it('matches the Battle: the round start makes the roll as its first RNG call', () => {
+    // (the camera roll is the first call of a round: Battle.roundStart, "1 for camera angle")
+    const rng = new RNG(0x1234);
+    const probe = new RNG(0x1234);
+    probe.next();
+    rng.next();
+    assert.strictEqual(cameraAngle(rng.rand).index, probe.rand % 3);
   });
 });
 

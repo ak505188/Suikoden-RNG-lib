@@ -42,3 +42,13 @@ test('the Viktor rings: the other draw buffer is wrong', () => {
     }
   assert.ok(wrong > 0, `${wrong} wrong`);
 });
+
+// ASK 94: ring10 heads the ordering-table buckets the plain miss draws into (the miss's first-in-bucket links): AM2 at j = 20 and 19 (buckets 272 -> record 8, 273 -> record 7), BM2 at j = 13
+// and 12 (273 -> record 6).
+test("ring10's bucket heads at the ticks of the recorded miss draws", async () => {
+  const { ring10Heads } = await import('../../lib/Game/Heap/ViktorRings.js');
+  assert.equal(ring10Heads(20).get(272), 8);
+  assert.equal(ring10Heads(19).get(273), 7);
+  assert.equal(ring10Heads(13).get(273), 6);
+  assert.equal(ring10Heads(12).get(273), 6);
+});

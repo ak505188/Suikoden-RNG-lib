@@ -334,6 +334,28 @@ describe("Neclord's Castle on the heap model", () => {
       assert.notStrictEqual(heap.index, undefined);
     });
 
+  // ASK 88: the F1 flow with the first confirm one frame later (the round's draw index 1, the recorder's NEC_PRECONFIRM): the Wind's strips and Viktor's rings change their draw buffers with the
+  // index (the Wind rule gives 1162 wrong words with the other parity), and the model follows: the round-2 prompt is the recording's with nothing claimed wrong.
+  for (const [delay, wrong] of /** @type {const} */ ([
+    [1, false],
+    [0, true],
+  ]))
+    it(`I1: the first confirm ${delay ? 'one frame later (draw index 1)' : 'not delayed'}: ${wrong ? 'the other parity claims wrong words' : 'nothing claimed wrong at the round-2 prompt'}`, async () => {
+      const { heap, battle, rng } = await start('F1_before_round1_prompt', 0);
+      heap.menuDelay = delay;
+      rng.raw = 0xc8dff797;
+      battle.playTurn(Array(6).fill(DEFEND));
+      const real = {
+        arena: new Uint8Array(fs.readFileSync(stem('I1_before_round2_prompt.bin'))),
+        sidecar: JSON.parse(fs.readFileSync(stem('I1_before_round2_prompt.json'), 'utf8')),
+      };
+      const report = diffArena(heap, real);
+      assert.strictEqual(report.layoutDiffers, 0);
+      assert.strictEqual(report.byKind.free.wrong, 0);
+      if (wrong) assert.ok(report.byKind.menu.wrong > 0);
+      else assert.strictEqual(report.byKind.menu.wrong, 0);
+    });
+
   // ASK 76: three rounds, round 1 all Defend, the last round's Hero Black Shadow compared with the recording (S1 round 2 Defend; S2 Black Shadow; S3 Hix and Flik
   // Attack, which changes Neclord's next move to Bats (exact since the party sparks, the Wind's words and the plain miss); S4 Flik Attack and Black Shadow). The recordings wait 46 frames at each Fight menu: `heap.menuDelay` is 1 in the later rounds.
   const MULTI = JSON.parse(fs.readFileSync(new URL('multiround_ask76.json', DIR), 'utf8'));

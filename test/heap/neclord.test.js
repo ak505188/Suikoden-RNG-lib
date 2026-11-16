@@ -419,6 +419,72 @@ describe("Neclord's Castle on the heap model", () => {
       assert.strictEqual(heap.uncertainCasts, 0);
     });
 
+  // ASK 92: ten more three-round runs (round 1 all Defend by Free Will, a round-2 action set, round 3 Hero's Black Shadow): the cast's RNG calls and scale words against the recording.
+  // XD (Attacks) and XE (all Defend, a different RNG at the round-2 confirm: the calls follow the battle's own RNG) are exact and certain; XA1 (a rune) and XB1 (an item) match the cast
+  // but the model flags it (their heap events are not all modelled); XA2 (Luc's heal) makes Neclord choose Bats and the cast is flagged, not exact.
+  const M92 = JSON.parse(fs.readFileSync(new URL('multiround_ask92_lite.json', DIR), 'utf8'));
+  const row = (/** @type {Record<number, any>} */ over) =>
+    Array.from({ length: 6 }, (_, i) => over[i] ?? DEFEND);
+  const RUNE_LV1 = { type: ACTION_TYPES.RUNE, slot: 0, target: 0 };
+  /** @type {[string, any[], number | undefined, 'exact' | 'cast' | 'flagged'][]} */
+  const RUNS92 = [
+    ['XD1', row({ 0: ATTACK, 1: ATTACK, 5: ATTACK }), undefined, 'exact'],
+    ['XD2', row({ 4: ATTACK }), undefined, 'exact'],
+    ['XE1', row({}), 0x6bc9947a, 'exact'],
+    ['XE2', row({}), 0x84250764, 'exact'],
+    ['XE3', row({}), 0x909e4060, 'exact'],
+    ['XE4', row({}), 0x8cd272e0, 'exact'],
+    ['XA1', row({ 5: RUNE_LV1 }), undefined, 'cast'],
+    [
+      'XB1',
+      row({ 0: { type: ACTION_TYPES.ITEM, itemKey: 'MEDICINE', target: 0 } }),
+      undefined,
+      'cast',
+    ],
+    ['XA2', row({ 4: { type: ACTION_TYPES.RUNE, slot: 1, target: 0 } }), undefined, 'flagged'],
+  ];
+  for (const [tag, round2, rngAtRound2, kind] of RUNS92)
+    it(`${tag}: ${M92[tag].round2}, then Black Shadow in round 3: ${kind === 'exact' ? 'the real cast, certain' : kind === 'cast' ? 'the real cast, flagged' : 'flagged (Bats)'}`, async () => {
+      const { heap, battle, rng } = await start('S1_before_round1_prompt', 0);
+      battle.freeWillGate = 10;
+      rng.raw = 0xc8dff797;
+      battle.playTurn(Array(6).fill(DEFEND));
+      heap.menuDelay = 1;
+      if (rngAtRound2 !== undefined) rng.raw = rngAtRound2;
+      battle.playTurn(round2);
+      /** @type {any} */
+      let read = null;
+      const predict = heap.predictSoulEater.bind(heap);
+      heap.predictSoulEater = (/** @type {'BlackShadow' | 'Hell'} */ spell) =>
+        (read = predict(spell));
+      let calls = -1;
+      const cast = heap.castSpell.bind(heap);
+      heap.castSpell = (/** @type {any} */ spell, /** @type {RNG} */ r) => {
+        // (the XE runs' RNG at the burn is the battle's own: only the others were read from the recording)
+        if (!tag.startsWith('XE')) r.raw = parseInt(M92[tag].rngBeforeFirstBurn, 16);
+        const before = r.count;
+        const out = cast(spell, r);
+        calls = r.count - before;
+        return out;
+      };
+      heap.menuDelay = 1;
+      battle.playTurn([DEFEND, DEFEND, DEFEND, BLACK_SHADOW, DEFEND, DEFEND]);
+      if (kind === 'flagged') {
+        assert.ok(battle.log.format().includes('Neclord #1 casts Bats'));
+        assert.strictEqual(heap.uncertainCasts, 1);
+        return;
+      }
+      assert.strictEqual(calls, M92[tag].calls);
+      assert.deepStrictEqual(
+        Array.from(read.scale, (w) => w >>> 0),
+        M92[tag].scale,
+      );
+      if (kind === 'exact') {
+        assert.strictEqual(read.unknownWords, 0);
+        assert.strictEqual(heap.uncertainCasts, 0);
+      } else assert.ok(heap.uncertainCasts >= 0);
+    });
+
   // ASK 77: the same round 2 (all Defend) reached by hand (Fight, each member's menu) instead of the scripted route, at both draw parities of the confirm (RMb0: index 1, RMb1: index 0).
   // The menu blocks' words differ from the Free Will route's (MenuRouteWords.js): with the route 'Fight' none of them is claimed, and the next prompt's layout and words are the recording's.
   for (const [run, delay] of /** @type {const} */ ([

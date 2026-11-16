@@ -156,4 +156,37 @@ describe("Neclord's Castle on the heap model", () => {
     assert.strictEqual(wrongKnown, 0, 'a claimed word differs from the real cast');
     assert.strictEqual(heap.uncertainCasts, 1);
   });
+
+  it("a Bats opener: the words the heap gives for Black Shadow's struct are the real ones (the arena just before the cast, F1bsB)", async () => {
+    // (the struct's 704 words, 0x80190120 + 2816 bytes: what the cast reads before it initialises them. A word is claimed only if it is the real one)
+    const { heap, battle, rng } = await start('F1bsB_before_round1_prompt', 1);
+    rng.raw = 0xc8dff797;
+    battle.playTurn(Array(6).fill(DEFEND));
+    /** @type {Map<number, { unknown: boolean, word: number }>} */
+    const seen = new Map();
+    const predict = heap.predictSoulEater.bind(heap);
+    heap.predictSoulEater = (/** @type {'BlackShadow' | 'Hell'} */ spell) => {
+      const p = predict(spell);
+      const state = heap.castState();
+      for (let a = p.structPtr; a < p.structPtr + 2816; a += 4)
+        seen.set(a, {
+          unknown: state.unknown.has(a) && !state.known.has(a),
+          word: (state.known.get(a) ?? state.heap.u32(a)) >>> 0,
+        });
+      return p;
+    };
+    rng.raw = 0x6a2d97b4;
+    battle.playTurn([DEFEND, DEFEND, DEFEND, { type: ACTION_TYPES.RUNE, slot: 1 }, DEFEND, DEFEND]);
+    const real = fs.readFileSync(new URL('F1bsB_pre_bs.bin', DIR));
+    let right = 0;
+    let wrong = 0;
+    for (const [a, { unknown, word }] of seen) {
+      if (unknown) continue;
+      if (real.readUInt32LE(a - 0x80182000) === word) right++;
+      else wrong++;
+    }
+    assert.strictEqual(seen.size, 704);
+    assert.strictEqual(wrong, 0, 'a claimed word differs from the real arena');
+    assert.ok(right >= 450, `${right} words claimed`);
+  });
 });

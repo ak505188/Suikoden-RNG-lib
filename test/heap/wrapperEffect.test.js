@@ -34,6 +34,24 @@ function compare(groups, table, first) {
   return { given, wrong };
 }
 
+/**
+ * The words the groups' blocks held before the effect (the arena of the prompt the effect ran from): what a word the builder does not write keeps
+ * @param {{ addr: number[] }[]} groups @param {string} arenaFile
+ * @returns {Map<number, number | undefined>}
+ */
+function priorWords(groups, arenaFile) {
+  const arena = fs.readFileSync(
+    new URL(`../fixtures/heap/oracle_neclord/${arenaFile}`, import.meta.url),
+  );
+  const prior = new Map();
+  for (const g of groups)
+    [80, 52, 40, 40].forEach((size, k) => {
+      for (let a = g.addr[k]; a < g.addr[k] + Math.ceil(size / 8) * 8; a += 4)
+        prior.set(a, arena.readUInt32LE(a - 0x80182000));
+    });
+  return prior;
+}
+
 /** @param {{ addr: number[] }[]} groups @param {number} lead - the allocations before the first group */
 const pointers = (groups, lead) => [...Array(lead).fill(0), ...groups.flatMap((g) => g.addr)];
 
@@ -47,6 +65,19 @@ describe("Viktor's special: the groups' words at the effect's end", () => {
       assert.ok(given >= 500, `${given} words given`);
     });
 
+    it(`${tag}: with the words the blocks held before, the stale halves are given too, and are the recorded ones`, () => {
+      const prior = priorWords(groups, `${tag}_before_round1_prompt.bin`);
+      const bare = viktorWords({ rolls, first: 1, phi })(pointers(groups, 1));
+      const table = viktorWords({ rolls, first: 1, phi })(pointers(groups, 1), prior);
+      const { given, wrong } = compare(groups, table, 1);
+      // (the padding word is outside the recorded 13 words of a header: compare what the recording has)
+      assert.deepStrictEqual(
+        wrong.filter((w) => !/block 1 \+52/.test(w)),
+        [],
+      );
+      assert.ok(given > compare(groups, bare, 1).given, 'more words than without the arena');
+    });
+
     it(`${tag}: without the draw parity the packet arrays' words are not given`, () => {
       const table = viktorWords({ rolls, first: 1 })(pointers(groups, 1));
       const arrays = table.filter(([index]) => (index - 1) % 4 >= 2);
@@ -57,6 +88,19 @@ describe("Viktor's special: the groups' words at the effect's end", () => {
 });
 
 describe("Bats: the groups' words at the effect's end", () => {
+  it('with the words the blocks held before, the stale halves are given too, and are the recorded ones', () => {
+    const { rolls, groups } = RECORDED.bats;
+    const prior = priorWords(groups, 'F1bats_before_round1_prompt.bin');
+    const bare = batsWords({ rolls, first: 2 })(pointers(groups, 2));
+    const table = batsWords({ rolls, first: 2 })(pointers(groups, 2), prior);
+    const { given, wrong } = compare(groups, table, 2);
+    assert.deepStrictEqual(
+      wrong.filter((w) => !/block 1 \+52/.test(w)),
+      [],
+    );
+    assert.ok(given > compare(groups, bare, 2).given);
+  });
+
   it('every word given is the recorded one', () => {
     const { rolls, groups } = RECORDED.bats;
     const table = batsWords({ rolls, first: 2 })(pointers(groups, 2));

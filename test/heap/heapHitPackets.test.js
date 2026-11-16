@@ -19,7 +19,7 @@ describe('Attack hit-effect packets from (camera % 3, target slot, draw parity)'
     it(`Attack then ${spell}, seed 9e3779b1: every word is known and the live word`, () => {
       const heap = new VfxHeap(
         loadHeapDump('crystal_core_L-fire-slow_attack_9e3779b1_preconfirm'),
-        { route: 'scripted', party: 'L-fire-slow' },
+        { route: 'Free Will', party: 'L-fire-slow' },
       );
       heap.roundStart();
       heap.enemyMove('CRYSTAL_CORE', 'Attack', { hit: HIT });
@@ -34,7 +34,7 @@ describe('Attack hit-effect packets from (camera % 3, target slot, draw parity)'
 
   it('a key the table does not have leaves the packet words unknown', () => {
     const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire-slow_attack_9e3779b1_preconfirm'), {
-      route: 'scripted',
+      route: 'Free Will',
       party: 'L-fire-slow',
     });
     heap.roundStart();

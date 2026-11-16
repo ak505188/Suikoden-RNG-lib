@@ -24,7 +24,7 @@ describe('Siren, round 1 of L-fire-slow seed 3c6ef362: the round-level scheduler
       menuState: Number(sidecar.menuState),
       battleBlocks: [Number(sidecar.battleBlocks[0]), Number(sidecar.battleBlocks[1])],
     },
-    { route: 'scripted', party: 'L-fire-slow', index: 0 },
+    { route: 'Free Will', party: 'L-fire-slow', index: 0 },
   );
   /** the six status rolls of the frame: the round's RNG after the calls of the frames before it */
   const rolls = (/** @type {number} */ frame) => {
@@ -98,7 +98,7 @@ describe('Siren, the cast of round 3 of L-fire-slow seed daa66d13: all five spel
       menuState: Number(sidecar.menuState),
       battleBlocks: [Number(sidecar.battleBlocks[0]), Number(sidecar.battleBlocks[1])],
     },
-    { route: 'scripted', party: 'L-fire-slow', index: 0 },
+    { route: 'Free Will', party: 'L-fire-slow', index: 0 },
   );
   // (the members that gained the status in the earlier rounds' Specials)
   for (const rec of cast.rounds.slice(0, 2))
@@ -173,7 +173,7 @@ describe('Siren played by Battle (two Lv53 Sirens, the slow party): the heap cal
         menuState: Number(sidecar.menuState),
         battleBlocks: [Number(sidecar.battleBlocks[0]), Number(sidecar.battleBlocks[1])],
       },
-      { route: 'scripted', party: 'L-fire-slow', index: 1 },
+      { route: 'Free Will', party: 'L-fire-slow', index: 1 },
     );
     const run = /** @type {any} */ (rounds.default).runs.find(
       (/** @type {any} */ r) => r.scenario === 'kill_spell',
@@ -264,7 +264,7 @@ describe('Siren played by Battle: the arena at every prompt (L-fire-slow seed 3c
           Number(first.sidecar.battleBlocks[1]),
         ],
       },
-      { route: 'scripted', party: 'L-fire-slow', index: 1 },
+      { route: 'Free Will', party: 'L-fire-slow', index: 1 },
     );
     const run = /** @type {any} */ (rounds.default).runs.find(
       (/** @type {any} */ r) => r.scenario === 'kill_spell',
@@ -337,7 +337,7 @@ describe('Siren played by Battle: the allocations of every recorded round (6 rou
             menuState: Number(sidecar.menuState),
             battleBlocks: [Number(sidecar.battleBlocks[0]), Number(sidecar.battleBlocks[1])],
           },
-          { route: 'scripted', party: 'L-fire-slow', index: 1 },
+          { route: 'Free Will', party: 'L-fire-slow', index: 1 },
         );
         const rng = new RNG(0);
         const battle = new Battle({

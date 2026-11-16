@@ -33,7 +33,7 @@ function play(dumpName, seed, rounds, hp1 = []) {
   const party = PlayerParty.fromCharacterJSON(structuredClone(/** @type {any} */ (run).characters));
   const enemies = new EnemyParty([new Enemy(ENEMY_KEYS.CRYSTAL_CORE)]);
   const rng = new RNG(0);
-  const heap = new VfxHeap(loadHeapDump(dumpName), { route: 'scripted' });
+  const heap = new VfxHeap(loadHeapDump(dumpName), { route: 'Free Will' });
   const battle = new Battle({ party, enemies, rng, freeWillGate: 10, heap });
   rounds.forEach((actions, i) => {
     rng.raw = (seed + i + 1) >>> 0;
@@ -103,7 +103,7 @@ describe('Battle applies Crystal Core moves to the heap', () => {
       // the same heap by hand: the Attack's events and images with the hit key the scan gives (camera, slot, passes; the fast party's
       // first draw is at frame 56 + passes)
       const scan = scanPrediction(seed, 1, 28);
-      const by = new VfxHeap(loadHeapDump('crystal_core_L-fire_r1_prompt'), { route: 'scripted' });
+      const by = new VfxHeap(loadHeapDump('crystal_core_L-fire_r1_prompt'), { route: 'Free Will' });
       by.roundStart();
       by.enemyMove('CRYSTAL_CORE', 'Attack', {
         hit: {

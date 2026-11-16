@@ -30,7 +30,7 @@ describe('the whole Special against the arena at the free', () => {
     it(`slow party, seed ${seed}`, () => {
       const start = loadHeapDump(`crystal_core_L-fire-slow_inround_special_${seed}_prompt0`);
       const end = loadHeapDump(`crystal_core_L-fire-slow_inround_special_${seed}_busyend`);
-      const heap = new VfxHeap(start, { route: 'scripted', party: 'L-fire-slow', index: 0 });
+      const heap = new VfxHeap(start, { route: 'Free Will', party: 'L-fire-slow', index: 0 });
       heap.roundStart();
       const state = heap.state;
       const before = state.heap.clone();

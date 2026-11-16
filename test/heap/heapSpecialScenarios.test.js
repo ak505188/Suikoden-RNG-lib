@@ -104,7 +104,7 @@ describe('the in-round castpre image of the second Special, five scenarios', () 
         const view = new DataView(real.arena.buffer, real.arena.byteOffset);
         const wrongWords = (/** @type {'fast' | 'slow'} */ phase) => {
           const heap = new VfxHeap(loadHeapDump(dumpName(scenario, seed, 'prompt0')), {
-            route: 'scripted',
+            route: 'Free Will',
             party: 'L-fire-slow',
           });
           heap.roundStart();
@@ -192,7 +192,7 @@ describe('a Battle in the cast round of each scenario: the spell makes the live 
             characters[Number(i)].rune = { id };
           const rng = new RNG(0);
           const heap = new VfxHeap(loadHeapDump(dumpName(scenario, seed, 'prompt0')), {
-            route: 'scripted',
+            route: 'Free Will',
             party: 'L-fire-slow',
           });
           // the heap starts from the cast round's prompt dump: the first Special ran before it, the particle phase is the recorded input
@@ -232,7 +232,7 @@ describe('the Luc-kill scenario from round 1 (crystal_core_L-fire-slow_r1_prompt
     characters[3].stats.SPD = 1;
     const rng = new RNG(0);
     const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire-slow_r1_prompt'), {
-      route: 'scripted',
+      route: 'Free Will',
       party: 'L-fire-slow',
       index: 0,
     });

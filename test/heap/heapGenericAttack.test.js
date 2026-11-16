@@ -8,7 +8,7 @@ import { loadHeapDump } from '../helpers/heapAfterMoves.js';
 describe('a monster without recorded events: its basic Attack hit', () => {
   it('allocates and frees the spark child, leaving the same free blocks and its words unknown', () => {
     const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire-slow_r1_prompt'), {
-      route: 'scripted',
+      route: 'Free Will',
       party: 'L-fire-slow',
       index: 0,
     });
@@ -26,7 +26,7 @@ describe('a monster without recorded events: its basic Attack hit', () => {
 
   it('does not model another move of that monster', () => {
     const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire-slow_r1_prompt'), {
-      route: 'scripted',
+      route: 'Free Will',
       party: 'L-fire-slow',
     });
     assert.strictEqual(heap.enemyMove('HOLLY_BOY', 'Special'), false);

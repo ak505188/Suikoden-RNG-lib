@@ -30,7 +30,7 @@ describe('the Special particle systems 0 and 1 from the build code', () => {
     it(`${key}: struct, DR_MODE and G4 colour words equal the recorded image`, () => {
       const heap = new VfxHeap(
         loadHeapDump('crystal_core_L-fire-slow_inround_later_special_9e3779b1_prompt0'),
-        { route: 'scripted', party: 'L-fire-slow', index: 0 },
+        { route: 'Free Will', party: 'L-fire-slow', index: 0 },
       );
       heap.roundStart();
       const known = new Map(heap.state.known);

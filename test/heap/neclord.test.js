@@ -30,11 +30,11 @@ const DEFEND = { type: ACTION_TYPES.DEFEND };
  * @param {number} [viktorSpeed] - Viktor's SPD when it is not the party's own (1: he acts after Neclord)
  */
 async function start(prompt = 'F1_before_round1_prompt', viktorSpeed = 0) {
-  // (the recordings are scripted: Free Will chosen, the actions written into memory; a flow reached by hand sets `heap.routeMode = 'manual'` for its rounds)
+  // (the recordings are scripted: Free Will chosen, the actions written into memory; a flow reached by hand sets `heap.route = 'Fight'` (and `routeFixed`) for its rounds)
   const heap = new VfxHeap(await readHeapDump(stem(prompt)), {
     party: 'none',
     index: 0,
-    route: 'scripted',
+    route: 'Free Will',
   });
   const rng = new RNG(0);
   const members = structuredClone(/** @type {any} */ (NeclordParty));
@@ -400,16 +400,17 @@ describe("Neclord's Castle on the heap model", () => {
     });
 
   // ASK 77: the same round 2 (all Defend) reached by hand (Fight, each member's menu) instead of the scripted route, at both draw parities of the confirm (RMb0: index 1, RMb1: index 0).
-  // The menu blocks' words differ from the scripted route's (MenuRouteWords.js): with `heap.route = 'manual'` none of them is claimed, and the next prompt's layout and words are the recording's.
+  // The menu blocks' words differ from the Free Will route's (MenuRouteWords.js): with the route 'Fight' none of them is claimed, and the next prompt's layout and words are the recording's.
   for (const [run, delay] of /** @type {const} */ ([
     ['RMb0', 0],
     ['RMb1', 1],
   ]))
-    it(`${run}: round 2 reached by hand leaves nothing claimed wrong at the next prompt (route 'manual')`, async () => {
+    it(`${run}: round 2 reached by hand leaves nothing claimed wrong at the next prompt (route Fight)`, async () => {
       const { heap, battle, rng } = await start(`${run}_before_round1_prompt`, 0);
       rng.raw = 0xc8dff797;
       battle.playTurn(Array(6).fill(DEFEND));
-      heap.routeMode = 'manual';
+      heap.route = 'Fight';
+      heap.routeFixed = true;
       heap.menuDelay = delay;
       battle.playTurn(Array(6).fill(DEFEND));
       const real = {
@@ -430,11 +431,12 @@ describe("Neclord's Castle on the heap model", () => {
     ['RMr0', 0],
     ['RMr1', 1],
   ]))
-    it(`${run}: round 2 by hand with Black Shadow and Flik's Attack leaves nothing claimed wrong at the next prompt (route 'manual')`, async () => {
+    it(`${run}: round 2 by hand with Black Shadow and Flik's Attack leaves nothing claimed wrong at the next prompt (route Fight)`, async () => {
       const { heap, battle, rng } = await start(`${run}_before_round1_prompt`, 0);
       rng.raw = 0xc8dff797;
       battle.playTurn(Array(6).fill(DEFEND));
-      heap.routeMode = 'manual';
+      heap.route = 'Fight';
+      heap.routeFixed = true;
       heap.menuDelay = delay;
       battle.playTurn([DEFEND, DEFEND, ATTACK, BLACK_SHADOW, DEFEND, DEFEND]);
       const real = {
@@ -449,13 +451,13 @@ describe("Neclord's Castle on the heap model", () => {
       assert.strictEqual(report.byKind.menu.wrong, 0);
     });
 
-  // the simulator's default route: a round the player gives actions for is reached by hand (Fight and the member menus); only a real Free Will command is the scripted route
-  it("the heap's route follows the round: Fight actions are by hand, a Free Will command is scripted", async () => {
+  // the simulator's default route: the round command the Battle was given (an Action[] is Fight); only Free Will is how the oracles were recorded
+  it("the heap's route is the round's command: Fight for actions, Free Will, Run, Bribe", async () => {
     const heap = new VfxHeap(await readHeapDump(stem('F1_before_round1_prompt')), {
       party: 'none',
       index: 0,
     });
-    assert.strictEqual(heap.routeMode, 'auto');
+    assert.strictEqual(heap.routeFixed, false);
     const rng = new RNG(0);
     const battle = new Battle({
       party: PlayerParty.fromCharacterJSON(structuredClone(/** @type {any} */ (NeclordParty))),
@@ -467,9 +469,14 @@ describe("Neclord's Castle on the heap model", () => {
     });
     rng.raw = 0xc8dff797;
     battle.beginRound(Array(6).fill(DEFEND));
-    assert.strictEqual(heap.route, 'manual');
+    assert.strictEqual(heap.route, ROUND_COMMANDS.FIGHT);
     battle.playRound();
     battle.beginRound({ command: ROUND_COMMANDS.FREE_WILL });
-    assert.strictEqual(heap.route, 'scripted');
+    assert.strictEqual(heap.route, ROUND_COMMANDS.FREE_WILL);
+    // (Run and Bribe are not recorded: the round's command is kept, and its words are claimed like Fight's: not at all)
+    heap.setRoute(ROUND_COMMANDS.RUN);
+    assert.strictEqual(heap.route, ROUND_COMMANDS.RUN);
+    heap.setRoute(ROUND_COMMANDS.BRIBE);
+    assert.strictEqual(heap.route, ROUND_COMMANDS.BRIBE);
   });
 });

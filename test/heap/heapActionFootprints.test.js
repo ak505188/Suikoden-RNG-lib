@@ -59,7 +59,7 @@ function scenario(seed, { kill = 'Luc', k = 1, spell, extra = 0, low, job }) {
   characters[3].stats.SPD = 1;
   const rng = new RNG(0);
   const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire-slow_r1_prompt'), {
-    route: 'scripted',
+    route: 'Free Will',
     party: 'L-fire-slow',
     index: 0,
   });
@@ -338,7 +338,7 @@ describe('a cast then a cast (heap_pairs, party L-fire): after any cast the next
     const characters = structuredClone(/** @type {any} */ (run).characters);
     const rng = new RNG(0);
     const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire_r1_prompt'), {
-      route: 'scripted',
+      route: 'Free Will',
       party: 'L-fire',
       index: 0,
     });

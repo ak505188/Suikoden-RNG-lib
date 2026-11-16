@@ -67,7 +67,7 @@ function play(row) {
         : `crystal_core_L-fire-slow${row.variant === 'ord' ? '-ord_attack_9e3779b1_prompt' : '_r1_prompt'}`,
     ),
     {
-      route: 'scripted',
+      route: 'Free Will',
       party: fast ? 'L-fire' : 'L-fire-slow',
       index: row.variant === 'ord' ? 1 : 0,
     },

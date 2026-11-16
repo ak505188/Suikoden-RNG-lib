@@ -69,7 +69,7 @@ function roundOne(variant, seed) {
         : `crystal_core_L-fire-slow${variant === 'ord' ? '-ord_attack_9e3779b1_prompt' : '_r1_prompt'}`,
     ),
     {
-      route: 'scripted',
+      route: 'Free Will',
       party: fast ? 'L-fire' : 'L-fire-slow',
       ...(variant === 'ord' ? { index: 1 } : {}),
     },
@@ -170,7 +170,7 @@ describe('the fast party (L-fire) takes the same tables: a Battle casts the five
           characters[Number(i)].rune = { id };
         const rng = new RNG(0);
         const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire_r1_prompt'), {
-          route: 'scripted',
+          route: 'Free Will',
           party: 'L-fire',
         });
         let calls = -1;
@@ -229,7 +229,7 @@ describe("the Black Shadow / Hell posX pattern follows the second Special's phas
             loadHeapDump(
               `crystal_core_L-fire-slow_inround_later_kill${kill}_kr${kr}_special_${seed}_prompt0`,
             ),
-            { route: 'scripted', party: 'L-fire-slow' },
+            { route: 'Free Will', party: 'L-fire-slow' },
           );
           heap.assumedMoves.add('CRYSTAL_CORE/Special');
           const row = idxRows.find(

@@ -26,7 +26,7 @@ function heapAtCast(/** @type {number} */ round) {
       menuState: Number(sidecar.menuState),
       battleBlocks: [Number(sidecar.battleBlocks[0]), Number(sidecar.battleBlocks[1])],
     },
-    { route: 'scripted', party: 'L-fire-slow', index: 0 },
+    { route: 'Free Will', party: 'L-fire-slow', index: 0 },
   );
   for (let r = 1; r < round; r++) {
     heap.roundStart();

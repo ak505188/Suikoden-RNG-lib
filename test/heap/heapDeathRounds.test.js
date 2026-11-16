@@ -41,7 +41,7 @@ function replay(row) {
       [members[a].position, members[b].position] = [members[b].position, members[a].position];
   const rng = new RNG(0);
   const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire-slow_r1_prompt'), {
-    route: 'scripted',
+    route: 'Free Will',
     party: 'L-fire-slow',
     index: 0,
   });

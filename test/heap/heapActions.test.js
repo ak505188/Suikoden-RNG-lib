@@ -65,7 +65,7 @@ function play(seed, tag, { delay = 0, spell } = {}) {
   characters[3].stats.SPD = 1;
   const rng = new RNG(0);
   const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire-slow_r1_prompt'), {
-    route: 'scripted',
+    route: 'Free Will',
     party: 'L-fire-slow',
     index: 0,
   });
@@ -257,7 +257,7 @@ describe("the second Special's start tick and phase by turn-order position (heap
     assert.strictEqual(rows.length, 40);
     for (const row of rows) {
       const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire-slow_r1_prompt'), {
-        route: 'scripted',
+        route: 'Free Will',
         party: 'L-fire-slow',
         index: row.idx0,
       });
@@ -285,7 +285,7 @@ describe('the turn-order parties M-after-p* / M-before-p* played from round 1 (l
     const rng = new RNG(0);
     const heap = new VfxHeap(
       loadHeapDump(fast ? 'crystal_core_L-fire_r1_prompt' : 'crystal_core_L-fire-slow_r1_prompt'),
-      { route: 'scripted', party: fast ? 'L-fire' : 'L-fire-slow', index: 0 },
+      { route: 'Free Will', party: fast ? 'L-fire' : 'L-fire-slow', index: 0 },
     );
     const out = {
       before: /** @type {(number | undefined)[]} */ ([]),

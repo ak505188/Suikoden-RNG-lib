@@ -21,7 +21,7 @@ const { cases, particles } = JSON.parse(
 /** @param {{ first: 'BlackShadow' | 'Hell', between: number, seed: string }} c */
 function heapAfterFirst(c) {
   const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire_r1_preconfirm'), {
-    route: 'scripted',
+    route: 'Free Will',
   });
   const seed = parseInt(c.seed, 16);
   heap.roundStart();

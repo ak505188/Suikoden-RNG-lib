@@ -243,7 +243,7 @@ export function playRecordedRun(run) {
       structuredClone(/** @type {any} */ (run.characters)),
     );
     const heap = run.heapDump
-      ? new VfxHeap(loadHeapDump(run.heapDump), { route: 'scripted' })
+      ? new VfxHeap(loadHeapDump(run.heapDump), { route: 'Free Will' })
       : null;
     const keys = run.enemies.map(
       (key) => /** @type {any} */ (ENEMY_KEYS[/** @type {any} */ (key)]),

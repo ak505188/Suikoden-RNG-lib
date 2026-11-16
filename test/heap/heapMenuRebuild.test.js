@@ -8,7 +8,7 @@ import { loadHeapDump } from '../helpers/heapAfterMoves.js';
 describe('the Fight menu rebuild at the round end', () => {
   const start = () => {
     const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire-slow_r1_prompt'), {
-      route: 'scripted',
+      route: 'Free Will',
       party: 'L-fire-slow',
       index: 0,
     });

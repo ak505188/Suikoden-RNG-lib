@@ -30,7 +30,7 @@ const seedNumber = (/** @type {string} */ s) => parseInt(s, 16) >>> 0;
 function heapAtCast(move, name, seed, options) {
   const heap = new VfxHeap(
     loadHeapDump(`crystal_core_L-fire-slow_inround_later_${move}_${seed}_prompt0`),
-    { route: 'scripted', party: 'L-fire-slow' },
+    { route: 'Free Will', party: 'L-fire-slow' },
   );
   heap.roundStart();
   heap.enemyMove('CRYSTAL_CORE', name, options);
@@ -77,7 +77,7 @@ describe('a cast after a second move, party L-fire-slow', () => {
     const without = heapAtCast('special', 'Special', '9e3779b1', { repeat: true });
     assert.ok(withPhase.state.known.size > without.state.known.size + 1000);
     const once = new VfxHeap(loadHeapDump('crystal_core_L-fire-slow_special_9e3779b1_preconfirm'), {
-      route: 'scripted',
+      route: 'Free Will',
       party: 'L-fire-slow',
     });
     once.roundStart();
@@ -98,7 +98,7 @@ describe('the rover at castpre', () => {
       it(`${name}, seed ${seed}: after the loader's alloc and free the rover is the dump's`, () => {
         const heap = new VfxHeap(
           loadHeapDump(`crystal_core_L-fire-slow_${move}_${seed}_preconfirm`),
-          { route: 'scripted', party: 'L-fire-slow' },
+          { route: 'Free Will', party: 'L-fire-slow' },
         );
         heap.roundStart();
         heap.enemyMove('CRYSTAL_CORE', name);

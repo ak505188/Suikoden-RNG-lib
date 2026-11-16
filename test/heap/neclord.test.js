@@ -17,15 +17,18 @@ const stem = (/** @type {string} */ name) => new URL(name, DIR).pathname;
 const REAL_CAST = JSON.parse(fs.readFileSync(new URL('bs_cast_81_words_F1bs.json', DIR), 'utf8'));
 const DEFEND = { type: ACTION_TYPES.DEFEND };
 
-/** The F1 battle from its first prompt, with the heap of that prompt's arena */
-async function start() {
-  const heap = new VfxHeap(await readHeapDump(stem('F1_before_round1_prompt')), {
-    party: 'none',
-    index: 0,
-  });
+/**
+ * The battle from its first prompt, with the heap of that prompt's arena
+ * @param {string} [prompt] - the arena's file stem
+ * @param {number} [viktorSpeed] - Viktor's SPD when it is not the party's own (1: he acts after Neclord)
+ */
+async function start(prompt = 'F1_before_round1_prompt', viktorSpeed = 0) {
+  const heap = new VfxHeap(await readHeapDump(stem(prompt)), { party: 'none', index: 0 });
   const rng = new RNG(0);
+  const members = structuredClone(/** @type {any} */ (NeclordParty));
+  if (viktorSpeed) members[1].stats.SPD = viktorSpeed;
   const battle = new Battle({
-    party: PlayerParty.fromCharacterJSON(structuredClone(/** @type {any} */ (NeclordParty))),
+    party: PlayerParty.fromCharacterJSON(members),
     enemies: EnemyParty.fromFormation(AREAS.NECLORDS_CASTLE.scripted[0]),
     rng,
     escapable: false,
@@ -49,6 +52,8 @@ describe("Neclord's Castle on the heap model", () => {
     assert.strictEqual(report.layoutDiffers, 0);
     assert.strictEqual(report.byKind.free.wrong, 0);
     assert.strictEqual(report.byKind.free.gap, 0);
+    // (Viktor's blocks rewrote the words past the menu's stream: the model claims none of them any more)
+    assert.strictEqual(report.byKind.menu.wrong, 0);
   });
 
   it("Viktor's special and Wind heap events are the recorded ones (131 and 21 allocations)", async () => {
@@ -91,5 +96,64 @@ describe("Neclord's Castle on the heap model", () => {
     assert.strictEqual(read.scaleAccumInit, REAL_CAST.scaleAccum);
     assert.strictEqual(read.unknownWords, 0);
     assert.strictEqual(heap.uncertainCasts, 0);
+  });
+
+  // ASK 70: the same flow after a Lightning opener (Fs1's seed) and a Bats opener (Viktor SPD 1: Bats first, then his special), cast arenas dumped at the cast frame
+  const FLOWS = JSON.parse(fs.readFileSync(new URL('bs_cast_flows_ask70.json', DIR), 'utf8'));
+
+  /** Plays round 1 (all Defend) and round 2 with McDohl's Black Shadow first, and returns what that cast read */
+  async function castAfterOpener(
+    /** @type {string} */ prompt,
+    /** @type {number} */ seed,
+    /** @type {number} */ viktorSpeed,
+  ) {
+    const { heap, battle, rng } = await start(prompt, viktorSpeed);
+    rng.raw = seed;
+    battle.playTurn(Array(6).fill(DEFEND));
+    /** @type {any} */
+    let read = null;
+    const predict = heap.predictSoulEater.bind(heap);
+    heap.predictSoulEater = (/** @type {'BlackShadow' | 'Hell'} */ spell) =>
+      (read = predict(spell));
+    rng.raw = 0x6a2d97b4;
+    battle.playTurn([DEFEND, DEFEND, DEFEND, { type: ACTION_TYPES.RUNE, slot: 1 }, DEFEND, DEFEND]);
+    return { read, heap, log: battle.log.format() };
+  }
+
+  it("a Lightning opener's Black Shadow reads the real cast's words, certain (Fs1 flow)", async () => {
+    const real = FLOWS.F1bsL.cast;
+    const { read, heap, log } = await castAfterOpener('Fs1_before_round1_prompt', 0x12345678, 0);
+    assert.ok(log.includes('casts Lightning'), 'Neclord opened with Lightning');
+    assert.strictEqual(read.structPtr, 0x80190120);
+    assert.deepStrictEqual(
+      Array.from(read.scale, (w) => w >>> 0),
+      real.scale,
+    );
+    assert.deepStrictEqual(Array.from(read.residual), real.posXLow12);
+    assert.strictEqual(read.scaleAccumInit, real.scaleAccum);
+    assert.strictEqual(read.unknownWords, 0);
+    assert.strictEqual(heap.uncertainCasts, 0);
+  });
+
+  it("a Bats opener's Black Shadow is uncertain and claims no word the real cast did not read (Pvslow flow)", async () => {
+    const real = FLOWS.F1bsB.cast;
+    const { read, heap, log } = await castAfterOpener('Pvslow_before_round1_prompt', 0xc8dff797, 1);
+    assert.ok(log.includes('casts Bats'), 'Neclord opened with Bats');
+    // (Bats' blocks overwrite the struct region and the model has no rule for their words yet: nothing is claimed, the cast is flagged)
+    let wrongKnown = 0;
+    for (let i = 0; i < 40; i++) {
+      if (
+        !(read.staleScaleUnknown[i] || read.slotUnknown[i]) &&
+        read.scale[i] >>> 0 !== real.scale[i]
+      )
+        wrongKnown++;
+      if (
+        !(read.staleResidualUnknown[i] || read.slotUnknown[i]) &&
+        read.residual[i] !== real.posXLow12[i]
+      )
+        wrongKnown++;
+    }
+    assert.strictEqual(wrongKnown, 0, 'a claimed word differs from the real cast');
+    assert.strictEqual(heap.uncertainCasts, 1);
   });
 });

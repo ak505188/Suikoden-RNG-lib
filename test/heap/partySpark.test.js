@@ -59,3 +59,42 @@ for (const [kind, buffer] of /** @type {const} */ ([
     assert.ok(wrong.length > 0);
   });
 }
+
+// The other attackers (ASK 82, AQ recordings, round 2): Luc's own entry on the fight camera, Hix / Flik / Viktor the generic entry on the round's class camera. The dumps are the frame before
+// the frees, where the header's depth word is still the live one (the free routine takes one off: the model's words are the ones after it).
+const fixture82 = JSON.parse(
+  fs.readFileSync(
+    new URL('../fixtures/heap/oracle_neclord/party_spark_ask82.json', import.meta.url),
+    'utf8',
+  ),
+);
+
+for (const [name, f] of Object.entries(fixture82)) {
+  test(`${name}: the spark's 53 words match the recording (the depth word one lower after the frees)`, () => {
+    const prior = new Map(
+      Object.entries(f.before).map(([a, w]) => [Number(a), /** @type {number} */ (w)]),
+    );
+    const table = hitSparkWords({
+      kind: f.kind,
+      cameraClass: f.cameraClass ?? undefined,
+      buffer: f.buffer,
+      header: f.header,
+      arrays: f.arrays,
+      blocks: [0, 1, 2],
+      prior,
+    });
+    const base = [f.header, ...f.arrays];
+    let n = 0;
+    for (const [block, words] of table)
+      for (const [offset, word] of words) {
+        const live = f.after[base[block] + offset];
+        assert.equal(
+          word,
+          block === 0 && offset === 12 ? live - 1 : live,
+          `block ${block} +${offset}`,
+        );
+        n++;
+      }
+    assert.equal(n, 53);
+  });
+}

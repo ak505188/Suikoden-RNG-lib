@@ -137,3 +137,27 @@ for (const [name, f] of Object.entries(fixture83)) {
     assert.equal(n, 53);
   });
 }
+
+// ASK 91: the spark's entry is a constant of the attacker's own script file, by roster id; the lifetime is the entry's frames' ticks.
+test('the spark entries of this party and the lifetimes follow from the entry table', async () => {
+  const { SPARK_ENTRIES } = await import('../../lib/Game/Heap/SparkEntries.js');
+  const { SPARK_KINDS, sparkKindForEntry, sparkLifetime } =
+    await import('../../lib/Game/Heap/HitSpark.js');
+  const byRoster = new Map(SPARK_ENTRIES.map(([id, normal, crit]) => [id, [normal, crit]]));
+  // McDohl 8, Flik 17, Viktor 35, Hix 63: generic normal / Hero crit; Luc 26: 0 / 17; Cleo 1: 2 / 19
+  for (const id of [8, 17, 35, 63]) assert.deepEqual(byRoster.get(id), [1, 18]);
+  assert.deepEqual(byRoster.get(26), [0, 17]);
+  assert.deepEqual(byRoster.get(1), [2, 19]);
+  assert.equal(sparkKindForEntry(1, false), 'GENERIC');
+  assert.equal(sparkKindForEntry(18, true), 'HERO');
+  assert.equal(sparkKindForEntry(3, false), undefined);
+  const life = Object.fromEntries(
+    Object.keys(SPARK_KINDS).map((k) => [k, sparkLifetime(/** @type {any} */ (k))]),
+  );
+  assert.equal(life.HERO, 19);
+  assert.equal(life.GENERIC, 19);
+  assert.equal(life.LUC, 21);
+  assert.equal(life.LUC_NORMAL, 21);
+  assert.equal(life.CLEO, 18);
+  assert.equal(life.CLEO_NORMAL, 18);
+});

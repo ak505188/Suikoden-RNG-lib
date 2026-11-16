@@ -1,0 +1,34 @@
+{
+ "S1": {
+  "castFrame": 1356,
+  "firstBurnFrame": 1357,
+  "rngBeforeFirstBurn": "0x6ffb8cd2",
+  "castBursts": 80,
+  "castCalls": 6388,
+  "lastBurstFrame": 1524
+ },
+ "S2": {
+  "castFrame": 1851,
+  "firstBurnFrame": 1852,
+  "rngBeforeFirstBurn": "0x16cfa546",
+  "castBursts": 80,
+  "castCalls": 6240,
+  "lastBurstFrame": 2019
+ },
+ "S3": {
+  "castFrame": 1655,
+  "firstBurnFrame": 1656,
+  "rngBeforeFirstBurn": "0xa485cd42",
+  "castBursts": 80,
+  "castCalls": 9472,
+  "lastBurstFrame": 1823
+ },
+ "S4": {
+  "castFrame": 1967,
+  "firstBurnFrame": 1968,
+  "rngBeforeFirstBurn": "0x16cfa546",
+  "castBursts": 80,
+  "castCalls": 6240,
+  "lastBurstFrame": 2134
+ }
+}

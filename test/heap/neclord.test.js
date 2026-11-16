@@ -270,4 +270,119 @@ describe("Neclord's Castle on the heap model", () => {
       assert.strictEqual(read.unknownWords, 0);
       assert.strictEqual(heap.uncertainCasts, 0);
     });
+
+  // the party's speed decides who acts before whom: Viktor's special first (all 250), Neclord's Wind first (all 20), Neclord's Bats first (Viktor 1). Round 1 all Defend: the
+  // round-2 prompt's layout is the recording's, no word of free memory or the menu is claimed wrong, and the draw index after the round is known (21 frames past the round's ticks)
+  const SPEEDS = /** @type {const} */ ([
+    [
+      'Pfast',
+      'all members SPD 250 (Viktor first)',
+      (/** @type {any[]} */ m) => m.forEach((c) => (c.stats.SPD = 250)),
+    ],
+    [
+      'Pslow',
+      'all members SPD 20 (Neclord first)',
+      (/** @type {any[]} */ m) => m.forEach((c) => (c.stats.SPD = 20)),
+    ],
+    [
+      'Pvslow',
+      'Viktor SPD 1 (Neclord first, Bats)',
+      (/** @type {any[]} */ m) => (m[1].stats.SPD = 1),
+    ],
+  ]);
+  for (const [tag, label, edit] of SPEEDS)
+    it(`${tag}: round 1 with ${label} leaves the recorded layout, nothing claimed wrong, the draw index known`, async () => {
+      const heap = new VfxHeap(await readHeapDump(stem(`${tag}_before_round1_prompt`)), {
+        party: 'none',
+        index: 0,
+      });
+      const rng = new RNG(0);
+      const members = structuredClone(/** @type {any} */ (NeclordParty));
+      edit(members);
+      const battle = new Battle({
+        party: PlayerParty.fromCharacterJSON(members),
+        enemies: EnemyParty.fromFormation(AREAS.NECLORDS_CASTLE.scripted[0]),
+        rng,
+        escapable: false,
+        script: new NeclordScript(),
+        heap,
+      });
+      rng.raw = 0xc8dff797;
+      battle.playTurn(Array(6).fill(DEFEND));
+      const real = {
+        arena: new Uint8Array(fs.readFileSync(new URL(`${tag}_before_round2_prompt.bin`, DIR))),
+        sidecar: JSON.parse(
+          fs.readFileSync(new URL(`${tag}_before_round2_prompt.json`, DIR), 'utf8'),
+        ),
+      };
+      const report = diffArena(heap, real);
+      assert.strictEqual(report.layoutDiffers, 0);
+      assert.strictEqual(report.byKind.free.wrong, 0);
+      assert.strictEqual(report.byKind.menu.wrong, 0);
+      assert.notStrictEqual(heap.index, undefined);
+    });
+
+  // ASK 76: three rounds, round 1 all Defend, the last round's Hero Black Shadow compared with the recording (S1 round 2 Defend; S2 Black Shadow; S3 Hix and Flik
+  // Attack, which changes Neclord's next move to Bats; S4 Flik Attack and Black Shadow). The recordings wait 46 frames at each Fight menu: `heap.menuDelay` is 1 in the later rounds.
+  const MULTI = JSON.parse(fs.readFileSync(new URL('multiround_ask76.json', DIR), 'utf8'));
+  const MULTI_RNG = JSON.parse(fs.readFileSync(new URL('multiround_rng_ask76.json', DIR), 'utf8'));
+  const ATTACK = { type: ACTION_TYPES.ATTACK, target: 0 };
+  const BLACK_SHADOW = { type: ACTION_TYPES.RUNE, slot: 1 };
+  const MULTI_ROUNDS = /** @type {const} */ ([
+    ['S1', 'round 2 all Defend', [DEFEND, DEFEND, DEFEND, DEFEND, DEFEND, DEFEND]],
+    ['S2', 'round 2 Black Shadow', [DEFEND, DEFEND, DEFEND, BLACK_SHADOW, DEFEND, DEFEND]],
+    ['S3', 'round 2 Hix and Flik Attack', [ATTACK, DEFEND, ATTACK, DEFEND, DEFEND, DEFEND]],
+    [
+      'S4',
+      'round 2 Flik Attack and Black Shadow',
+      [DEFEND, DEFEND, ATTACK, BLACK_SHADOW, DEFEND, DEFEND],
+    ],
+  ]);
+  for (const [tag, label, round2] of MULTI_ROUNDS)
+    it(`${tag}: ${label}, then Black Shadow in round 3: the layout is the recording's and the cast is the real one or flagged`, async () => {
+      const { heap, battle, rng } = await start(`${tag}_before_round1_prompt`, 0);
+      rng.raw = 0xc8dff797;
+      battle.playTurn(Array(6).fill(DEFEND));
+      heap.menuDelay = 1;
+      battle.playTurn([...round2]);
+      const real3 = {
+        arena: new Uint8Array(fs.readFileSync(new URL(`${tag}_before_round3_prompt.bin`, DIR))),
+        sidecar: JSON.parse(
+          fs.readFileSync(new URL(`${tag}_before_round3_prompt.json`, DIR), 'utf8'),
+        ),
+      };
+      const report = diffArena(heap, real3);
+      assert.strictEqual(report.layoutDiffers, 0);
+      assert.strictEqual(report.byKind.free.wrong, 0);
+      // the last cast, from the RNG state the recorded burn began in
+      /** @type {any} */
+      let read = null;
+      const predict = heap.predictSoulEater.bind(heap);
+      heap.predictSoulEater = (/** @type {'BlackShadow' | 'Hell'} */ spell) =>
+        (read = predict(spell));
+      let calls = -1;
+      const cast = heap.castSpell.bind(heap);
+      heap.castSpell = (/** @type {any} */ spell, /** @type {RNG} */ r) => {
+        r.raw = parseInt(MULTI_RNG[tag].rngBeforeFirstBurn, 16);
+        const before = r.count;
+        const out = cast(spell, r);
+        calls = r.count - before;
+        return out;
+      };
+      heap.menuDelay = 1;
+      battle.playTurn([DEFEND, DEFEND, DEFEND, BLACK_SHADOW, DEFEND, DEFEND]);
+      if (tag === 'S3') {
+        // Neclord's round-2 move became Bats (the Attacks consumed rolls): the struct holds the spark triples of the Attacks, which the model does not
+        // have words for: the cast is flagged, not guessed
+        assert.strictEqual(heap.uncertainCasts, 1);
+        return;
+      }
+      assert.strictEqual(calls, MULTI_RNG[tag].castCalls);
+      assert.deepStrictEqual(
+        Array.from(read.scale, (w) => w >>> 0),
+        MULTI[tag].scale.map((/** @type {string | number} */ w) => Number(w) >>> 0),
+      );
+      assert.strictEqual(read.unknownWords, 0);
+      assert.strictEqual(heap.uncertainCasts, 0);
+    });
 });

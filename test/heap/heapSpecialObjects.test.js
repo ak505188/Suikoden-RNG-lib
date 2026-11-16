@@ -15,7 +15,7 @@ describe('the Special wrapper objects from the word rules', () => {
     it(`slow party, seed ${seed}: all 110 objects, headers and packets`, () => {
       const start = loadHeapDump(`crystal_core_L-fire-slow_inround_special_${seed}_prompt0`);
       const end = loadHeapDump(`crystal_core_L-fire-slow_inround_special_${seed}_busyend`);
-      const heap = new VfxHeap(start, { party: 'L-fire-slow', index: 0 });
+      const heap = new VfxHeap(start, { route: 'scripted', party: 'L-fire-slow', index: 0 });
       heap.roundStart();
       heap.enemyMove('CRYSTAL_CORE', 'Special', {});
       // the arena before the Special: the round's prompt, with the Special's loader buffer (file data) where it lies

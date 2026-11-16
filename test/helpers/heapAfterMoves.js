@@ -78,14 +78,16 @@ export function liveWords(move, kind = 'after_move', suffix = '') {
  */
 export function carriedHeap(move, seed) {
   if (move === 'attack') {
-    const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire_r1_prompt'));
+    const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire_r1_prompt'), { route: 'scripted' });
     heap.roundStart();
     heap.enemyMove('CRYSTAL_CORE', 'Attack');
     heap.roundEnd();
     heap.roundStart();
     return heap;
   }
-  const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire_r1_preconfirm'));
+  const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire_r1_preconfirm'), {
+    route: 'scripted',
+  });
   heap.roundStart();
   heap.castFlamingArrow(new RNG((seed + 1) >>> 0).jump(PRE_CAST_ROLLS.FlamingArrow));
   heap.roundEnd();

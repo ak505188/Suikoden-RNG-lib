@@ -24,7 +24,7 @@ function heapAtCast(tag, moves, round) {
       menuState: Number(sidecar.menuState),
       battleBlocks: [Number(sidecar.battleBlocks[0]), Number(sidecar.battleBlocks[1])],
     },
-    tag === 'L-fire' ? { party: 'L-fire', index: 0 } : { index: 0 },
+    { ...(tag === 'L-fire' ? { party: 'L-fire', index: 0 } : { index: 0 }), route: 'scripted' },
   );
   for (let r = 1; r < round; r++) {
     heap.roundStart();

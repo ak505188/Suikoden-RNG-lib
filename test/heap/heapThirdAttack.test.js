@@ -66,9 +66,7 @@ describe('a Battle with three Attacks, party L-fire-slow: the heap at the third 
       // the layout is the same for every seed: one dump serves
       const heap = new VfxHeap(
         loadHeapDump('crystal_core_L-fire-slow_attack_9e3779b1_preconfirm'),
-        {
-          party: 'L-fire-slow',
-        },
+        { route: 'scripted', party: 'L-fire-slow' },
       );
       const battle = new Battle({
         party: PlayerParty.fromCharacterJSON(characters),

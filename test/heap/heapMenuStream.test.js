@@ -12,7 +12,7 @@ const PARTY = ['AG0', 'Viktor', 'Flik', 'Luc', 'Tengaar', 'Hellion'];
 for (const name of ['crystal_core_L-fire-slow_r1_prompt', 'crystal_core_L-fire_r1_prompt']) {
   describe(`the Fight menu at the first prompt (${name})`, () => {
     const dump = loadHeapDump(name);
-    const mb = new VfxHeap(dump).menuBlocks;
+    const mb = new VfxHeap(dump, { route: 'scripted' }).menuBlocks;
     const view = new DataView(dump.arena.buffer, dump.arena.byteOffset);
     const w16 = (/** @type {number} */ a) => view.getUint16(a - 0x80182000, true);
     const w32 = (/** @type {number} */ a) => view.getUint32(a - 0x80182000, true);

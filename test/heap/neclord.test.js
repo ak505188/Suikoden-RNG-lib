@@ -1,7 +1,14 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert';
 import fs from 'node:fs';
-import { Battle, EnemyParty, PlayerParty, RNG, ACTION_TYPES } from '../../battle.js';
+import {
+  Battle,
+  EnemyParty,
+  PlayerParty,
+  RNG,
+  ACTION_TYPES,
+  ROUND_COMMANDS,
+} from '../../battle.js';
 import { VfxHeap, readHeapDump } from '../../heap.js';
 import { diffArena } from '../../lib/Game/Heap/ArenaDiff.js';
 import { AREAS } from '../../lib/Game/Bestiary/Areas.js';
@@ -23,7 +30,12 @@ const DEFEND = { type: ACTION_TYPES.DEFEND };
  * @param {number} [viktorSpeed] - Viktor's SPD when it is not the party's own (1: he acts after Neclord)
  */
 async function start(prompt = 'F1_before_round1_prompt', viktorSpeed = 0) {
-  const heap = new VfxHeap(await readHeapDump(stem(prompt)), { party: 'none', index: 0 });
+  // (the recordings are scripted: Free Will chosen, the actions written into memory; a flow reached by hand sets `heap.routeMode = 'manual'` for its rounds)
+  const heap = new VfxHeap(await readHeapDump(stem(prompt)), {
+    party: 'none',
+    index: 0,
+    route: 'scripted',
+  });
   const rng = new RNG(0);
   const members = structuredClone(/** @type {any} */ (NeclordParty));
   if (viktorSpeed) members[1].stats.SPD = viktorSpeed;
@@ -397,7 +409,7 @@ describe("Neclord's Castle on the heap model", () => {
       const { heap, battle, rng } = await start(`${run}_before_round1_prompt`, 0);
       rng.raw = 0xc8dff797;
       battle.playTurn(Array(6).fill(DEFEND));
-      heap.route = 'manual';
+      heap.routeMode = 'manual';
       heap.menuDelay = delay;
       battle.playTurn(Array(6).fill(DEFEND));
       const real = {
@@ -422,7 +434,7 @@ describe("Neclord's Castle on the heap model", () => {
       const { heap, battle, rng } = await start(`${run}_before_round1_prompt`, 0);
       rng.raw = 0xc8dff797;
       battle.playTurn(Array(6).fill(DEFEND));
-      heap.route = 'manual';
+      heap.routeMode = 'manual';
       heap.menuDelay = delay;
       battle.playTurn([DEFEND, DEFEND, ATTACK, BLACK_SHADOW, DEFEND, DEFEND]);
       const real = {
@@ -436,4 +448,28 @@ describe("Neclord's Castle on the heap model", () => {
       assert.strictEqual(report.byKind.free.wrong, 0);
       assert.strictEqual(report.byKind.menu.wrong, 0);
     });
+
+  // the simulator's default route: a round the player gives actions for is reached by hand (Fight and the member menus); only a real Free Will command is the scripted route
+  it("the heap's route follows the round: Fight actions are by hand, a Free Will command is scripted", async () => {
+    const heap = new VfxHeap(await readHeapDump(stem('F1_before_round1_prompt')), {
+      party: 'none',
+      index: 0,
+    });
+    assert.strictEqual(heap.routeMode, 'auto');
+    const rng = new RNG(0);
+    const battle = new Battle({
+      party: PlayerParty.fromCharacterJSON(structuredClone(/** @type {any} */ (NeclordParty))),
+      enemies: EnemyParty.fromFormation(AREAS.NECLORDS_CASTLE.scripted[0]),
+      rng,
+      escapable: false,
+      script: new NeclordScript(),
+      heap,
+    });
+    rng.raw = 0xc8dff797;
+    battle.beginRound(Array(6).fill(DEFEND));
+    assert.strictEqual(heap.route, 'manual');
+    battle.playRound();
+    battle.beginRound({ command: ROUND_COMMANDS.FREE_WILL });
+    assert.strictEqual(heap.route, 'scripted');
+  });
 });

@@ -18,7 +18,7 @@ describe('the Fight menu object at the prompt', () => {
     it(`${name}: every byte the build writes`, () => {
       const dump = loadHeapDump(name);
       // the 44 freed blocks in the destroy order: per window text, attribute, two prim arrays, the window; then the cursor object, the menu
-      const frees = new VfxHeap(dump).menuBlocks;
+      const frees = new VfxHeap(dump, { route: 'scripted' }).menuBlocks;
       const windows = Array.from({ length: 8 }, (_, k) => frees[5 * k + 4]);
       const menu = frees[41];
       const cursor = frees[40];

@@ -20,7 +20,9 @@ const { cases, particles } = JSON.parse(
 
 /** @param {{ first: 'BlackShadow' | 'Hell', between: number, seed: string }} c */
 function heapAfterFirst(c) {
-  const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire_r1_preconfirm'));
+  const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire_r1_preconfirm'), {
+    route: 'scripted',
+  });
   const seed = parseInt(c.seed, 16);
   heap.roundStart();
   heap.castSpell(c.first, new RNG((seed + 1) >>> 0).jump(8));

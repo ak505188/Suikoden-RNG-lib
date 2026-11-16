@@ -63,7 +63,9 @@ describe('Crystal Core block images', () => {
     for (const [label, image, dumpName] of sets) {
       if (!image) continue;
       it(`${name}, ${label}: every image block sits where the footprint's allocation put it`, () => {
-        const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire_r1_prompt'));
+        const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire_r1_prompt'), {
+          route: 'scripted',
+        });
         heap.roundStart();
         const ptrs = heap.applyEvents(ENEMY_MOVE_EVENTS.CRYSTAL_CORE[name]);
         for (const [n, ptr] of image.blocks) assert.strictEqual(ptrs[n - 1], ptr, `block ${n}`);
@@ -99,7 +101,7 @@ describe('the carried heap against in-round dumps (party L-fire-slow)', () => {
     for (const seed of SEEDS) {
       const start = `crystal_core_L-fire-slow_${move}_${seed}_preconfirm`;
       it(`${name}, seed ${seed}: right before a cast in the same round, no known word is wrong, same free list`, () => {
-        const heap = new VfxHeap(loadHeapDump(start), { party: 'L-fire-slow' });
+        const heap = new VfxHeap(loadHeapDump(start), { route: 'scripted', party: 'L-fire-slow' });
         heap.roundStart();
         heap.enemyMove('CRYSTAL_CORE', name);
         const dumpName = `crystal_core_L-fire-slow_inround_${move}_${seed}_castpre`;
@@ -116,9 +118,7 @@ describe('the carried heap against in-round dumps (party L-fire-slow)', () => {
     it(`Special, seed ${seed}: at the next prompt (menu rebuilt), no known word is wrong`, () => {
       const heap = new VfxHeap(
         loadHeapDump(`crystal_core_L-fire-slow_special_${seed}_preconfirm`),
-        {
-          party: 'L-fire-slow',
-        },
+        { route: 'scripted', party: 'L-fire-slow' },
       );
       heap.roundStart();
       heap.enemyMove('CRYSTAL_CORE', 'Special');
@@ -139,9 +139,7 @@ describe('the move and the cast in one round (enemy first, party L-fire-slow)', 
         const cast = () => {
           const heap = new VfxHeap(
             loadHeapDump(`crystal_core_L-fire-slow_${move}_${seed}_preconfirm`),
-            {
-              party: 'L-fire-slow',
-            },
+            { route: 'scripted', party: 'L-fire-slow' },
           );
           heap.roundStart();
           heap.enemyMove('CRYSTAL_CORE', name);

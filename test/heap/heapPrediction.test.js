@@ -118,7 +118,9 @@ describe('Flaming Arrow RNG calls with the heap carried between rounds (Crystal 
     ).jump(19);
   for (const [seed, round1, round2] of REAL_CALLS) {
     it(`seed ${seed}: ${round1} then ${round2}`, () => {
-      const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire_r1_preconfirm'));
+      const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire_r1_preconfirm'), {
+        route: 'scripted',
+      });
       heap.roundStart();
       assert.strictEqual(heap.castFlamingArrow(start(seed, 1)), round1);
       heap.roundEnd();

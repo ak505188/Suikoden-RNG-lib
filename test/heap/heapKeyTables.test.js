@@ -87,6 +87,7 @@ describe('the key tables give the hit effect packets (slow party, 20 seeds)', ()
     const p2 = scanPrediction(seedNumber(seed), 2);
     const start = () =>
       new VfxHeap(loadHeapDump(`crystal_core_L-fire-slow_inround_later_attack_${seed}_prompt0`), {
+        route: 'scripted',
         party: 'L-fire-slow',
       });
     const known = (/** @type {{ round: number, previousPasses?: number[] }} */ extra) => {
@@ -129,7 +130,7 @@ describe('the second Special: particle phase from the parity of round 1 failed p
         )[spell][seed];
         const heap = new VfxHeap(
           loadHeapDump(`crystal_core_L-fire-slow_inround_later_special_${seed}_prompt0`),
-          { party: 'L-fire-slow' },
+          { route: 'scripted', party: 'L-fire-slow' },
         );
         // the index at this round's start: the older recordings carry no index; the recorded phase (odd passes = slow) fixes it as
         // the parity of the first round's passes (round 1's Attack is 1 + passes ticks, 3 members act before Crystal Core)
@@ -156,7 +157,7 @@ describe('the second Attack, slow party', () => {
     const p2 = scanPrediction(seedNumber(seed), 2);
     const heap = new VfxHeap(
       loadHeapDump(`crystal_core_L-fire-slow_inround_later_attack_${seed}_prompt0`),
-      { party: 'L-fire-slow' },
+      { route: 'scripted', party: 'L-fire-slow' },
     );
     heap.roundStart();
     heap.enemyMove('CRYSTAL_CORE', 'Attack', {

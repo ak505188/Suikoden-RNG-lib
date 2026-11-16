@@ -32,7 +32,7 @@ function replay(row) {
   const rng = new RNG(0);
   const heap = new VfxHeap(
     loadHeapDump(fast ? 'crystal_core_L-fire_r1_prompt' : 'crystal_core_L-fire-slow_r1_prompt'),
-    { party: fast ? 'L-fire' : 'L-fire-slow', index: 0 },
+    { route: 'scripted', party: fast ? 'L-fire' : 'L-fire-slow', index: 0 },
   );
   const boss = new Enemy(ENEMY_KEYS.CRYSTAL_CORE);
   boss.HP = 1;

@@ -42,6 +42,7 @@ function castCalls(move, seed, spell, rounds) {
   for (const [i, id] of Object.entries(CASTS[spell].runes)) characters[Number(i)].rune = { id };
   const rng = new RNG(0);
   const heap = new VfxHeap(loadHeapDump(`crystal_core_L-fire-slow_${move}_${seed}_preconfirm`), {
+    route: 'scripted',
     party: 'L-fire-slow',
   });
   let calls = -1;

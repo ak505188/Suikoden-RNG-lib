@@ -242,7 +242,9 @@ export function playRecordedRun(run) {
     const party = PlayerParty.fromCharacterJSON(
       structuredClone(/** @type {any} */ (run.characters)),
     );
-    const heap = run.heapDump ? new VfxHeap(loadHeapDump(run.heapDump)) : null;
+    const heap = run.heapDump
+      ? new VfxHeap(loadHeapDump(run.heapDump), { route: 'scripted' })
+      : null;
     const keys = run.enemies.map(
       (key) => /** @type {any} */ (ENEMY_KEYS[/** @type {any} */ (key)]),
     );

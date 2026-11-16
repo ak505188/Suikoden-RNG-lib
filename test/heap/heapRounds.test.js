@@ -129,6 +129,7 @@ describe('the draw buffer index chain of the fast party L-fire (Luc and McDohl a
       const characters = structuredClone(/** @type {any} */ (run).characters);
       const rng = new RNG(0);
       const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire_r1_prompt'), {
+        route: 'scripted',
         party: 'L-fire',
         index: 0,
       });

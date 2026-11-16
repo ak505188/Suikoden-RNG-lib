@@ -26,6 +26,7 @@ function freeListAfterRound2(member, events) {
   characters[3].stats.SPD = 1;
   const rng = new RNG(0);
   const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire-slow_r1_prompt'), {
+    route: 'scripted',
     party: 'L-fire-slow',
     index: 0,
   });

@@ -66,6 +66,7 @@ describe('random party actions against the oracles monsters never break the heap
       it(`${set.stem.split('/')[0]}, play ${seed}`, async () => {
         const rand = prng(seed * 7919);
         const heap = new VfxHeap(await readHeapDump(FIXTURES + set.stem), {
+          route: 'scripted',
           party: 'L-fire-slow',
           index: set.index,
         });

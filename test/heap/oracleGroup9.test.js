@@ -23,7 +23,7 @@ function heapAtCast(tag, seed, round) {
       menuState: Number(sidecar.menuState),
       battleBlocks: [Number(sidecar.battleBlocks[0]), Number(sidecar.battleBlocks[1])],
     },
-    { party: tag, index: 0 },
+    { route: 'scripted', party: tag, index: 0 },
   );
   for (let r = 1; r < round; r++) {
     heap.roundStart();

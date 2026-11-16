@@ -91,6 +91,7 @@ describe('a Flaming Arrow after a Flaming Arrow', () => {
           .split(',')
           .map((x) => parseInt(x, 16));
         const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire_r1_prompt'), {
+          route: 'scripted',
           party: 'L-fire',
           index: 0,
         });

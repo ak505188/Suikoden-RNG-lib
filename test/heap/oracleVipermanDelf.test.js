@@ -28,7 +28,7 @@ for (const [party, dir, tag] of /** @type {const} */ ([
     it(`${tag}, seed ${seed}: the replayed moves leave the recorded layout and free memory`, async () => {
       const stem = (/** @type {number} */ r) =>
         new URL(`viperman_delf_${tag}_${seed}_r${r}_prompt`, base).pathname;
-      const heap = new VfxHeap(await readHeapDump(stem(1)), { party, index: 0 });
+      const heap = new VfxHeap(await readHeapDump(stem(1)), { route: 'scripted', party, index: 0 });
       let checked = 0;
       for (const round of info[seed]) {
         // (rounds up to Delf's death: his death block is not modelled; the Viperman-alone rounds follow it)

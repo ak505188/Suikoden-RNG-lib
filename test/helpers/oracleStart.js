@@ -42,8 +42,11 @@ export function startOracle(oracle, seed) {
       menuState: Number(first.sidecar.menuState),
       battleBlocks: [Number(first.sidecar.battleBlocks[0]), Number(first.sidecar.battleBlocks[1])],
     },
-    // (the draw index at the first prompt: the recorded F1 index of round 1; the later rounds' follow from the battle's ticks, ASK 35)
-    { party: tag, index: oracle.index, menuFrames: 19 },
+    {
+      ...// (the draw index at the first prompt: the recorded F1 index of round 1; the later rounds' follow from the battle's ticks, ASK 35)
+      { party: tag, index: oracle.index, menuFrames: 19 },
+      route: 'scripted',
+    },
   );
   let characters;
   if (oracle.party === 'N') {

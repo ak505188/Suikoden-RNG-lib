@@ -135,26 +135,19 @@ describe("Neclord's Castle on the heap model", () => {
     assert.strictEqual(heap.uncertainCasts, 0);
   });
 
-  it("a Bats opener's Black Shadow is uncertain and claims no word the real cast did not read (Pvslow flow)", async () => {
+  it("a Bats opener's Black Shadow reads the real cast's words, certain (the Bats flow, F1bsB)", async () => {
     const real = FLOWS.F1bsB.cast;
-    const { read, heap, log } = await castAfterOpener('Pvslow_before_round1_prompt', 0xc8dff797, 1);
+    const { read, heap, log } = await castAfterOpener('F1bsB_before_round1_prompt', 0xc8dff797, 1);
     assert.ok(log.includes('casts Bats'), 'Neclord opened with Bats');
-    // (Bats' blocks overwrite the struct region and the model has no rule for their words yet: nothing is claimed, the cast is flagged)
-    let wrongKnown = 0;
-    for (let i = 0; i < 40; i++) {
-      if (
-        !(read.staleScaleUnknown[i] || read.slotUnknown[i]) &&
-        read.scale[i] >>> 0 !== real.scale[i]
-      )
-        wrongKnown++;
-      if (
-        !(read.staleResidualUnknown[i] || read.slotUnknown[i]) &&
-        read.residual[i] !== real.posXLow12[i]
-      )
-        wrongKnown++;
-    }
-    assert.strictEqual(wrongKnown, 0, 'a claimed word differs from the real cast');
-    assert.strictEqual(heap.uncertainCasts, 1);
+    assert.strictEqual(read.structPtr, 0x80190120);
+    assert.deepStrictEqual(
+      Array.from(read.scale, (w) => w >>> 0),
+      real.scale,
+    );
+    assert.deepStrictEqual(Array.from(read.residual), real.posXLow12);
+    assert.strictEqual(read.scaleAccumInit, real.scaleAccum);
+    assert.strictEqual(read.unknownWords, 0);
+    assert.strictEqual(heap.uncertainCasts, 0);
   });
 
   it("a Bats opener: the words the heap gives for Black Shadow's struct are the real ones (the arena just before the cast, F1bsB)", async () => {
@@ -187,6 +180,7 @@ describe("Neclord's Castle on the heap model", () => {
     }
     assert.strictEqual(seen.size, 704);
     assert.strictEqual(wrong, 0, 'a claimed word differs from the real arena');
-    assert.ok(right >= 450, `${right} words claimed`);
+    // (one word is left unknown, the allocator padding of a block the cast never reads)
+    assert.ok(right >= 700, `${right} words claimed`);
   });
 });

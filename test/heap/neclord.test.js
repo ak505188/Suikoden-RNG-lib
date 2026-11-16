@@ -335,7 +335,7 @@ describe("Neclord's Castle on the heap model", () => {
     });
 
   // ASK 76: three rounds, round 1 all Defend, the last round's Hero Black Shadow compared with the recording (S1 round 2 Defend; S2 Black Shadow; S3 Hix and Flik
-  // Attack, which changes Neclord's next move to Bats; S4 Flik Attack and Black Shadow). The recordings wait 46 frames at each Fight menu: `heap.menuDelay` is 1 in the later rounds.
+  // Attack, which changes Neclord's next move to Bats (exact since the party sparks, the Wind's words and the plain miss); S4 Flik Attack and Black Shadow). The recordings wait 46 frames at each Fight menu: `heap.menuDelay` is 1 in the later rounds.
   const MULTI = JSON.parse(fs.readFileSync(new URL('multiround_ask76.json', DIR), 'utf8'));
   const MULTI_RNG = JSON.parse(fs.readFileSync(new URL('multiround_rng_ask76.json', DIR), 'utf8'));
   const ATTACK = { type: ACTION_TYPES.ATTACK, target: 0 };
@@ -384,18 +384,16 @@ describe("Neclord's Castle on the heap model", () => {
       };
       heap.menuDelay = 1;
       battle.playTurn([DEFEND, DEFEND, DEFEND, BLACK_SHADOW, DEFEND, DEFEND]);
-      if (tag === 'S3') {
-        // Neclord's round-2 move became Bats (the Attacks consumed rolls): the struct holds the spark triples of the Attacks, which the model does not
-        // have words for: the cast is flagged, not guessed
-        assert.strictEqual(heap.uncertainCasts, 1);
-        return;
-      }
       assert.strictEqual(calls, MULTI_RNG[tag].castCalls);
       assert.deepStrictEqual(
         Array.from(read.scale, (w) => w >>> 0),
         MULTI[tag].scale.map((/** @type {string | number} */ w) => Number(w) >>> 0),
       );
-      assert.strictEqual(read.unknownWords, 0);
+      // (S3: Neclord's round-2 Bats allocates over the Wind's residue; with the Wind's words (WindStrips.js) the cast is the real one: one slot's stale word is still unknown and does not change it)
+      assert.ok(
+        read.unknownWords <= (tag === 'S3' ? 1 : 0),
+        `${read.unknownWords} unknown words read`,
+      );
       assert.strictEqual(heap.uncertainCasts, 0);
     });
 

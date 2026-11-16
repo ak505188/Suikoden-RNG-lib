@@ -411,4 +411,29 @@ describe("Neclord's Castle on the heap model", () => {
       assert.strictEqual(report.byKind.free.wrong, 0);
       assert.strictEqual(report.byKind.menu.wrong, 0);
     });
+
+  // ASK 78: the same by hand with Hero's real Black Shadow (the Soul Eater level count written at 0x8016e724 makes the Rune entry appear) and Flik's Attack: a round with a cast. The route's
+  // menu words are covered by the same list; at the next prompt nothing is claimed wrong, at either parity (RMr0: index 1, RMr1: index 0).
+  for (const [run, delay] of /** @type {const} */ ([
+    ['RMr0', 0],
+    ['RMr1', 1],
+  ]))
+    it(`${run}: round 2 by hand with Black Shadow and Flik's Attack leaves nothing claimed wrong at the next prompt (route 'manual')`, async () => {
+      const { heap, battle, rng } = await start(`${run}_before_round1_prompt`, 0);
+      rng.raw = 0xc8dff797;
+      battle.playTurn(Array(6).fill(DEFEND));
+      heap.route = 'manual';
+      heap.menuDelay = delay;
+      battle.playTurn([DEFEND, DEFEND, ATTACK, BLACK_SHADOW, DEFEND, DEFEND]);
+      const real = {
+        arena: new Uint8Array(fs.readFileSync(new URL(`${run}_before_round3_prompt.bin`, DIR))),
+        sidecar: JSON.parse(
+          fs.readFileSync(new URL(`${run}_before_round3_prompt.json`, DIR), 'utf8'),
+        ),
+      };
+      const report = diffArena(heap, real);
+      assert.strictEqual(report.layoutDiffers, 0);
+      assert.strictEqual(report.byKind.free.wrong, 0);
+      assert.strictEqual(report.byKind.menu.wrong, 0);
+    });
 });

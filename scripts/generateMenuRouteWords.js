@@ -1,12 +1,13 @@
 // Writes lib/Game/Heap/MenuRouteWords.js: the words of the Fight menu's 44 blocks that depend on how the player reached the confirm. Every oracle was recorded the
 // scripted way (Free Will chosen, the actions written into memory); a player goes through Fight and each member's menus. ASK 77's seven replays (scripted b and c, manual
-// b and c at both draw parities, fully manual) give the menu blocks at the frame before the confirm's frees: a word that differs between any two of the routes is route-dependent.
+// b and c at both draw parities, fully manual; ASK 78's real Black Shadow) give the menu blocks at the frame before the confirm's frees: a word that differs between any two of the routes is route-dependent.
 // usage: node scripts/generateMenuRouteWords.js [<neclord_ve3 dir>]   then: npx prettier --write lib/Game/Heap/MenuRouteWords.js
 import fs from 'node:fs';
 
 const DIR =
   process.argv[2] ?? '/home/alex/Projects/Suikoden-Bizhawk-HUD/enemy_profiles/neclord_ve3';
-const RUNS = ['RAb', 'RAc', 'RMb0', 'RMb1', 'RMc0', 'RMc1', 'RG'];
+// (ASK 77: scripted b / c, manual b / c at both draw parities, fully manual; ASK 78: the real Black Shadow, scripted RAr and by hand at both parities RMr0 / RMr1)
+const RUNS = ['RAb', 'RAc', 'RMb0', 'RMb1', 'RMc0', 'RMc1', 'RG', 'RAr', 'RMr0', 'RMr1'];
 const ARENA = 0x80182000;
 
 const arenas = RUNS.map((run) => ({

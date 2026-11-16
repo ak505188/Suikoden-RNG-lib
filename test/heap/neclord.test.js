@@ -354,6 +354,7 @@ describe("Neclord's Castle on the heap model", () => {
       const report = diffArena(heap, real3);
       assert.strictEqual(report.layoutDiffers, 0);
       assert.strictEqual(report.byKind.free.wrong, 0);
+      assert.strictEqual(report.byKind.menu.wrong, 0);
       // the last cast, from the RNG state the recorded burn began in
       /** @type {any} */
       let read = null;

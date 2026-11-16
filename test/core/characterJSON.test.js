@@ -111,6 +111,44 @@ describe('Character JSON', () => {
       () => Character.fromCharacterJSON(cleoJSON({ inventory: [{ id: 9999 }] })),
       /unknown item id/,
     );
+    assert.throws(
+      () =>
+        Character.fromCharacterJSON(
+          cleoJSON({ weapon: { id: 9999, lvl: 1, runePiece: { element: 'NONE', amount: 0 } } }),
+        ),
+      /unknown weapon id/,
+    );
+  });
+
+  describe("Viktor's Star Dragon Sword", () => {
+    const STAR_DRAGON_SWORD = 79;
+    const viktor = () => {
+      const json = new Character(CHARACTER_KEYS.VIKTOR).toCharacterJSON();
+      json.weapon = { id: STAR_DRAGON_SWORD, lvl: 4, runePiece: { element: 'NONE', amount: 0 } };
+      return json;
+    };
+
+    it('swaps the weapon when the JSON carries an id', () => {
+      const character = Character.fromCharacterJSON(viktor());
+      assert.strictEqual(character.weapon.wpn.NAMES[0], 'Star Dragon Sword');
+      assert.strictEqual(character.weapon.lvl, 4);
+      assert.strictEqual(character.weapon.ATK, 16);
+    });
+
+    it('keeps the default weapon when it has no id, and leaves the id off on export', () => {
+      const plain = new Character(CHARACTER_KEYS.VIKTOR);
+      assert.strictEqual(plain.weapon.wpn.NAMES[0], 'Taia Sword');
+      assert.strictEqual(plain.toCharacterJSON().weapon.id, undefined);
+    });
+
+    it('round-trips the swapped weapon', () => {
+      const exported = Character.fromCharacterJSON(viktor()).toCharacterJSON();
+      assert.strictEqual(exported.weapon.id, STAR_DRAGON_SWORD);
+      assert.strictEqual(
+        Character.fromCharacterJSON(exported).weapon.wpn.NAMES[0],
+        'Star Dragon Sword',
+      );
+    });
   });
 });
 

@@ -1,4 +1,4 @@
-import { describe, it } from 'node:test';
+import { describe, it, mock } from 'node:test';
 import assert from 'node:assert';
 import RNG from '../../../lib/rng.js';
 import {
@@ -8,6 +8,8 @@ import {
   judgementRand,
   deadlyFingertipsRand,
 } from '../../../lib/Game/Magic/SpellRNG/SoulEater.js';
+import { SPELLS } from '../../../lib/Game/Magic/Spells.js';
+import { URL } from 'node:url';
 
 const hellCases = [
   { seed: 0x333db67a, calls: 10972 }, // TedHell.State
@@ -108,6 +110,43 @@ describe('Black Shadow Rand tests', () => {
       it(`Should be ${calls} for ${seed.toString(16)}`, () => {
         assert.strictEqual(blackShadowBatsRand(r).calls, calls);
       });
+    }
+  });
+});
+
+describe('Black Shadow in spellRand (no heap model)', () => {
+  // A query string gives each test its own copy of the module, so its one-time warning starts fresh
+  const BEHAVIOR_URL = new URL('../../../lib/Game/Magic/Behavior.js', import.meta.url).href;
+  const load = (/** @type {string} */ tag) => import(`${BEHAVIOR_URL}?${tag}`);
+  const cast = (/** @type {any} */ behavior, /** @type {RNG} */ rng) =>
+    behavior.spellRand({ spell: SPELLS.BLACK_SHADOW, rng, party: null, enemies: null });
+
+  it("burns the Neclord-Wind table's RNG, not the Bats one", async () => {
+    const behavior = await load('wind-table');
+    const warn = mock.method(console, 'warn', () => {});
+    try {
+      for (const { seed, calls } of blackShadowWindCases) {
+        const rng = new RNG(seed);
+        assert.strictEqual(cast(behavior, rng), calls, seed.toString(16));
+        assert.strictEqual(rng.count, calls);
+      }
+      // The Bats table would give a different count for the same seed
+      assert.notStrictEqual(blackShadowBatsCases[1].calls, blackShadowWindCases[1].calls);
+    } finally {
+      warn.mock.restore();
+    }
+  });
+
+  it('warns once that it is using a stand-in', async () => {
+    const behavior = await load('warn-once');
+    const warn = mock.method(console, 'warn', () => {});
+    try {
+      cast(behavior, new RNG(1));
+      cast(behavior, new RNG(2));
+      assert.strictEqual(warn.mock.callCount(), 1);
+      assert.match(String(warn.mock.calls[0].arguments[0]), /Black Shadow.*no heap model/);
+    } finally {
+      warn.mock.restore();
     }
   });
 });

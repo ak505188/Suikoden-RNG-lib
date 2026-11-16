@@ -1,0 +1,111 @@
+[
+  {
+    "key": "HIX",
+    "EXP": 400,
+    "weapon": { "lvl": 10, "runePiece": { "amount": 0, "element": "NONE" } },
+    "status": { "poison": false, "balloon": 0 },
+    "LVL": 43,
+    "id": 63,
+    "inventory": [
+      { "id": 4, "slot": "HEAD" },
+      { "id": 15, "slot": "BODY" },
+      { "id": 67, "slot": "SHIELD" },
+      { "id": 28, "slot": "ACCESSORY_1" },
+      { "id": 25, "quantity": 6 }
+    ],
+    "MP": [5, 2, 0, 0],
+    "rune": { "id": 0 },
+    "HP": 453,
+    "stats": { "HP": 453, "SKL": 111, "LUK": 150, "PWR": 118, "SPD": 115, "MGC": 74, "DEF": 99 }
+  },
+  {
+    "key": "VIKTOR",
+    "EXP": 641,
+    "weapon": { "id": 79, "lvl": 3, "runePiece": { "amount": 0, "element": "NONE" } },
+    "status": { "poison": false, "balloon": 0 },
+    "LVL": 44,
+    "id": 35,
+    "inventory": [
+      { "id": 11, "slot": "BODY" },
+      { "id": 28, "slot": "ACCESSORY_1" }
+    ],
+    "MP": [5, 2, 1, 0],
+    "rune": { "id": 21 },
+    "HP": 534,
+    "stats": { "HP": 534, "SKL": 67, "LUK": 100, "PWR": 148, "SPD": 106, "MGC": 76, "DEF": 142 }
+  },
+  {
+    "key": "FLIK",
+    "EXP": 0,
+    "weapon": { "lvl": 9, "runePiece": { "amount": 0, "element": "NONE" } },
+    "status": { "poison": false, "balloon": 0 },
+    "LVL": 44,
+    "id": 17,
+    "inventory": [
+      { "id": 1, "slot": "HEAD" },
+      { "id": 12, "slot": "BODY" },
+      { "id": 67, "slot": "SHIELD" },
+      { "id": 38, "slot": "ACCESSORY_1" },
+      { "id": 66 },
+      { "id": 65 },
+      { "id": 66 }
+    ],
+    "MP": [6, 4, 3, 0],
+    "rune": { "id": 24 },
+    "HP": 500,
+    "stats": { "HP": 500, "SKL": 128, "LUK": 102, "PWR": 132, "SPD": 134, "MGC": 118, "DEF": 102 }
+  },
+  {
+    "key": "MCDOHL",
+    "EXP": 873,
+    "weapon": { "lvl": 8, "runePiece": { "amount": 0, "element": "NONE" } },
+    "status": { "poison": false, "balloon": 0 },
+    "LVL": 43,
+    "id": 8,
+    "inventory": [
+      { "id": 81 },
+      { "id": 73, "quantity": 255 },
+      { "id": 17 },
+      { "id": 144 },
+      { "id": 72, "quantity": 2 }
+    ],
+    "MP": [7, 5, 3, 0],
+    "rune": { "id": 1 },
+    "HP": 485,
+    "stats": { "HP": 485, "SKL": 145, "LUK": 125, "PWR": 122, "SPD": 139, "MGC": 130, "DEF": 115 }
+  },
+  {
+    "key": "LUC",
+    "EXP": 400,
+    "weapon": { "lvl": 3, "runePiece": { "amount": 0, "element": "NONE" } },
+    "status": { "poison": false, "balloon": 0 },
+    "LVL": 43,
+    "id": 26,
+    "inventory": [
+      { "locked": true, "slot": "BODY", "id": 13 },
+      { "locked": true, "slot": "ACCESSORY_1", "id": 52 },
+      { "id": 62 }
+    ],
+    "MP": [9, 7, 6, 4],
+    "rune": { "id": 7 },
+    "HP": 235,
+    "stats": { "HP": 235, "SKL": 106, "LUK": 52, "PWR": 36, "SPD": 115, "MGC": 171, "DEF": 45 }
+  },
+  {
+    "key": "CLEO",
+    "EXP": 534,
+    "weapon": { "lvl": 1, "runePiece": { "amount": 0, "element": "NONE" } },
+    "status": { "poison": false, "balloon": 0 },
+    "LVL": 44,
+    "id": 1,
+    "inventory": [
+      { "id": 10, "slot": "BODY" },
+      { "id": 42, "slot": "ACCESSORY_1" },
+      { "id": 114, "appraised": false }
+    ],
+    "MP": [8, 5, 4, 2],
+    "rune": { "id": 5 },
+    "HP": 455,
+    "stats": { "HP": 455, "SKL": 131, "LUK": 79, "PWR": 111, "SPD": 125, "MGC": 145, "DEF": 119 }
+  }
+]

@@ -12,7 +12,9 @@ import {
   WAR_TYPES,
   WAR_UNITS,
   WAR_UNIT_KEYS,
+  WAR_VERSIONS,
 } from '../../war.js';
+import { rcos, rcosV10, rsin, rsinV10 } from '../../lib/Game/War/WarField.js';
 
 /** @typedef {import('../../war.js').WarCharacterKey} WarCharacterKey */
 
@@ -72,6 +74,64 @@ describe('war data', () => {
     for (const u of Object.values(WAR_UNITS)) {
       assert.strictEqual(u.members.length, 3);
       for (const m of u.members) assert.ok(WAR_CHARACTERS[m], m);
+    }
+  });
+});
+
+describe('who the war ids are', () => {
+  // The game's tables are indexed by war id and hold no names. The names were first taken from the
+  // recruitment flags' addresses, which are rotated for these three (Suikoden-Bizhawk-HUD's
+  // Addresses.lua gives their `Id` and their RecruitmentState offset differently). The `Id` names
+  // are the ones that fit the Teo 2 army below and the unit groupings.
+  it('puts Gremio at id 1, Cleo at id 3 and Eileen at id 19', () => {
+    assert.deepStrictEqual(
+      [1, 3, 19].map((id) => {
+        const key = keysById([id])[0];
+        const { type, base, extra, soldiers, speaking } = WAR_CHARACTERS[key];
+        return { key, type, base, extra, soldiers, speaking };
+      }),
+      [
+        {
+          key: 'GREMIO',
+          type: WAR_TYPES.CHARGE,
+          base: 10,
+          extra: 7,
+          soldiers: 80,
+          speaking: false,
+        },
+        { key: 'CLEO', type: WAR_TYPES.BOW, base: 14, extra: 3, soldiers: 170, speaking: false },
+        { key: 'EILEEN', type: WAR_TYPES.MAGIC, base: 13, extra: 7, soldiers: 150, speaking: true },
+      ],
+    );
+  });
+
+  it('groups them with the characters they are grouped with in the game', () => {
+    const ids = (/** @type {import('../war.js').WarUnitKey} */ unit) =>
+      WAR_UNITS[unit].members.map((m) => WAR_CHARACTERS[m].id);
+    assert.deepStrictEqual(WAR_UNITS[WAR_UNIT_KEYS.COMMANDERS_TEAM].members, [
+      'MCDOHL',
+      'PAHN',
+      'GREMIO',
+    ]);
+    assert.deepStrictEqual(ids(WAR_UNIT_KEYS.COMMANDERS_TEAM), [0, 2, 1]);
+    assert.deepStrictEqual(WAR_UNITS[WAR_UNIT_KEYS.LEPANT_FAMILY].members, [
+      'LEPANT',
+      'EILEEN',
+      'SHEENA',
+    ]);
+    assert.deepStrictEqual(WAR_UNITS[WAR_UNIT_KEYS.SOLDIER_BEAUTIES].members, [
+      'SONYA',
+      'CLEO',
+      'CAMILLE',
+    ]);
+  });
+
+  it("has Cleo and Eileen in the Teo 2 sheet's army, and not Gremio or Pahn, who are gone by then", () => {
+    for (const key of /** @type {WarCharacterKey[]} */ (['CLEO', 'EILEEN'])) {
+      assert.ok(TEO2_RECRUITS.includes(key), key);
+    }
+    for (const key of /** @type {WarCharacterKey[]} */ (['GREMIO', 'PAHN'])) {
+      assert.ok(!TEO2_RECRUITS.includes(key), key);
     }
   });
 });
@@ -210,5 +270,60 @@ describe('clone', () => {
     assert.strictEqual(war.matchup(WAR_UNIT_KEYS.COMMANDERS_TEAM), MATCHUP.TIE);
     const [magic] = war.units(WAR_TYPES.MAGIC);
     assert.strictEqual(war.matchup(magic), MATCHUP.WIN);
+  });
+});
+
+describe('game versions', () => {
+  it('runs v1.0 unless told otherwise', () => {
+    const war = WarBattle.start('KUWA', { recruited: KUWA_RECRUITS });
+    assert.strictEqual(war.version, WAR_VERSIONS.V1_0);
+  });
+
+  it('rejects an unknown version', () => {
+    assert.throws(
+      () =>
+        WarBattle.start('KUWA', { recruited: KUWA_RECRUITS, version: /** @type {any} */ ('v2') }),
+      /Unknown game version/,
+    );
+  });
+
+  it("reads v1.0's rcos and rsin one table entry off v1.1's, as the HUD measured them", () => {
+    // the PSN build's circle target for sprite 5 at angle 908: 725 on v1.1, 719 on v1.0
+    assert.strictEqual(rcos(908), 725);
+    assert.strictEqual(rcosV10(908), 719);
+    // the second quadrant's seam: v1.1 mirrors around 0x800 (sin 0x7ff is table[1] = 6), v1.0
+    // around 0x7ff (table[0] = 0)
+    assert.strictEqual(rsin(0x7ff), 6);
+    assert.strictEqual(rsinV10(0x7ff), 0);
+    // the first quadrant reads the same entries for sin
+    assert.strictEqual(rsinV10(0x3ff), rsin(0x3ff));
+    // an odd function, and a full turn is no turn
+    assert.strictEqual(rsinV10(-300), -rsinV10(300));
+    assert.strictEqual(rsinV10(300 + 0x1000), rsinV10(300));
+    assert.strictEqual(rcosV10(-300), rcosV10(300));
+  });
+
+  it('plays the same until a sprite takes a circle target, then the versions part', () => {
+    const play = (/** @type {any} */ version) => {
+      // the first 24 characters: a roster whose third round takes a circle target on a boundary
+      const recruited = /** @type {WarCharacterKey[]} */ (Object.keys(WAR_CHARACTERS).slice(0, 24));
+      const war = WarBattle.start('KUWA', { recruited, seed: 0x035c23aa, version });
+      const counts = [];
+      for (let i = 0; i < 4 && !war.outcome; i++) {
+        war.use(war.units(WAR_TYPES.CHARGE)[0]);
+        counts.push(`${war.rng.count}:${war.rng.raw}`);
+      }
+      return counts;
+    };
+    const old = play(WAR_VERSIONS.V1_0);
+    const current = play(WAR_VERSIONS.V1_1);
+    assert.deepStrictEqual(old.slice(0, 2), current.slice(0, 2));
+    assert.notDeepStrictEqual(old, current);
+    assert.deepStrictEqual(play(WAR_VERSIONS.V1_0), old);
+  });
+
+  it('keeps its version in a clone', () => {
+    const war = WarBattle.start('KUWA', { recruited: KUWA_RECRUITS, version: WAR_VERSIONS.V1_0 });
+    assert.strictEqual(war.clone().version, WAR_VERSIONS.V1_0);
   });
 });

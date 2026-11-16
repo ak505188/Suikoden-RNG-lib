@@ -15,7 +15,7 @@ const RECORDED = JSON.parse(
 
 /**
  * @param {{ addr: number[], o: number[], h: number[], p0: number[], p1: number[] }[]} groups
- * @param {[number, [number, number][]][]} table
+ * @param {[number, [number, number, number?][]][]} table
  * @param {number} first
  */
 function compare(groups, table, first) {
@@ -27,7 +27,9 @@ function compare(groups, table, first) {
     if (index < first) continue;
     const j = Math.floor((index - first) / 4);
     const block = [groups[j].o, groups[j].h, groups[j].p0, groups[j].p1][(index - first) % 4];
-    for (const [offset, word] of words) {
+    for (const [offset, word, flag] of words) {
+      // (a word the effect overwrote in part whose rest is not known carries flag 2: nothing is claimed)
+      if (flag === 2) continue;
       given++;
       if (block[offset / 4] >>> 0 !== word >>> 0)
         wrong.push(`group ${j} block ${(index - first) % 4} +${offset}`);

@@ -1,0 +1,18 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x8018a270", "0x80188af8"],
+  "build": "v10",
+  "counter": 2,
+  "fightMenuFrees": ["0x8018d8f8", "0x8018d888", "0x8018d718", "0x8018d5a8", "0x8018d9d0", "0x8018d520", "0x8018d508", "0x8018d398", "0x8018d228", "0x8018d548", "0x8018d170", "0x8018d140", "0x8018cfd0", "0x8018ce60", "0x8018d1c8", "0x8018cdb0", "0x8018cd80", "0x8018cc10", "0x8018caa0", "0x8018ce00", "0x8018c9d0", "0x8018c990", "0x8018c820", "0x8018c6b0", "0x8018ca40", "0x8018c610", "0x8018c5e8", "0x8018c478", "0x8018c308", "0x8018c650", "0x8018c280", "0x8018c268", "0x8018c0f8", "0x8018bf88", "0x8018c2a8", "0x8018bdb8", "0x8018bcf8", "0x8018bb88", "0x8018ba18", "0x8018bf28", "0x8018b9e8", "0x8018da30", "0x8018a270", "0x80188af8"],
+  "file": "RMb0_before_round3_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7555]],
+  "freeListRaw": [["0x80182000", 3422]],
+  "gameRound": 3,
+  "menuState": "0x8018da30",
+  "moment": "Fight prompt before game round 3 (battle+4 = 2)",
+  "name": "RMb0_before_round3_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "rover": "0x80182000",
+  "tag": "RMb0"
+}

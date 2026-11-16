@@ -386,4 +386,29 @@ describe("Neclord's Castle on the heap model", () => {
       assert.strictEqual(read.unknownWords, 0);
       assert.strictEqual(heap.uncertainCasts, 0);
     });
+
+  // ASK 77: the same round 2 (all Defend) reached by hand (Fight, each member's menu) instead of the scripted route, at both draw parities of the confirm (RMb0: index 1, RMb1: index 0).
+  // The menu blocks' words differ from the scripted route's (MenuRouteWords.js): with `heap.route = 'manual'` none of them is claimed, and the next prompt's layout and words are the recording's.
+  for (const [run, delay] of /** @type {const} */ ([
+    ['RMb0', 0],
+    ['RMb1', 1],
+  ]))
+    it(`${run}: round 2 reached by hand leaves nothing claimed wrong at the next prompt (route 'manual')`, async () => {
+      const { heap, battle, rng } = await start(`${run}_before_round1_prompt`, 0);
+      rng.raw = 0xc8dff797;
+      battle.playTurn(Array(6).fill(DEFEND));
+      heap.route = 'manual';
+      heap.menuDelay = delay;
+      battle.playTurn(Array(6).fill(DEFEND));
+      const real = {
+        arena: new Uint8Array(fs.readFileSync(new URL(`${run}_before_round3_prompt.bin`, DIR))),
+        sidecar: JSON.parse(
+          fs.readFileSync(new URL(`${run}_before_round3_prompt.json`, DIR), 'utf8'),
+        ),
+      };
+      const report = diffArena(heap, real);
+      assert.strictEqual(report.layoutDiffers, 0);
+      assert.strictEqual(report.byKind.free.wrong, 0);
+      assert.strictEqual(report.byKind.menu.wrong, 0);
+    });
 });

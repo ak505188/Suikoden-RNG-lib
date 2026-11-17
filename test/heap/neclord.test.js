@@ -566,3 +566,44 @@ describe("Neclord's Castle on the heap model", () => {
     assert.strictEqual(heap.route, ROUND_COMMANDS.BRIBE);
   });
 });
+
+// The Fight route's spacing (ASK 88: MA1 against SA1, Hix Attacks, the others Defend) and the miss's weapon (MY6): the battle's own roll gate gives them, nothing route-specific.
+// g_FreeWillGate is 10 once Free Will has been chosen and 0 before (a manual first round): Viktor's special then starts 9 ticks earlier while Hix's attack keeps its tick, so
+// Hix's miss is 62 ticks after the special's first block instead of 53; Cleo's weapon is built 12 ticks before her miss moment (MY6: F115, F127).
+describe("The Fight route's spacing and Cleo's miss weapon", () => {
+  const ATTACK = { type: ACTION_TYPES.ATTACK, target: 0 };
+  /** @param {number} gate @param {number} attacker */
+  async function run(gate, attacker) {
+    const { heap, battle, rng } = await start();
+    battle.freeWillGate = gate;
+    rng.raw = 0xc8dff797;
+    /** @type {{ tick: number, start: number, moves: any[] }[]} */
+    const misses = [];
+    const miss = heap.partyMiss.bind(heap);
+    heap.partyMiss = (/** @type {any} */ o) => {
+      const out = miss(o);
+      misses.push({ tick: o.tick, start: o.start, moves: [...heap.pendingMoves] });
+      return out;
+    };
+    battle.playTurn(Array.from({ length: 6 }, (_, i) => (i === attacker ? ATTACK : DEFEND)));
+    return { heap, misses };
+  }
+
+  for (const [route, gate, spacing] of /** @type {const} */ ([
+    ['scripted Free Will (gate 10: SA1)', 10, 53],
+    ['manual Fight (gate 0: MA1)', 0, 62],
+  ]))
+    it(`${route}: Hix's miss comes ${spacing} ticks after Viktor's first block`, async () => {
+      const { heap, misses } = await run(gate, 0);
+      assert.strictEqual(misses.length, 1);
+      assert.strictEqual(misses[0].tick + 1 - /** @type {number} */ (heap.viktorStart), spacing);
+    });
+
+  it("Cleo's weapon is built 12 ticks before her miss moment", async () => {
+    const { misses } = await run(10, 5);
+    assert.strictEqual(misses.length, 1);
+    const weapon = misses[0].moves.find((m) => m.events[0] === 52 && m.events.length === 12);
+    assert.ok(weapon, "Cleo's weapon move is queued");
+    assert.strictEqual(misses[0].tick + 1 - weapon.start, 12);
+  });
+});

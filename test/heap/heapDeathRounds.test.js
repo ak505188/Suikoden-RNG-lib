@@ -6,9 +6,8 @@ import { EnemyParty, PlayerParty } from '../../lib/Game/Battle/Party.js';
 import Battle from '../../lib/Game/Battle/Battle.js';
 import { ACTION_TYPES } from '../../lib/Game/Battle/Actions.js';
 import { ENEMY_KEYS } from '../../lib/Game/Keys.js';
-import VfxHeap from '../../lib/Game/Heap/VfxHeap.js';
 import RNG from '../../lib/rng.js';
-import { loadHeapDump } from '../helpers/heapAfterMoves.js';
+import { slowHeap } from '../helpers/heapFixtures.js';
 import Rounds from '../fixtures/enemies/crystal_core_lv60_hp5000_rounds.json' with { type: 'json' };
 
 // Rounds in which a member dies (heap_rounds_more/deaths, recording brief 2 item C): vf2 (Viktor + Flik kill in round 2, the first Special
@@ -40,11 +39,7 @@ function replay(row) {
     ])
       [members[a].position, members[b].position] = [members[b].position, members[a].position];
   const rng = new RNG(0);
-  const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire-slow_r1_prompt'), {
-    route: 'Free Will',
-    party: 'L-fire-slow',
-    index: 0,
-  });
+  const heap = slowHeap({ index: 0 });
   const boss = new Enemy(ENEMY_KEYS.CRYSTAL_CORE);
   const battle = new Battle({
     party,

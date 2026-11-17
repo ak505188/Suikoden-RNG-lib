@@ -1,3 +1,4 @@
+import { slowHeap } from '../helpers/heapFixtures.js';
 import { describe, it } from 'node:test';
 import assert from 'node:assert';
 import fs from 'node:fs';
@@ -231,11 +232,7 @@ describe('the Luc-kill scenario from round 1 (crystal_core_L-fire-slow_r1_prompt
     characters[0].stats.SPD = 1;
     characters[3].stats.SPD = 1;
     const rng = new RNG(0);
-    const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire-slow_r1_prompt'), {
-      route: 'Free Will',
-      party: 'L-fire-slow',
-      index: 0,
-    });
+    const heap = slowHeap({ index: 0 });
     const boss = new Enemy(ENEMY_KEYS.CRYSTAL_CORE);
     boss.HP = 1;
     const battle = new Battle({

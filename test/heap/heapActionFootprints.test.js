@@ -1,3 +1,4 @@
+import { slowHeap } from '../helpers/heapFixtures.js';
 import { describe, it } from 'node:test';
 import assert from 'node:assert';
 import fs from 'node:fs';
@@ -58,11 +59,7 @@ function scenario(seed, { kill = 'Luc', k = 1, spell, extra = 0, low, job }) {
   characters[0].stats.SPD = 1;
   characters[3].stats.SPD = 1;
   const rng = new RNG(0);
-  const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire-slow_r1_prompt'), {
-    route: 'Free Will',
-    party: 'L-fire-slow',
-    index: 0,
-  });
+  const heap = slowHeap({ index: 0 });
   const out = { calls: -1, pred: /** @type {any} */ (null), cast: false, heap };
   let on = false;
   for (const method of /** @type {const} */ (['castSpell', 'castFlamingArrow'])) {

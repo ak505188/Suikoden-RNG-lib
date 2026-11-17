@@ -7,9 +7,8 @@ import Battle from '../../lib/Game/Battle/Battle.js';
 import { ACTION_TYPES } from '../../lib/Game/Battle/Actions.js';
 import { ENEMY_KEYS } from '../../lib/Game/Keys.js';
 import { RUNES } from '../../lib/Game/Magic/Runes.js';
-import VfxHeap from '../../lib/Game/Heap/VfxHeap.js';
 import RNG from '../../lib/rng.js';
-import { loadHeapDump } from '../helpers/heapAfterMoves.js';
+import { slowHeap } from '../helpers/heapFixtures.js';
 import Rounds from '../fixtures/enemies/crystal_core_lv60_hp5000_rounds.json' with { type: 'json' };
 
 // The Explosion after the second Special (party L-fire-slow, heap_word27: 160 runs of luc1 / luc2 / luc4 / vf1, 30 seeds with menu
@@ -35,11 +34,7 @@ function explosion(scenario, seed, delay) {
   characters[0].stats.SPD = 1;
   characters[3].stats.SPD = 1;
   const rng = new RNG(0);
-  const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire-slow_r1_prompt'), {
-    route: 'Free Will',
-    party: 'L-fire-slow',
-    index: 0,
-  });
+  const heap = slowHeap({ index: 0 });
   /** @type {import('../../lib/Game/Heap/HeapPrediction.js').ParticlePrediction | undefined} */
   let predicted;
   const original = heap.predictParticles.bind(heap);

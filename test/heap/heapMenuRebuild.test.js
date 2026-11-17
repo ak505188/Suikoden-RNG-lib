@@ -1,17 +1,12 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert';
-import VfxHeap from '../../lib/Game/Heap/VfxHeap.js';
-import { loadHeapDump } from '../helpers/heapAfterMoves.js';
+import { slowHeap } from '../helpers/heapFixtures.js';
 
 // The Fight menu is rebuilt at every round's end with the same 44 allocations; only the enemy window's two blocks scale with the living
 // enemies (brief 12a / menu_rebuild.md: 30 and 15 bytes per enemy, 6 of 6 Magician's Island groups + Crystal Core).
 describe('the Fight menu rebuild at the round end', () => {
   const start = () => {
-    const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire-slow_r1_prompt'), {
-      route: 'Free Will',
-      party: 'L-fire-slow',
-      index: 0,
-    });
+    const heap = slowHeap({ index: 0 });
     heap.roundStart();
     return heap;
   };

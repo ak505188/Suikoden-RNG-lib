@@ -1,17 +1,12 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert';
-import VfxHeap from '../../lib/Game/Heap/VfxHeap.js';
-import { loadHeapDump } from '../helpers/heapAfterMoves.js';
+import { slowHeap } from '../helpers/heapFixtures.js';
 
 // An ordinary monster's basic Attack hit (generic effect, brief 12d): three allocations (52, 80, 80) freed in the same order the builder frees
 // them, so the heap's free list is what it was; the blocks' words are not modelled and stay unknown.
 describe('a monster without recorded events: its basic Attack hit', () => {
   it('allocates and frees the spark child, leaving the same free blocks and its words unknown', () => {
-    const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire-slow_r1_prompt'), {
-      route: 'Free Will',
-      party: 'L-fire-slow',
-      index: 0,
-    });
+    const heap = slowHeap({ index: 0 });
     heap.roundStart();
     const blocks = () => JSON.stringify(heap.state.heap.freeList().sort((a, b) => a[0] - b[0]));
     const before = blocks();
@@ -25,10 +20,7 @@ describe('a monster without recorded events: its basic Attack hit', () => {
   });
 
   it('does not model another move of that monster', () => {
-    const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire-slow_r1_prompt'), {
-      route: 'Free Will',
-      party: 'L-fire-slow',
-    });
+    const heap = slowHeap();
     assert.strictEqual(heap.enemyMove('HOLLY_BOY', 'Special'), false);
   });
 });

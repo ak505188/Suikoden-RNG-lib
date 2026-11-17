@@ -1,17 +1,11 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import VfxHeap from '../../lib/Game/Heap/VfxHeap.js';
-import { loadHeapDump } from '../helpers/heapAfterMoves.js';
+import { slowHeap } from '../helpers/heapFixtures.js';
 import { play } from '../helpers/heapScenarios.js';
 
 // clone() copies the heap's fields by hand: a field the constructor or a round sets and the clone misses silently takes another value in a cloned battle (stalePool 'wipe' became 'arena').
 const newHeap = (/** @type {{ stalePool?: 'arena' | 'wipe' }} */ extra = {}) =>
-  new VfxHeap(loadHeapDump('crystal_core_L-fire-slow_r1_prompt'), {
-    route: 'Free Will',
-    party: 'L-fire-slow',
-    index: 0,
-    ...extra,
-  });
+  slowHeap({ index: 0, ...extra });
 
 describe('VfxHeap.clone', () => {
   it('keeps the stale pool option', () => {

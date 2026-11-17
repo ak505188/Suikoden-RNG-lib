@@ -305,6 +305,13 @@ Two ordering mechanisms exist. (1) The timed `pendingMoves` (`VfxHeap.queueTimed
 `enemyDeath`: the spark at damage + 2 freed 19 ticks later, Cleo's weapon at the start + 25, a dodge builds nothing). (2) The `EventSchedule` with `_mergeAttacks` / `_interleavedEngineAttack`, for Crystal
 Core, whose moves are anchored to the engine (`ENEMY_MOVE_ANCHORS`) and whose party Attacks run on the effect engine between its groups. `timedTarget(enemyKey)` is the line between them.
 
+### 7d.1c Where the code lives now (2026-11-17)
+
+`VfxHeap.js` is the orchestrator and the state; its helpers are `PartyEffects.js` (a party member's blows on monsters: spark, Cleo's weapon, dodge, counter, death; the spark words of the formation's monsters) and `MenuModel.js`
+(the Fight menu: names, the rebuilt blocks, the closing stream, the drawn text). Both are classes built once per heap (`heap.partyEffects`, `heap.menuModel`) that read and write the heap they belong to; VfxHeap keeps the public
+calls (`partyHit`, `drawMenu`, ...) as thin delegates. `BattleHeap.js` lists what the battle engine calls (the type `Battle` and the spells use for `heap`). `Fixed.js` holds the shared fixed-point helpers (`s16`, `cdiv`, `sra`,
+`xyWord`, `rsin`, `rcos`). Timings of a party blow are in `EnemyMoveEvents.js` (`PARTY_EFFECT_TIMING`, `NECLORD_HIT_SPARK_TICKS`, `ENEMY_DEATH_BLOCK`).
+
 ### 7d.2 The Special round with a party Attack (ASK 12 answer, 2026-11-12)
 
 The agent recorded luc2 round 3 twice (`enemy_profiles/vfx_effects/luc2r3_trace/`: Viktor attacks vs everyone Defends; whole arenas at the round start, just before the

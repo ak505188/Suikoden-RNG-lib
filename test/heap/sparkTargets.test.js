@@ -1,8 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import VfxHeap from '../../lib/Game/Heap/VfxHeap.js';
-import { loadHeapDump } from '../helpers/heapAfterMoves.js';
+import { slowHeap } from '../helpers/heapFixtures.js';
 import {
   hitSparkWords,
   SINGLE_FIGHT_CAMERA,
@@ -75,11 +74,7 @@ describe("the heap's party hit spark on a monster of the fight's formation (ASK 
     /** @type {number} */ position,
     crit = false,
   ) => {
-    const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire-slow_r1_prompt'), {
-      route: 'Free Will',
-      party: 'L-fire-slow',
-      index: 0,
-    });
+    const heap = slowHeap({ index: 0 });
     heap.setFormation(enemies);
     heap.partyHit({
       member: 1,

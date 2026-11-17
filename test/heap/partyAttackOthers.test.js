@@ -1,16 +1,12 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert';
 import VfxHeap from '../../lib/Game/Heap/VfxHeap.js';
-import { loadHeapDump } from '../helpers/heapAfterMoves.js';
+import { slowHeap } from '../helpers/heapFixtures.js';
 
 // ASK 98 (Kobold, Banshee, Wyvern, Clay Doll; Viktor's Attack, one round each): a monster other than Neclord that the Attack misses has no VFX heap events at the attack (Banshee,
 // Wyvern); Kobold's counter builds the hit's spark (52 / 80 / 80) on the attacker 2 ticks after the counter's roll, freed 21 ticks later.
 const newHeap = () => {
-  const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire-slow_r1_prompt'), {
-    route: 'Free Will',
-    party: 'L-fire-slow',
-    index: 0,
-  });
+  const heap = slowHeap({ index: 0 });
   heap.roundStart();
   return heap;
 };

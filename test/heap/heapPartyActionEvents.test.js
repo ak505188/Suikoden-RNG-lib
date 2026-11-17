@@ -5,9 +5,8 @@ import { EnemyParty, PlayerParty } from '../../lib/Game/Battle/Party.js';
 import Battle from '../../lib/Game/Battle/Battle.js';
 import { ACTION_TYPES } from '../../lib/Game/Battle/Actions.js';
 import { ENEMY_KEYS } from '../../lib/Game/Keys.js';
-import VfxHeap from '../../lib/Game/Heap/VfxHeap.js';
 import RNG from '../../lib/rng.js';
-import { loadHeapDump } from '../helpers/heapAfterMoves.js';
+import { slowHeap } from '../helpers/heapFixtures.js';
 import { loadArena } from '../helpers/heapDumps.js';
 import Rounds from '../fixtures/enemies/crystal_core_lv60_hp5000_rounds.json' with { type: 'json' };
 
@@ -25,11 +24,7 @@ function freeListAfterRound2(member, events) {
   characters[0].stats.SPD = 1;
   characters[3].stats.SPD = 1;
   const rng = new RNG(0);
-  const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire-slow_r1_prompt'), {
-    route: 'Free Will',
-    party: 'L-fire-slow',
-    index: 0,
-  });
+  const heap = slowHeap({ index: 0 });
   if (!events) heap.partyAction = () => false;
   const boss = new Enemy(ENEMY_KEYS.CRYSTAL_CORE);
   boss.HP = 1;

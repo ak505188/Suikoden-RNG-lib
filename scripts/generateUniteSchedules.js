@@ -12,6 +12,10 @@ const DIR = '../Suikoden-Bizhawk-HUD/enemy_profiles/vfx_effects/ask107/';
 /** the callers of the turn-order rolls, and of a damage roll */
 const TURN = new Set(['800f48d8', '800f492c', '80019820', '800f7ff4']);
 const DAMAGE = '800f80f4';
+/** The Unites that killed the target of the six-enemy recording (ASK 108); Flash and Dragon Knight also did, and their damage comes a frame earlier / later there: not explained */
+const KILLED_IN_C6 = new Set(['BUMPY', 'FATAL', 'BANDIT']);
+/** The Unites whose damage frame follows the initiator (the one that won the turn roll), which the recordings' groups changed: not the enemies (ASK 109, 14 of 14 runs) */
+const INITIATOR_GATED = new Set(['FLASH', 'DRAGON_KNIGHT']);
 const unites = Object.entries(UNITES).sort(([, a], [, b]) => a.slot - b.slot);
 
 /** @param {string} setup @param {number} i */
@@ -34,7 +38,7 @@ function digest(rec, def, clip = Infinity) {
       impact: p.impact ?? null,
       cue: flag(0x10),
       done: p.done ?? null,
-      busyClear: p.busyClear ?? null,
+      busyClear: p.busyClear || null,
     };
   });
   const firstTurn = Math.min(
@@ -67,7 +71,7 @@ function digest(rec, def, clip = Infinity) {
   for (const [frame, busy] of /** @type {any[][]} */ (enemy.busyScripts)) {
     if (busy === 9 && from === null) from = frame;
     else if (busy !== 9 && from !== null) {
-      reactions.push([from, frame]);
+      if (from < clip) reactions.push([from, frame]);
       from = null;
     }
   }
@@ -87,7 +91,8 @@ for (const [i, [key, def]] of unites.entries()) {
   const per = (/** @type {typeof boss} */ d) =>
     d.damage.map(([f, n]) => [f, aoe ? n / d.enemies : n]);
   const independent =
-    [b3, c6].every(
+    INITIATOR_GATED.has(key) ||
+    ([b3, c6].every(
       (d) =>
         // (a field a recording lacks - a flag set after the handler, a busy that had not cleared when it ended - does not count)
         d.participants.every((p, k) =>
@@ -98,10 +103,12 @@ for (const [i, [key, def]] of unites.entries()) {
           }),
         ) &&
         same(per(d), per(boss)) &&
-        same(d.reactions, boss.reactions) &&
+        // (the six-enemy recording's target was killed by Bumpy, Fatal and Bandit: its reaction windows are the death's, ASK 108)
+        (KILLED_IN_C6.has(key) && d === c6 ? true : same(d.reactions, boss.reactions)) &&
         same(d.other.length, boss.other.length) &&
         (d.firstTurn === Infinity || d.firstTurn === boss.firstTurn),
-    ) && boss.other.every(([f, c], k) => b3.other[k]?.[0] === f && b3.other[k]?.[1] === c);
+    ) &&
+      boss.other.every(([f, c], k) => b3.other[k]?.[0] === f && b3.other[k]?.[1] === c));
   rows.push(
     `  [UNITE_KEYS.${key}]: ${JSON.stringify({
       participants: boss.participants,

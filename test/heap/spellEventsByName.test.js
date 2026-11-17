@@ -22,12 +22,14 @@ describe('the heap events of the party spells by name', () => {
   it('agree where a spell was recorded twice (by name and by rune slot: 12 spells, independent recordings)', () => {
     let both = 0;
     for (const rune of Object.values(RUNES))
-      /** @type {{ name: string }[]} */ (rune.spells ?? []).forEach((spell, i) => {
-        const slot = SPELL_EVENTS[`${rune.name} slot ${i + 1}`];
-        if (!spell || !slot || !OTHER_SPELL_EVENTS[spell.name]) return;
-        both++;
-        assert.deepStrictEqual(OTHER_SPELL_EVENTS[spell.name], slot, spell.name);
-      });
+      /** @type {{ name: string }[]} */ (/** @type {any} */ (rune).spells ?? []).forEach(
+        (spell, i) => {
+          const slot = SPELL_EVENTS[`${rune.name} slot ${i + 1}`];
+          if (!spell || !slot || !OTHER_SPELL_EVENTS[spell.name]) return;
+          both++;
+          assert.deepStrictEqual(OTHER_SPELL_EVENTS[spell.name], slot, spell.name);
+        },
+      );
     assert.equal(both, 12);
   });
 

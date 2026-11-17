@@ -52,27 +52,31 @@ describe('a party Attack that a monster other than Neclord dodges or counters (A
   });
 });
 
-describe("a monster's death after a party Attack (ASK 98 batch 2, Kobold)", () => {
-  it('builds one 4-byte block 37 ticks after the damage and frees it 92 ticks later', () => {
-    const heap = newHeap();
-    const before = blocks(heap);
-    assert.strictEqual(heap.enemyDeath({ enemyKey: 'KOBOLD_SWORD', tick: 46 }), true);
-    const move = heap.pendingMoves[0];
-    assert.strictEqual(move.start, 83);
-    assert.deepStrictEqual(move.events, [4, -1]);
-    assert.deepStrictEqual(move.groups, [
-      [0, 1],
-      [92, 1],
-    ]);
-    heap.flushEnemyMoves(1000);
-    assert.strictEqual(blocks(heap), before);
-  });
-
-  it('leaves a species without a recorded death alone', () => {
-    const heap = newHeap();
-    assert.strictEqual(heap.enemyDeath({ enemyKey: 'BANSHEE', tick: 46 }), false);
-    assert.strictEqual(heap.pendingMoves.length, 0);
-  });
+describe("a monster's death after a party Attack (ASK 98 / 103: the same block on every species)", () => {
+  for (const [
+    enemyKey,
+    character,
+    alloc,
+  ] of /** @type {[string, string | undefined, number][]} */ ([
+    ['KOBOLD_SWORD', 'VIKTOR', 83],
+    ['BANSHEE', 'VIKTOR', 83],
+    ['HAWK_MAN', 'FLIK', 83],
+    ['KOBOLD_SWORD', 'CLEO', 75],
+  ]))
+    it(`${enemyKey} killed by ${character}: one 4-byte block, ${alloc - 46} ticks after the damage, freed 92 ticks later`, () => {
+      const heap = slowHeap({ index: 0 });
+      const before = blocks(heap);
+      assert.strictEqual(heap.enemyDeath({ enemyKey, character, tick: 46 }), true);
+      const move = heap.pendingMoves[0];
+      assert.strictEqual(move.start, alloc);
+      assert.deepStrictEqual(move.events, [4, -1]);
+      assert.deepStrictEqual(move.groups, [
+        [0, 1],
+        [92, 1],
+      ]);
+      heap.flushEnemyMoves(1000);
+      assert.strictEqual(blocks(heap), before);
+    });
 });
 
 describe("a party hit on a monster other than Neclord is placed in time (ASK 98: the damage tick's offsets)", () => {

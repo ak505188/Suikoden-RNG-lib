@@ -96,7 +96,7 @@ const setRune = (/** @type {Battle} */ battle, /** @type {number} */ i, /** @typ
 /** @param {(typeof import('./oracleManifest.js').ORACLES)[number]} oracle @param {string} seed @param {number} before @param {string} spell */
 export function castOracle(oracle, seed, before, spell) {
   const { heap, battle, rng, round } = startOracle(oracle, seed);
-  const out = { calls: -1, pred: /** @type {any} */ (null), uncertain: -1 };
+  const out = { calls: -1, pred: /** @type {any} */ (null), uncertain: -1, heap };
   let on = false;
   for (const method of /** @type {const} */ (['castSpell', 'castFlamingArrow'])) {
     const original = /** @type {(...a: any[]) => any} */ (heap[method]).bind(heap);

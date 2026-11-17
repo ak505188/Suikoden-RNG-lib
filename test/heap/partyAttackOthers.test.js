@@ -78,3 +78,76 @@ describe("a monster's death after a party Attack (ASK 98 batch 2, Kobold)", () =
     assert.strictEqual(heap.pendingMoves.length, 0);
   });
 });
+
+describe("a party hit on a monster other than Neclord is placed in time (ASK 98: the damage tick's offsets)", () => {
+  it("Viktor's hit on a Banshee: the spark's three blocks 2 ticks after the damage, freed 19 ticks later, and no footprint at the dispatch", () => {
+    const heap = newHeap();
+    assert.strictEqual(
+      heap.partyAction({ member: 1, type: 'Attack', tick: 0, targetSlot: 7, enemyKey: 'BANSHEE' }),
+      false,
+    );
+    assert.strictEqual(heap.pendingAttacks.length, 0);
+    assert.strictEqual(heap.engineAttacks.size, 0);
+    assert.strictEqual(
+      heap.partyHit({ member: 1, enemyKey: 'BANSHEE', character: 'VIKTOR', start: 0, tick: 46 }),
+      true,
+    );
+    const move = heap.pendingMoves[0];
+    assert.strictEqual(move.start, 48);
+    assert.deepStrictEqual(move.events, [52, 80, 80, -2, -3, -1]);
+    assert.deepStrictEqual(move.groups, [
+      [0, 3],
+      [19, 3],
+    ]);
+    assert.strictEqual(move.words, undefined);
+  });
+
+  it("Cleo's hit on a Kobold: the weapon group 25 ticks after the start, the spark's life 18, no words", () => {
+    const heap = newHeap();
+    heap.partyHit({
+      member: 5,
+      enemyKey: 'KOBOLD_SWORD',
+      character: 'CLEO',
+      rosterId: 1,
+      start: 0,
+      tick: 40,
+    });
+    const move = heap.pendingMoves[0];
+    assert.strictEqual(move.start, 25);
+    assert.strictEqual(move.words, undefined);
+    assert.deepStrictEqual(move.groups.at(-1), [42 - 25 + 18, 3]);
+  });
+
+  it("Cleo's miss on a Banshee: the weapon group at 25, freed 47 ticks later, nothing else", () => {
+    const heap = newHeap();
+    assert.strictEqual(
+      heap.partyMiss({ member: 5, enemyKey: 'BANSHEE', character: 'CLEO', start: 0, tick: 37 }),
+      true,
+    );
+    assert.strictEqual(heap.pendingMoves.length, 1);
+    assert.strictEqual(heap.pendingMoves[0].start, 25);
+    assert.deepStrictEqual(heap.pendingMoves[0].groups, [
+      [0, 6],
+      [47, 6],
+    ]);
+    assert.strictEqual(
+      heap.partyMiss({ member: 1, enemyKey: 'BANSHEE', character: 'VIKTOR', start: 0, tick: 37 }),
+      false,
+    );
+  });
+
+  it("Crystal Core's blows keep the engine / footprint path", () => {
+    const heap = newHeap();
+    assert.strictEqual(
+      heap.partyHit({
+        member: 1,
+        enemyKey: 'CRYSTAL_CORE',
+        character: 'VIKTOR',
+        start: 0,
+        tick: 46,
+      }),
+      false,
+    );
+    assert.strictEqual(heap.pendingMoves.length, 0);
+  });
+});

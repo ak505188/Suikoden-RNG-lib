@@ -298,6 +298,13 @@ order), a scheduler that applies party and enemy events in frame order (engine a
 each step), the enemy move applied lazily (at the round's end or when a cast needs the state) so a party action that comes after it in call order can still interleave,
 and the recorded images (`EnemyMoveImages.js`) applied after the merged events. Until then Attacks that do not end the fight keep the recorded footprint and its taint.
 
+### 7d.1b What the scheduler is now (2026-11-16)
+
+Two ordering mechanisms exist. (1) The timed `pendingMoves` (`VfxHeap.queueTimed`): an effect's events with their ticks, applied together in frame order when a cast or the round's end needs the state
+(`flushEnemyMoves`). Every monster whose moves are events with ticks uses it, and since ASK 98 so does a party hit on every monster but Crystal Core (`partyHit` / `partyMiss` / `partyCountered`,
+`enemyDeath`: the spark at damage + 2 freed 19 ticks later, Cleo's weapon at the start + 25, a dodge builds nothing). (2) The `EventSchedule` with `_mergeAttacks` / `_interleavedEngineAttack`, for Crystal
+Core, whose moves are anchored to the engine (`ENEMY_MOVE_ANCHORS`) and whose party Attacks run on the effect engine between its groups. `timedTarget(enemyKey)` is the line between them.
+
 ### 7d.2 The Special round with a party Attack (ASK 12 answer, 2026-11-12)
 
 The agent recorded luc2 round 3 twice (`enemy_profiles/vfx_effects/luc2r3_trace/`: Viktor attacks vs everyone Defends; whole arenas at the round start, just before the

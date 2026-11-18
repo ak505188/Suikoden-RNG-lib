@@ -322,9 +322,14 @@ Dragon seal incense, the Antitoxin) and every Unite still flags every spell. `Vf
 
 Checked against ASK 110 (Kobold bow x2, party L-fire-slow, one action in round r then the five casts in r + 1, 3 seeds; scripts/ask110Check.mjs): on two Kobolds all 17 spell / item actions leave the casts' live words and
 RNG counts the control's, and the model (with the events, no flag) has no known word wrong. Both recorded Unites (Talisman, Wild Arrow) change three to five of the five casts on both monsters, hence the Unite flag.
-The Banshee half of ASK 110 is void: its cast files were measured after a reload that added 5 frames before the cast (the draw parity flipped); the agent is re-recording them (ASK 111 answer). What ASK 111 settles for the
-battle side: the Banshee's hit is derived by the simulator (pick roll + 233, the pick being the end of the last party action before it; McDohl and Luc at SPD 1 act after it), and the sim's own Banshee hit is exact for the control,
-Medicine and Drops; Healing Wind, Copper Flesh and Drops were calibrated (Spells.js frames) so the hit and the round's end match the recording to the frame.
+The Banshee half of ASK 110 was re-recorded (the first files were measured after a reload that flipped the draw parity). With the simulator's own Banshee timing (no recorded hit frame: the hit comes at the pick roll + 233,
+the pick being the end of the last party action before it; ASK 111; the default was one tick late, now 233) and four spell durations calibrated to the recording (Spells.js: Healing Wind, Copper Flesh, Drops of Kindness,
+Fog of Deception), the model has no known word wrong in 31 of 36 (action, round) pairs on a Banshee (35 with the menu frame below), the unflagged actions among them. The five others:
+
+- Fog of Deception and Scream (both whole-party spells, no target to pick): wrong by the parity of the draw index; one more or fewer menu frame in the action round (`heap.menuDelay` 1) makes both right, so it is the
+  recording script's menu input (the target step is skipped), not the battle.
+- Healing Wind on Luc in round 2, seed 9e3779b1: Luc holds a Silence icon from round 1 that the cure frees and the Banshee's roll builds again; the model keeps the icon (`statusHeld`), the casts' RNG counts differ.
+  Both recorded Unites (Talisman, Wild Arrow) change three to five of the five casts on both monsters, hence the Unite flag. scripts/ask110Check.mjs (UNTIMED=1) reproduces the table.
 
 ### 7d.2 The Special round with a party Attack (ASK 12 answer, 2026-11-12)
 

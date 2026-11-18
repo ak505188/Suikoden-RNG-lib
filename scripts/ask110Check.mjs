@@ -165,8 +165,40 @@ for (const spell of ['FlamingArrow', 'Explosion', 'Thor', 'BlackShadow', 'Hell']
         for (const [i, a] of Object.entries(CASTS[spell].acts)) actions[Number(i)] = a;
         on = true;
       }
+      if (acting && process.env.MENU_EXTRA) heap.menuDelay += Number(process.env.MENU_EXTRA);
+      if (process.env.SHOW_STATUS)
+        console.error(
+          'STATUS',
+          tag,
+          seed,
+          'round',
+          k,
+          battle.party.combatants
+            .map(
+              (c) =>
+                Object.entries(c.status)
+                  .filter(([, v]) => v)
+                  .map(([n]) => n)
+                  .join('+') || '-',
+            )
+            .join(' '),
+        );
       rng.raw = (parseInt(seed, 16) + k) >>> 0;
       battle.playTurn(actions);
+      if (process.env.SHOW_IDX)
+        console.error(
+          'IDX',
+          tag,
+          seed,
+          'round',
+          k,
+          'tick',
+          battle.turn.tick,
+          'index',
+          heap.index,
+          'idx0',
+          heap.idx0,
+        );
       if (process.env.SHOW_TICKS && acting)
         console.error('TICKS', tag, seed, battle.turn.tick + 23);
     }

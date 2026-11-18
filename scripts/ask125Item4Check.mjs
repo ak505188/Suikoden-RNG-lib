@@ -1,5 +1,5 @@
 // ASK 125 item 4 check (Suikoden-Bizhawk-HUD enemy_profiles/vfx_effects/ask125): the Beauty Unite (Cleo) in the same round as McDohl's / Luc's action, parties UX-09-npfast / UX-09-npslow on two Kobolds (HP 30000): the simulator's round length against the recorded frames to round complete.
-// usage: node scripts/ask125Item4Check.mjs   (prints sim, live and the difference: 2 is the Kobold baseline). A scratch comparison, no assertions; the result is in lib/Game/Heap/README.md 7d.1g.
+// usage: node scripts/ask125Item4Check.mjs   (prints sim, live and the difference: 2 is the Kobold baseline, the npslow Healing Wind and Flaming Arrow have 1 lag frame; the Explosion rounds have 384 lag frames in the recording). The result is in lib/Game/Heap/README.md 7d.1g and test/battle/uniteOtherActions.test.js.
 import fs from 'node:fs';
 import RNG from '../lib/rng.js';
 import Enemy from '../lib/Game/Battle/Enemy.js';
@@ -51,7 +51,10 @@ for (const party of ['npfast', 'npslow']) {
       rng,
       freeWillGate: 10,
     });
-    battle.enemies.combatants.forEach((e) => (e.HP = 30000));
+    battle.enemies.combatants.forEach((e) => {
+      e.stats = { ...e.stats, HP: 30000 };
+      e.HP = 30000;
+    });
     const idx = (key) => battle.party.combatants.findIndex((c) => c.key === key);
     const n = battle.party.combatants.length;
     const actions = Array(n).fill(defend);
@@ -71,7 +74,7 @@ for (const party of ['npfast', 'npslow']) {
     if (kind === 'Attack') actions[mc] = { type: ACTION_TYPES.ATTACK, target: 0 };
     if (kind === 'Medicine') {
       battle.party.combatants[mc].inventory.add('MEDICINE', 5);
-      actions[mc] = { type: ACTION_TYPES.ITEM, itemKey: 'MEDICINE', target: mc };
+      actions[mc] = { type: ACTION_TYPES.ITEM, itemKey: 'MEDICINE', target: idx('CLEO') };
     }
     if (kind === 'HealWind') {
       set(luc, 4);

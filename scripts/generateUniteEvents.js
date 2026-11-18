@@ -28,7 +28,7 @@ function normalise(own) {
 /**
  * A Unite's own events from a per-frame trace of its round (ASK 125, Suikoden-Bizhawk-HUD enemy_profiles/vfx_effects/ask125): from the 16384-byte loader's allocation on, without the blocks of the round-end setup
  * that the last frame allocates (the next round's, the same in every party) and the frees of blocks allocated before.
- * @param {string} file @returns {{ kind: string, size: number, ptr: number }[]}
+ * @param {string} file @returns {{ kind: string, size: number, ptr: number, f: number }[]}
  */
 function traceOwn(file) {
   const rows = fs
@@ -50,21 +50,42 @@ function traceOwn(file) {
           kind: m[2],
           size: m[2] === 'a' ? Number(v[0]) : 0,
           ptr: parseInt(m[2] === 'a' ? v[1] : v[0], 16),
+          caller: parseInt(m[2] === 'a' ? v[2] : v[1], 16),
         },
       ];
     });
-  const loader = rows.find((r) => r.kind === 'a' && r.size === 16384)?.f ?? Infinity;
+  // (a Unite without the 16384-byte loader, the Beat'em Up's, starts at its first allocation)
+  const loader =
+    rows.find((r) => r.kind === 'a' && r.size === 16384)?.f ??
+    rows.find((r) => r.kind === 'a' && r.f > 1)?.f ??
+    Infinity;
   const lastAllocFrame = Math.max(...rows.filter((r) => r.kind === 'a').map((r) => r.f));
+  // (a Kobold's attack that lands while the Unite runs, in a fast or mixed party, allocates the hit set 52 / 40 / 40 and the reaction set 24 / 40 / 40 (0x800e7678, 0x800e76ac, 0x800e76f4) on its hit frame: the
+  // battle's own enemy move builds them, they are not the Unite's)
+  const kobold = new Set();
+  const byFrame = new Map();
+  for (const r of rows) if (r.kind === 'a') byFrame.set(r.f, [...(byFrame.get(r.f) ?? []), r]);
+  for (const frame of byFrame.values()) {
+    const at = frame.findIndex((r) => r.caller === 0x800e7678);
+    if (at >= 3) for (const r of frame.slice(at - 3, at + 3)) kobold.add(r);
+  }
+  const skip = new Set();
   const live = new Set();
-  /** @type {{ kind: string, size: number, ptr: number }[]} */
+  /** @type {{ kind: string, size: number, ptr: number, f: number }[]} */
   const own = [];
   for (const r of rows) {
     if (r.f < loader || (r.kind === 'a' && r.f === lastAllocFrame)) continue;
+    if (r.kind === 'a' && kobold.has(r)) {
+      skip.add(r.ptr);
+      continue;
+    }
+    if (r.kind === 'f' && skip.delete(r.ptr)) continue;
     if (r.kind === 'a') live.add(r.ptr);
     else if (!live.delete(r.ptr)) continue;
-    own.push({ kind: r.kind, size: r.size, ptr: r.ptr });
+    own.push({ kind: r.kind, size: r.size, ptr: r.ptr, f: r.f });
   }
-  if (live.size > 0) throw new Error(`${file}: ${live.size} blocks never freed`);
+  // (what is left allocated is a status icon: the Beat'em Up's, Pahn's)
+  if (live.size > 3) throw new Error(`${file}: ${live.size} blocks never freed`);
   return own;
 }
 
@@ -72,7 +93,7 @@ function traceOwn(file) {
 const events = {};
 /** @type {Record<string, { lists: number, runs: string[][] }>} */
 const variants = {};
-/** every list of a Unite recorded with more than one, most common first, with the runs that gave it @type {Record<string, { runs: string[], events: number[] }[]>} */
+/** every list of a Unite recorded with more than one, most common first, with the runs that gave it @type {Record<string, { runs: string[], events: number[], ticks?: number[] }[]>} */
 const alternatives = {};
 for (const [i, key] of keys.entries()) {
   /** @type {Map<string, string[]>} */
@@ -89,18 +110,30 @@ for (const [i, key] of keys.entries()) {
     variants[key] = { lists: ranked.length, runs: ranked.map(([, r]) => r) };
     alternatives[key] = ranked.map(([list, r]) => ({ runs: r, events: JSON.parse(list) }));
   }
-  // the Beauty Unites in a fast or a mixed party (ASK 125; ASK 107's lists for them were cut short: 164 allocations against the 216 / 207 of these traces)
-  if (key === 'BEAUTY_VALERIA' || key === 'BEAUTY_SONYA') {
-    const tag = key === 'BEAUTY_VALERIA' ? 'U09BeautyCleo' : 'U25BeautySonya';
-    const short = key === 'BEAUTY_VALERIA' ? 'u09' : 'u25';
-    const slow = alternatives[key].find((l) => l.runs.every((r) => r.includes('_slow_')));
-    if (!slow) throw new Error(`${key}: no slow list`);
+  // the Unites ASK 125 recorded in a fast and a mixed party (the Beauty Unites: ASK 107's lists for those were cut short, 164 allocations against the 216 / 207 of these traces; the Beat'em Up's: its
+  // fast and mixed lists differ from the slow party's by two triples): the list per party speed, the Kobolds' own events taken out
+  const ask125 = /** @type {Record<string, [string, string]>} */ ({
+    BEAUTY_VALERIA: ['U09BeautyCleo', 'u09'],
+    BEAUTY_SONYA: ['U25BeautySonya', 'u25'],
+    BEAT_EM_UP: ['U27BeatEmUp', 'u27'],
+  })[key];
+  if (ask125) {
+    const [tag, short] = ask125;
+    const slow = alternatives[key]?.find((l) => l.runs.every((r) => r.includes('_slow_'))) ?? {
+      runs: [`${short}_slow_ask121`],
+      events: events[key],
+    };
     alternatives[key] = [
       slow,
-      ...['mix', 'fast'].map((cls) => ({
-        runs: [`${short}_${cls}_ask125`],
-        events: normalise(traceOwn(`trace_kobold2_${tag}_${cls}_r1.txt`)),
-      })),
+      ...['mix', 'fast'].map((cls) => {
+        const own = traceOwn(`trace_kobold2_${tag}_${cls}_r1.txt`);
+        // (each event's frame from the first: the Kobolds' attacks come while the Unite's list runs)
+        return {
+          runs: [`${short}_${cls}_ask125`],
+          events: normalise(own),
+          ticks: own.map((e) => e.f - own[0].f),
+        };
+      }),
     ];
     variants[key] = { lists: 3, runs: alternatives[key].map((l) => l.runs) };
     events[key] = slow.events;
@@ -134,7 +167,7 @@ export const UNITE_EVENT_VARIANTS = ${JSON.stringify(variants)};
  * Every list of those Unites, the most common first (UNITE_EVENTS' is the first), with the runs that gave it: the Beauty Unites' lists follow the party's speed (the slow party's is the longer one, 402
  * events, which two Kobolds in a slow party recorded too: ASK 121), the Dragon Knight's its initiator (Milia's impact fires the damage on S + 90, Futch's on S + 96: the spark comes before the effect's
  * frees or after them).
- * @type {Record<string, { runs: string[], events: number[] }[]>}
+ * @type {Record<string, { runs: string[], events: number[], ticks?: number[] }[]>}
  */
 export const UNITE_EVENT_LISTS = ${JSON.stringify(alternatives)};
 `,

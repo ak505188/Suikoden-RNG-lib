@@ -15,9 +15,10 @@ const freeList = (/** @type {ReturnType<typeof slowHeap>} */ heap) =>
   JSON.stringify(heap.state.heap.freeList().sort((a, b) => a[0] - b[0]));
 
 describe("the character Unites' heap events", () => {
-  it('every Unite has a list; 3 of them were recorded with more than one', () => {
+  it("every Unite has a list; 4 of them have more than one (the Beauty Unites and the Beat'em Up by party speed, the Dragon Knight by initiator)", () => {
     assert.equal(Object.keys(UNITE_EVENTS).length, 32);
     assert.deepStrictEqual(Object.keys(UNITE_EVENT_VARIANTS).sort(), [
+      'BEAT_EM_UP',
       'BEAUTY_SONYA',
       'BEAUTY_VALERIA',
       'DRAGON_KNIGHT',

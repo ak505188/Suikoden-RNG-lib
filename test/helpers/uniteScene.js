@@ -35,6 +35,15 @@ export const UNITE_SCENES = [
   ['U09BeautyCleo_mix', true, 509, 0],
   ['U25BeautySonya_fast', true, 571, 0],
   ['U25BeautySonya_mix', true, 565, 0],
+  // (ASK 125 item 3: the other Unites with fast and mixed parties, every enemy rigged to 30000 HP)
+  ['U01Fisherman_fast', false, 284, 0],
+  ['U01Fisherman_mix', false, 282, 0],
+  ['U02WildArrowSylvina_fast', false, 371, 0],
+  ['U02WildArrowSylvina_mix', false, 367, 0],
+  ['U13Fatal_fast', false, 464, 0],
+  ['U13Fatal_mix', false, 470, 0],
+  ['U27BeatEmUp_fast', false, 616, 0],
+  ['U27BeatEmUp_mix', false, 613, 0],
   ['U10Flash', true, 523, 0],
   ['U11Kobold', false, 398, 0],
   ['U12DragonKnight', false, 396, 0],
@@ -115,8 +124,13 @@ export function playUniteScene(tag, seed, { spell, rounds } = {}) {
     heap,
   });
   // (the area Unites kill the native-HP Kobolds: the recording raised their HP)
-  if ([2, 9, 14, 19, 20, 25, 29, 31].includes(Number(idx)))
-    battle.enemies.combatants.forEach((e) => (e.HP = 30000));
+  // (ASK 125's fast and mixed runs rigged every enemy to 30000, maximum included: no Kobold dies in them)
+  if ([2, 9, 14, 19, 20, 25, 29, 31].includes(Number(idx)) || /_(fast|mix)x?$/.test(tag))
+    battle.enemies.combatants.forEach((e) => {
+      // (a copy: the Enemy's stats are the monster table's, shared by every battle of the process)
+      e.stats = { ...e.stats, HP: 30000 };
+      e.HP = 30000;
+    });
   const out = { calls: -1, pred: /** @type {any} */ (null) };
   let on = false;
   if (spell) {

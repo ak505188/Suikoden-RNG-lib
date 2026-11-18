@@ -47,12 +47,25 @@ describe('the spells flagged after a party action', () => {
     assert.equal(incense.tainted.size, 5);
   });
 
-  it('a Unite still flags every spell (ASK 110: its casts differ from the events alone)', () => {
-    const actions = [0, 1].map((member) => ({ member, type: 'Unite', uniteKey: 'TALISMAN' }));
-    const unite = round(
-      (h) => h.partyUnite({ uniteKey: 'TALISMAN', member: 0, tick: 50 }),
-      actions,
+  it('a Unite that frees every block it allocates flags nothing (ASK 120); the ones that leave icons or were recorded with two lists still flag every spell', () => {
+    /** @param {string} uniteKey @param {number} participants */
+    const unite = (uniteKey, participants) =>
+      round(
+        (h) => h.partyUnite({ uniteKey, member: 0, tick: 50, participants }),
+        Array.from({ length: participants }, (_, member) => ({ member, type: 'Unite', uniteKey })),
+      );
+    assert.equal(unite('TALISMAN', 2).tainted.size, 0);
+    assert.equal(unite('ELF', 3).tainted.size, 0);
+    // (a Unite that has not used every participant's action up: the rest still flags)
+    assert.equal(
+      round(
+        (h) => h.partyUnite({ uniteKey: 'TALISMAN', member: 0, tick: 50, participants: 1 }),
+        [0, 1].map((member) => ({ member, type: 'Unite', uniteKey: 'TALISMAN' })),
+      ).tainted.size,
+      5,
     );
-    assert.equal(unite.tainted.size, 5);
+    // Fisherman leaves its Unbalanced icons, the Dragon Knight's recorded lists differ
+    assert.equal(unite('FISHERMAN', 2).tainted.size, 5);
+    assert.equal(unite('DRAGON_KNIGHT', 2).tainted.size, 5);
   });
 });

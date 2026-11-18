@@ -85,7 +85,7 @@ export function playUniteScene(tag, seed, { spell, rounds } = {}) {
       menuState: Number(sidecar.menuState),
       battleBlocks: [Number(sidecar.battleBlocks[0]), Number(sidecar.battleBlocks[1])],
     },
-    { party: partyTag, index: sidecar.drawIdx, menuFrames: 19, route: 'Free Will' },
+    { party: partyTag, index: (sidecar.drawIdx + 1) % 2, menuFrames: 19, route: 'Free Will' },
   );
   const json = JSON.parse(
     fs.readFileSync(new URL(`tables/parties/${partyTag}.json`, FIXTURES), 'utf8'),

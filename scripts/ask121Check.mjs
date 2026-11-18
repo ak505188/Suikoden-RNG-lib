@@ -75,7 +75,7 @@ const run = (seed) => {
       menuState: Number(sc.menuState),
       battleBlocks: [Number(sc.battleBlocks[0]), Number(sc.battleBlocks[1])],
     },
-    { party: partyTag, index: sc.drawIdx, menuFrames: 19, route: 'Free Will' },
+    { party: partyTag, index: (sc.drawIdx + 1) % 2, menuFrames: 19, route: 'Free Will' },
   );
   const json = JSON.parse(fs.readFileSync(`${HUD}parties/${partyTag}.json`, 'utf8'));
   const order = sc.partyOrder.split(' ').map((s) => Number(s.split(':')[1]));
@@ -249,7 +249,22 @@ for (const seed of seeds) {
     });
     for (const b of r.blocks.filter((x) => x.kind !== 'live' && x.counts.wrong > 0)) {
       const words = r.wrongWords.filter((a) => a >= b.addr && a < b.addr + b.bytes);
-      console.log(tag, 'WRONG block', b.addr.toString(16), b.bytes, b.kind, 'wrong', b.counts.wrong, words.slice(0, 12).map((a) => `${(a - b.addr).toString(16)}:${(heap.state.known.get(a) ?? heap.state.heap.u32(a)) >>> 0 === 0 ? 0 : (heap.state.known.get(a) >>> 0).toString(16)}/${real.getUint32(a - 0x80182000, true).toString(16)}`).join(' '));
+      console.log(
+        tag,
+        'WRONG block',
+        b.addr.toString(16),
+        b.bytes,
+        b.kind,
+        'wrong',
+        b.counts.wrong,
+        words
+          .slice(0, 12)
+          .map(
+            (a) =>
+              `${(a - b.addr).toString(16)}:${(heap.state.known.get(a) ?? heap.state.heap.u32(a)) >>> 0 === 0 ? 0 : (heap.state.known.get(a) >>> 0).toString(16)}/${real.getUint32(a - 0x80182000, true).toString(16)}`,
+          )
+          .join(' '),
+      );
     }
   }
   if (process.env.BLOCKS) {

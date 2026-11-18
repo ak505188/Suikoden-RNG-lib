@@ -50,10 +50,12 @@ export const UNITE_PARTIES = {
   },
 };
 
-/** @param {string} partyTag @param {string} seed */
-export function startUnite(partyTag, seed) {
+/**
+ * @param {string} partyTag @param {string} seed @param {'kobold2' | 'banshee'} [monster] - the Banshee's runs had its HP raised (the Unites killed it)
+ */
+export function startUnite(partyTag, seed, monster = 'kobold2') {
   const spec = UNITE_PARTIES[partyTag];
-  const stem = `oracle_unite_kobold2/kobold2-${spec.control}_${partyTag}_${seed}_r1_prompt`;
+  const stem = `oracle_unite_${monster}/${monster}-${spec.control}_${partyTag}_${seed}_r1_prompt`;
   const sidecar = JSON.parse(fs.readFileSync(new URL(`${stem}.json`, FIXTURES), 'utf8'));
   const heap = new VfxHeap(
     {
@@ -62,7 +64,8 @@ export function startUnite(partyTag, seed) {
       menuState: Number(sidecar.menuState),
       battleBlocks: [Number(sidecar.battleBlocks[0]), Number(sidecar.battleBlocks[1])],
     },
-    { party: partyTag, index: sidecar.drawIdx, menuFrames: 19, route: 'Free Will' },
+    // (the heap's index is the draw buffer's at the first confirm: the recorded prompt's plus the odd number of frames the confirm comes after it; with it the Banshee's ring words are exact in every party)
+    { party: partyTag, index: (sidecar.drawIdx + 1) % 2, menuFrames: 19, route: 'Free Will' },
   );
   const json = JSON.parse(
     fs.readFileSync(new URL(`tables/parties/${partyTag}.json`, FIXTURES), 'utf8'),
@@ -78,21 +81,25 @@ export function startUnite(partyTag, seed) {
   const battle = new Battle({
     party: PlayerParty.fromCharacterJSON(characters),
     enemies: new EnemyParty(
-      [ENEMY_KEYS.KOBOLD_BOW, ENEMY_KEYS.KOBOLD_BOW].map((k) => new Enemy(k)),
+      (monster === 'banshee'
+        ? [ENEMY_KEYS.BANSHEE]
+        : [ENEMY_KEYS.KOBOLD_BOW, ENEMY_KEYS.KOBOLD_BOW]
+      ).map((k) => new Enemy(k)),
     ),
     rng,
     freeWillGate: 10,
     heap,
   });
+  if (monster === 'banshee') battle.enemies.combatants.forEach((e) => (e.HP = 30000));
   return { heap, battle, rng, spec };
 }
 
 /**
  * Round 1 (the Unite, or the control's Defends) then the cast in round 2: the heap's prediction of the cast's words and its RNG call count.
- * @param {string} partyTag @param {string} seed @param {string} spell @param {boolean} unite
+ * @param {string} partyTag @param {string} seed @param {string} spell @param {boolean} unite @param {'kobold2' | 'banshee'} [monster]
  */
-export function castAfterRound(partyTag, seed, spell, unite) {
-  const { heap, battle, rng, spec } = startUnite(partyTag, seed);
+export function castAfterRound(partyTag, seed, spell, unite, monster = 'kobold2') {
+  const { heap, battle, rng, spec } = startUnite(partyTag, seed, monster);
   const out = { calls: -1, pred: /** @type {any} */ (null) };
   let on = false;
   for (const method of /** @type {const} */ (['castSpell', 'castFlamingArrow'])) {

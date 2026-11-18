@@ -1657,5 +1657,24 @@
       "free": 100,
       "menu": 6000
     }
+  },
+  {
+    "name": "banshee_n",
+    "label": "a Banshee, the N party",
+    "dir": "oracle_banshee_n_slow",
+    "enemies": [
+      "BANSHEE"
+    ],
+    "party": "N",
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 1,
+      "menu": 2200
+    }
   }
 ]

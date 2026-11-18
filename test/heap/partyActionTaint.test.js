@@ -47,6 +47,25 @@ describe('the spells flagged after a party action', () => {
     assert.equal(incense.tainted.size, 5);
   });
 
+  it("the Mega medicine outside Crystal Core's fight is placed in time like the other items (ASK 110: two Kobolds), and an item that plays nothing flags nothing", () => {
+    const mega = {
+      member: 0,
+      type: 'Item',
+      itemKey: 'MEGA_MEDICINE',
+      targetKey: 'MCDOHL',
+      target: 0,
+      tick: 50,
+      itemSlot: 4,
+    };
+    const outside = round((h) => h.partyAction(/** @type {any} */ (mega)), [mega]);
+    assert.equal(outside.tainted.size, 0);
+    const nothing = round(
+      (h) => h.partyActionNothing({ type: 'Item' }),
+      [{ member: 0, type: 'Item', itemKey: 'NEEDLE' }],
+    );
+    assert.equal(nothing.tainted.size, 0);
+  });
+
   it('a Unite that frees every block it allocates, or leaves only icons that landed, flags nothing (ASK 120 / 121); the others still flag every spell', () => {
     /** @param {string} uniteKey @param {number} participants */
     const unite = (uniteKey, participants) =>

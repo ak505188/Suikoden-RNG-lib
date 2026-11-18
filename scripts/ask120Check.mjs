@@ -44,7 +44,7 @@ const run = (spec, seed) => {
       menuState: Number(sc.menuState),
       battleBlocks: [Number(sc.battleBlocks[0]), Number(sc.battleBlocks[1])],
     },
-    { party: spec.party, index: sc.drawIdx, menuFrames: 19, route: 'Free Will' },
+    { party: spec.party, index: (sc.drawIdx + 1) % 2, menuFrames: 19, route: 'Free Will' },
   );
   const json = JSON.parse(fs.readFileSync(`${HUD}parties/${spec.party}.json`, 'utf8'));
   // the Fight menu's slot order (partyOrder "slot:id:..."), not the file's
@@ -58,6 +58,8 @@ const run = (spec, seed) => {
     freeWillGate: 10,
     heap,
   });
+  // (the Banshee's runs had its HP raised: the Unites killed it)
+  if (name === 'banshee') battle.enemies.combatants.forEach((e) => (e.HP = 30000));
   return { heap, battle, rng, stem, order };
 };
 const spec = PARTIES[tag] ?? PARTIES.Talisman;
@@ -86,6 +88,31 @@ for (const seed of seeds) {
       sidecar: JSON.parse(fs.readFileSync(`${file}.json`, 'utf8')),
     };
     const r = diffArena(heap, live);
+    if (process.env.WRONG) {
+      const real = new DataView(live.arena.buffer, live.arena.byteOffset, live.arena.byteLength);
+      for (const b of r.blocks.filter((x) => x.kind !== 'live' && x.counts.wrong > 0)) {
+        const words = r.wrongWords.filter((w) => w >= b.addr && w < b.addr + b.bytes);
+        console.log(
+          'WRONG',
+          name,
+          tag,
+          seed,
+          'block',
+          b.addr.toString(16),
+          b.bytes,
+          b.free ? 'free' : b.kind,
+          'wrong',
+          b.counts.wrong,
+          words
+            .slice(0, 8)
+            .map(
+              (w) =>
+                `${(w - b.addr).toString(16)}:${((heap.state.known.get(w) ?? heap.state.heap.u32(w)) >>> 0).toString(16)}/${real.getUint32(w - 0x80182000, true).toString(16)}`,
+            )
+            .join(' '),
+        );
+      }
+    }
     console.log(
       name,
       tag === 'control' ? `control(${sp.party})` : tag,

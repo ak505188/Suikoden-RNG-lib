@@ -73,7 +73,16 @@ function digest(rec, def, clip = Infinity) {
     .filter(([start, , value]) => value === 9 && start < clip)
     .map(([start, end]) => [start, end]);
   const enemies = Object.keys(rec.enemies).length;
-  return { participants, damage, other, reactions, enemies, firstTurn, S: rec.S, first: rec.full.firstAlloc.rel };
+  return {
+    participants,
+    damage,
+    other,
+    reactions,
+    enemies,
+    firstTurn,
+    S: rec.S,
+    first: rec.full.firstAlloc.rel,
+  };
 }
 
 const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) =>

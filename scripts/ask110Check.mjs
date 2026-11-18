@@ -12,12 +12,14 @@ import { STATUS } from '../lib/Game/Constants.js';
 import { ACTION_TYPES } from '../lib/Game/Battle/Actions.js';
 
 const DIR =
+  process.env.ASK_DIR ??
   '/home/alex/Projects/Suikoden-Bizhawk-HUD/enemy_profiles/vfx_effects/ask110/oracle_gen/';
 const setRune = (battle, i, id) =>
   battle.party.combatants[i].setRune(Object.values(RUNES).find((x) => x.id === id));
 // tag -> { runes: {member: id}, acts: {member: action}, items }
 const ACTS = {
   Drops: { runes: { 0: 3 }, acts: { 0: rune(0, 0) } },
+  DropsLuc: { runes: { 0: 3 }, acts: { 0: rune(0, 3) } },
   Fog: { runes: { 0: 3 }, acts: { 0: rune(1, 0) } },
   HealWind: { runes: { 2: 4 }, acts: { 2: rune(2, 0) } },
   HealWindA: { runes: { 2: 4 }, acts: { 2: rune(2, 3) } },
@@ -165,6 +167,10 @@ for (const spell of ['FlamingArrow', 'Explosion', 'Thor', 'BlackShadow', 'Hell']
         for (const [i, id] of Object.entries(CASTS[spell].runes)) setRune(battle, Number(i), id);
         for (const [i, a] of Object.entries(CASTS[spell].acts)) actions[Number(i)] = a;
         on = true;
+      }
+      if (process.env.SHOW_CURES && acting) {
+        const orig = heap.statusCured.bind(heap);
+        heap.statusCured = (m, n, when) => { console.error('CURE', tag, seed, 'member', m, 'n', n, 'tick', when.tick, 'exact', !!when.exact); orig(m, n, when); };
       }
       if (acting && process.env.MENU_EXTRA) heap.menuDelay += Number(process.env.MENU_EXTRA);
       if (process.env.SHOW_STATUS)

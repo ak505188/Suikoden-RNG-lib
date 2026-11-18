@@ -334,6 +334,13 @@ Fog of Deception), the model has no known word wrong in 31 of 36 (action, round)
   still flags every spell: the frame or order is inferred or not recorded.
   Both recorded Unites (Talisman, Wild Arrow) change three to five of the five casts on both monsters, hence the Unite flag. scripts/ask110Check.mjs (UNTIMED=1) reproduces the table.
 
+**Lag frames (ASK 114 / 115).** A recorded round's length counts emulator frames, and some of them are lag frames the draw index does not toggle on: in all 60 runs, round complete minus lag = the number of toggles, so the next prompt's index is the round prompt's index XOR ((complete + 2 - lag) mod 2). The battle's ticks are the toggling frames, so a spell's length belongs in ticks and the scene's lag is on top of it.
+
+- Copper Flesh is 462 ticks over the control on every monster and seed; its 512-598 frames by monster are 50-139 lag frames inside the effect (Banshee 50, Clay Doll 58, Wyvern 74-76, Kobold x2 80, six monsters 117, three Rock Busters 136-139: what sets the count is not derived). Now 461.
+- Fog on the Banshee: 809 frames with 95 lag (2 in the loader window, 93 in the effect), 331 ticks. The old 426 had the round's parity wrong on the Banshee (28 wrong words in the cast after it); 331 gives none there and on two Kobolds.
+- Earthquake: McDohl and Luc (after the Banshee's Special) have 2 lag frames in the cast's loader window, Hellion 1, Tengaar and Viktor none: the casters' 716 / 718 are 334 ticks for all of them. Crystal Core's kill_quake rounds need the tail 63 (61 breaks 80 of them), so the Banshee's round stays 2 ticks long in this model.
+- Not done: Drops, Scream, Yell, Dancing and Firestorm were calibrated on Banshee / Kobold rounds that may carry lag too (2 even frames after the Special: no parity effect); the seed-3c6ef362 Tengaar round's extra 2 are two more turn-order picks, not lag.
+
 ### 7d.2 The Special round with a party Attack (ASK 12 answer, 2026-11-12)
 
 The agent recorded luc2 round 3 twice (`enemy_profiles/vfx_effects/luc2r3_trace/`: Viktor attacks vs everyone Defends; whole arenas at the round start, just before the

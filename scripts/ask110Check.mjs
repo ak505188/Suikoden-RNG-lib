@@ -30,6 +30,12 @@ const ACTS = {
   Yell: { runes: { 0: 7 }, acts: { 0: rune(1, 0) } },
   Scream: { runes: { 0: 7 }, acts: { 0: rune(2, 0) } },
   Quake: { runes: { 4: 6 }, acts: { 4: rune(3, 0) }, hp: true },
+  ...Object.fromEntries(
+    [0, 1, 2, 3, 5].map((m) => [
+      `Quake${m}`,
+      { runes: { [m]: 6 }, acts: { [m]: rune(3, 0) }, hp: true },
+    ]),
+  ),
   Medicine: { acts: { 0: { type: ACTION_TYPES.ITEM, itemKey: 'MEDICINE', target: 0 } } },
   MedicineA: { acts: { 0: { type: ACTION_TYPES.ITEM, itemKey: 'MEDICINE', target: 3 } } },
   Mega: { acts: { 0: { type: ACTION_TYPES.ITEM, itemKey: 'MEGA_MEDICINE', target: 0 } } },
@@ -170,7 +176,22 @@ for (const spell of ['FlamingArrow', 'Explosion', 'Thor', 'BlackShadow', 'Hell']
       }
       if (process.env.SHOW_CURES && acting) {
         const orig = heap.statusCured.bind(heap);
-        heap.statusCured = (m, n, when) => { console.error('CURE', tag, seed, 'member', m, 'n', n, 'tick', when.tick, 'exact', !!when.exact); orig(m, n, when); };
+        heap.statusCured = (m, n, when) => {
+          console.error(
+            'CURE',
+            tag,
+            seed,
+            'member',
+            m,
+            'n',
+            n,
+            'tick',
+            when.tick,
+            'exact',
+            !!when.exact,
+          );
+          orig(m, n, when);
+        };
       }
       if (acting && process.env.MENU_EXTRA) heap.menuDelay += Number(process.env.MENU_EXTRA);
       if (process.env.SHOW_STATUS)

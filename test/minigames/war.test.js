@@ -106,7 +106,7 @@ describe('who the war ids are', () => {
   });
 
   it('groups them with the characters they are grouped with in the game', () => {
-    const ids = (/** @type {import('../war.js').WarUnitKey} */ unit) =>
+    const ids = (/** @type {import('../../war.js').WarUnitKey} */ unit) =>
       WAR_UNITS[unit].members.map((m) => WAR_CHARACTERS[m].id);
     assert.deepStrictEqual(WAR_UNITS[WAR_UNIT_KEYS.COMMANDERS_TEAM].members, [
       'MCDOHL',

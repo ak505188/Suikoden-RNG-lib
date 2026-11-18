@@ -107,6 +107,9 @@ for (const seed of seeds) {
       'menu w/g',
       r.byKind.menu.wrong,
       r.byKind.menu.gap,
+      'guessRight free/menu',
+      r.byKind.free.guessRight,
+      r.byKind.menu.guessRight,
     );
   }
 }

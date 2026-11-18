@@ -1,0 +1,222 @@
+[
+ {
+  "HP": 599,
+  "key": "MCDOHL",
+  "rune": {
+   "id": 1
+  },
+  "MP": [
+   8,
+   6,
+   5,
+   2
+  ],
+  "EXP": 505,
+  "LVL": 53,
+  "id": 8,
+  "stats": {
+   "LUK": 149,
+   "DEF": 135,
+   "HP": 599,
+   "MGC": 154,
+   "SPD": 1,
+   "PWR": 143,
+   "SKL": 169
+  },
+  "weapon": {
+   "lvl": 8,
+   "runePiece": {
+    "amount": 0,
+    "element": "NONE"
+   }
+  },
+  "inventory": [
+   {
+    "id": 81
+   },
+   {
+    "quantity": 254,
+    "id": 73
+   },
+   {
+    "id": 17
+   },
+   {
+    "id": 144
+   },
+   {
+    "quantity": 1,
+    "id": 72
+   }
+  ],
+  "status": {
+   "balloon": 0,
+   "poison": false
+  }
+ },
+ {
+  "HP": 271,
+  "key": "LUC",
+  "rune": {
+   "id": 2
+  },
+  "MP": [
+   9,
+   8,
+   6,
+   5
+  ],
+  "EXP": 565,
+  "LVL": 49,
+  "id": 26,
+  "stats": {
+   "LUK": 58,
+   "DEF": 51,
+   "HP": 271,
+   "MGC": 186,
+   "SPD": 1,
+   "PWR": 42,
+   "SKL": 118
+  },
+  "weapon": {
+   "lvl": 3,
+   "runePiece": {
+    "amount": 0,
+    "element": "NONE"
+   }
+  },
+  "inventory": [
+   {
+    "id": 13,
+    "slot": "BODY",
+    "locked": true
+   },
+   {
+    "id": 52,
+    "slot": "ACCESSORY_1",
+    "locked": true
+   },
+   {
+    "id": 62
+   },
+   {
+    "id": 164
+   }
+  ],
+  "status": {
+   "balloon": 0,
+   "poison": false
+  }
+ },
+ {
+  "HP": 599,
+  "key": "KASUMI",
+  "rune": {
+   "id": 0
+  },
+  "MP": [
+   8,
+   6,
+   5,
+   2
+  ],
+  "EXP": 505,
+  "LVL": 53,
+  "id": 23,
+  "stats": {
+   "LUK": 149,
+   "DEF": 135,
+   "HP": 599,
+   "MGC": 154,
+   "SPD": 1,
+   "PWR": 143,
+   "SKL": 169
+  },
+  "weapon": {
+   "lvl": 8,
+   "runePiece": {
+    "amount": 0,
+    "element": "NONE"
+   }
+  },
+  "inventory": [],
+  "status": {
+   "balloon": 0,
+   "poison": false
+  }
+ },
+ {
+  "HP": 599,
+  "key": "FUMA",
+  "rune": {
+   "id": 0
+  },
+  "MP": [
+   8,
+   6,
+   5,
+   2
+  ],
+  "EXP": 505,
+  "LVL": 53,
+  "id": 55,
+  "stats": {
+   "LUK": 149,
+   "DEF": 135,
+   "HP": 599,
+   "MGC": 154,
+   "SPD": 1,
+   "PWR": 143,
+   "SKL": 169
+  },
+  "weapon": {
+   "lvl": 8,
+   "runePiece": {
+    "amount": 0,
+    "element": "NONE"
+   }
+  },
+  "inventory": [],
+  "status": {
+   "balloon": 0,
+   "poison": false
+  }
+ },
+ {
+  "HP": 599,
+  "key": "KAGE",
+  "rune": {
+   "id": 0
+  },
+  "MP": [
+   8,
+   6,
+   5,
+   2
+  ],
+  "EXP": 505,
+  "LVL": 53,
+  "id": 22,
+  "stats": {
+   "LUK": 149,
+   "DEF": 135,
+   "HP": 599,
+   "MGC": 154,
+   "SPD": 1,
+   "PWR": 143,
+   "SKL": 169
+  },
+  "weapon": {
+   "lvl": 8,
+   "runePiece": {
+    "amount": 0,
+    "element": "NONE"
+   }
+  },
+  "inventory": [],
+  "status": {
+   "balloon": 0,
+   "poison": false
+  }
+ }
+]

@@ -47,7 +47,7 @@ describe('the spells flagged after a party action', () => {
     assert.equal(incense.tainted.size, 5);
   });
 
-  it('a Unite that frees every block it allocates flags nothing (ASK 120); the ones that leave icons or were recorded with two lists still flag every spell', () => {
+  it('a Unite that frees every block it allocates, or leaves only icons that landed, flags nothing (ASK 120 / 121); the others still flag every spell', () => {
     /** @param {string} uniteKey @param {number} participants */
     const unite = (uniteKey, participants) =>
       round(
@@ -64,8 +64,19 @@ describe('the spells flagged after a party action', () => {
       ).tainted.size,
       5,
     );
-    // Fisherman leaves its Unbalanced icons, the Dragon Knight's recorded lists differ
-    assert.equal(unite('FISHERMAN', 2).tainted.size, 5);
+    // Fisherman leaves two Unbalanced icons: built when the status lands (ASK 121); with both landed nothing is flagged, with one missing (a Turtle Rune wearer's roll) every spell is
+    const fisherman = (/** @type {number} */ icons) =>
+      round(
+        (h) => {
+          h.partyUnite({ uniteKey: 'FISHERMAN', member: 0, tick: 50, participants: 2 });
+          for (let i = 0; i < icons; i++) h.uniteIcon({ member: i, tick: 140 });
+        },
+        [0, 1].map((member) => ({ member, type: 'Unite', uniteKey: 'FISHERMAN' })),
+      );
+    assert.equal(fisherman(2).tainted.size, 0);
+    assert.equal(fisherman(1).tainted.size, 5);
+    // the Dragon Knight's recorded lists differ, the Beat'em Up's round is not reproduced
     assert.equal(unite('DRAGON_KNIGHT', 2).tainted.size, 5);
+    assert.equal(unite('BEAT_EM_UP', 2).tainted.size, 5);
   });
 });

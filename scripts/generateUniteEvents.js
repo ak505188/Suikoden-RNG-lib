@@ -29,6 +29,8 @@ function normalise(own) {
 const events = {};
 /** @type {Record<string, { lists: number, runs: string[][] }>} */
 const variants = {};
+/** every list of a Unite recorded with more than one, most common first, with the runs that gave it @type {Record<string, { runs: string[], events: number[] }[]>} */
+const alternatives = {};
 for (const [i, key] of keys.entries()) {
   /** @type {Map<string, string[]>} */
   const lists = new Map();
@@ -40,7 +42,10 @@ for (const [i, key] of keys.entries()) {
   }
   const ranked = [...lists].sort((a, b) => b[1].length - a[1].length);
   events[key] = JSON.parse(ranked[0][0]);
-  if (ranked.length > 1) variants[key] = { lists: ranked.length, runs: ranked.map(([, r]) => r) };
+  if (ranked.length > 1) {
+    variants[key] = { lists: ranked.length, runs: ranked.map(([, r]) => r) };
+    alternatives[key] = ranked.map(([list, r]) => ({ runs: r, events: JSON.parse(list) }));
+  }
   // (every allocation is freed: the Unite leaves the free memory as it found it)
   const allocs = events[key].filter((e) => e > 0).length;
   const frees = events[key].filter((e) => e < 0).length;
@@ -65,6 +70,14 @@ ${rows.join('\n')}
  * @type {Record<string, { lists: number, runs: string[][] }>}
  */
 export const UNITE_EVENT_VARIANTS = ${JSON.stringify(variants)};
+
+/**
+ * Every list of those Unites, the most common first (UNITE_EVENTS' is the first), with the runs that gave it: the Beauty Unites' lists follow the party's speed (the slow party's is the longer one, 402
+ * events, which two Kobolds in a slow party recorded too: ASK 121), the Dragon Knight's its initiator (Milia's impact fires the damage on S + 90, Futch's on S + 96: the spark comes before the effect's
+ * frees or after them).
+ * @type {Record<string, { runs: string[], events: number[] }[]>}
+ */
+export const UNITE_EVENT_LISTS = ${JSON.stringify(alternatives)};
 `,
 );
 console.log(

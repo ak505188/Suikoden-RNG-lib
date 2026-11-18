@@ -25,11 +25,11 @@ const seedArg = process.argv[3];
 const x = tag.endsWith('x');
 const plain = x ? tag.slice(0, -1) : tag;
 const idx = tag.slice(1, 3);
-const partyTag = `UX-${idx}-slow`;
+const partyTag = tag.includes('MiliaFirst') ? `UX-${idx}b-slow` : `UX-${idx}-slow`;
 const uniteKey = Object.values(UNITE_KEYS)[Number(idx)];
 const def = UNITES[uniteKey];
 const lastRound = x ? 3 : 2;
-const bigHp = [2, 9, 19, 20, 25, 31].includes(Number(idx));
+const bigHp = [2, 9, 14, 19, 20, 25, 29, 31].includes(Number(idx));
 const stem = (t, r, seed) => `${DIR}kobold2-${t}_${partyTag}_${seed}_r${r}_prompt`;
 
 const parseLive = (file) => {
@@ -129,6 +129,7 @@ const play = (seed, spell, rounds = lastRound) => {
       };
     }
   }
+  if (process.env.LOG) battle.setLogging(true);
   const n = battle.party.combatants.length;
   const participants = def.participants.map((k) => memberIdx(battle, k));
   for (let k = 1; k <= rounds; k++) {
@@ -150,7 +151,53 @@ const play = (seed, spell, rounds = lastRound) => {
     rng.raw = (parseInt(seed, 16) + k) >>> 0;
     battle.playTurn(actions);
   }
+  if (process.env.LOG)
+    for (const e of battle.log.entries)
+      console.log(
+        'LOG',
+        e.round,
+        e.tick,
+        e.type,
+        e.actor ?? '',
+        e.target ?? '',
+        e.detail ?? '',
+        e.amount ?? '',
+      );
   return { heap, battle, calls, pred };
+};
+// the recorded round 1 (round complete, frames; the 9e3779b1 runs of ASK 121 / 122): the simulator's last tick + 22 is that plus 1 when the length is exact
+const RECORDED = {
+  U01Fisherman: 382,
+  U02WildArrowSylvina: 398,
+  U04Pirate: 401,
+  U05Blacksmith: 509,
+  U06Bumpy: 480,
+  U07PrettyBoy: 500,
+  U08PrettyGirl: 554,
+  U09BeautyCleo: 560,
+  U10Flash: 523,
+  U11Kobold: 398,
+  U12DragonKnight: 396,
+  U12DragonKnightMiliaFirst: 390,
+  U13Fatal: 551,
+  U14Trickster: 498,
+  U15Warrior: 467,
+  U16Couple: 430,
+  U17Bandit: 434,
+  U18Carpenter: 396,
+  U19WildArrowRubi: 398,
+  U20WildArrowStallion: 398,
+  U21BlacksmithMose21: 507,
+  U22BlacksmithMaas22: 509,
+  U23BlacksmithMoose23: 509,
+  U24BlacksmithMeese24: 509,
+  U25BeautySonya: 693,
+  U26KoboldPlus1: 445,
+  U27BeatEmUp: 717,
+  U28Ninja: 548,
+  U29MartialArts: 706,
+  U30LepantFamily: 537,
+  U31MasterPupil: 431,
 };
 for (const seed of seeds) {
   if (process.env.ARENA) {
@@ -160,6 +207,16 @@ for (const seed of seeds) {
       arena: new Uint8Array(fs.readFileSync(`${file}.bin`)),
       sidecar: JSON.parse(fs.readFileSync(`${file}.json`, 'utf8')),
     });
+    if (seed === '9e3779b1' && !x && RECORDED[tag])
+      console.log(
+        tag,
+        'ROUND sim',
+        battle.turn.tick + 22 - 1,
+        'recorded',
+        RECORDED[tag],
+        'diff',
+        battle.turn.tick + 22 - 1 - RECORDED[tag],
+      );
     console.log(
       tag,
       seed,
@@ -182,11 +239,27 @@ for (const seed of seeds) {
       JSON.parse(fs.readFileSync(`${file}.json`, 'utf8')).drawIdx,
     );
   }
+  if (process.env.WRONG) {
+    const { heap } = play(seed, undefined, lastRound - 1);
+    const file = stem(tag, lastRound, seed);
+    const real = new DataView(new Uint8Array(fs.readFileSync(`${file}.bin`)).buffer);
+    const r = diffArena(heap, {
+      arena: new Uint8Array(fs.readFileSync(`${file}.bin`)),
+      sidecar: JSON.parse(fs.readFileSync(`${file}.json`, 'utf8')),
+    });
+    for (const b of r.blocks.filter((x) => x.kind !== 'live' && x.counts.wrong > 0)) {
+      const words = r.wrongWords.filter((a) => a >= b.addr && a < b.addr + b.bytes);
+      console.log(tag, 'WRONG block', b.addr.toString(16), b.bytes, b.kind, 'wrong', b.counts.wrong, words.slice(0, 12).map((a) => `${(a - b.addr).toString(16)}:${(heap.state.known.get(a) ?? heap.state.heap.u32(a)) >>> 0 === 0 ? 0 : (heap.state.known.get(a) >>> 0).toString(16)}/${real.getUint32(a - 0x80182000, true).toString(16)}`).join(' '));
+    }
+  }
   if (process.env.BLOCKS) {
     const { heap } = play(seed, undefined, lastRound - 1);
     const file = stem(tag, lastRound, seed);
     const sidecar = JSON.parse(fs.readFileSync(`${file}.json`, 'utf8'));
-    const realHeap = new HeapModel(new Uint8Array(fs.readFileSync(`${file}.bin`)), Number(sidecar.rover));
+    const realHeap = new HeapModel(
+      new Uint8Array(fs.readFileSync(`${file}.bin`)),
+      Number(sidecar.rover),
+    );
     const key = (b) => `${b.addr.toString(16)}:${b.bytes}:${b.free ? 'F' : 'U'}`;
     const mine = arenaBlocks(heap.state.heap).map(key);
     const real = arenaBlocks(realHeap).map(key);
@@ -196,9 +269,41 @@ for (const seed of seeds) {
       const ms2 = arenaBlocks(heap.state.heap);
       const rs2 = arenaBlocks(realHeap);
       let i = 0;
-      while (i < ms2.length && i < rs2.length && ms2[i].bytes === rs2[i].bytes && ms2[i].free === rs2[i].free) i++;
-      const show = (l) => l.slice(Math.max(0, i - 2), i + 8).map((b) => `${b.addr.toString(16)}:${b.bytes}${b.free ? 'F' : ''}`).join(' ');
-      console.log(tag, seed, 'FIRST DIFF idx', i, 'of', ms2.length, rs2.length, '\n  sim ', show(ms2), '\n  real', show(rs2), '\n  sim tail', ms2.slice(-4).map((b) => `${b.addr.toString(16)}:${b.bytes}${b.free ? 'F' : ''}`).join(' '), '\n  real tail', rs2.slice(-4).map((b) => `${b.addr.toString(16)}:${b.bytes}${b.free ? 'F' : ''}`).join(' '));
+      while (
+        i < ms2.length &&
+        i < rs2.length &&
+        ms2[i].bytes === rs2[i].bytes &&
+        ms2[i].free === rs2[i].free
+      )
+        i++;
+      const show = (l) =>
+        l
+          .slice(Math.max(0, i - 2), i + 8)
+          .map((b) => `${b.addr.toString(16)}:${b.bytes}${b.free ? 'F' : ''}`)
+          .join(' ');
+      console.log(
+        tag,
+        seed,
+        'FIRST DIFF idx',
+        i,
+        'of',
+        ms2.length,
+        rs2.length,
+        '\n  sim ',
+        show(ms2),
+        '\n  real',
+        show(rs2),
+        '\n  sim tail',
+        ms2
+          .slice(-4)
+          .map((b) => `${b.addr.toString(16)}:${b.bytes}${b.free ? 'F' : ''}`)
+          .join(' '),
+        '\n  real tail',
+        rs2
+          .slice(-4)
+          .map((b) => `${b.addr.toString(16)}:${b.bytes}${b.free ? 'F' : ''}`)
+          .join(' '),
+      );
     }
     console.log(tag, seed, 'ONLY SIM', mine.filter((k) => !rs.has(k)).join(' '));
     console.log(tag, seed, 'ONLY REAL', real.filter((k) => !ms.has(k)).join(' '));

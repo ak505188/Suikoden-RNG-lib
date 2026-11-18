@@ -16,20 +16,43 @@ import { defend, rune } from './heapScenarios.js';
 // x, round 2 all Defend and the casts in round 3. The first prompt, the recorded arenas and the live words are the fixtures of oracle_unite_kobold2.
 const FIXTURES = new URL('../fixtures/heap/', import.meta.url);
 
-/** The Unites on the scenes: [tag of the plain run, whether the recording has the round-2 Defend variant ("x")] */
+/**
+ * The Unites on the scenes: [tag of the plain run, whether the recording has the round-2 Defend variant ("x"), the recorded length of round 1 (round complete, frames), the length of the simulator's round
+ * against it (0: exact)].
+ * @type {[string, boolean, number, number][]}
+ */
 export const UNITE_SCENES = [
-  ['U01Fisherman', true],
-  ['U02WildArrowSylvina', true],
-  ['U04Pirate', false],
-  ['U05Blacksmith', false],
-  ['U07PrettyBoy', false],
-  ['U08PrettyGirl', true],
-  ['U10Flash', true],
-  ['U11Kobold', false],
-  ['U19WildArrowRubi', true],
-  ['U20WildArrowStallion', true],
-  ['U28Ninja', false],
-  ['U31MasterPupil', false],
+  ['U01Fisherman', true, 382, 0],
+  ['U02WildArrowSylvina', true, 398, 0],
+  ['U04Pirate', false, 401, 0],
+  ['U05Blacksmith', false, 509, 0],
+  ['U06Bumpy', false, 480, 0],
+  ['U07PrettyBoy', false, 500, 0],
+  ['U08PrettyGirl', true, 554, 0],
+  ['U09BeautyCleo', true, 560, 0],
+  ['U10Flash', true, 523, 0],
+  ['U11Kobold', false, 398, 0],
+  ['U12DragonKnight', false, 396, 0],
+  ['U12DragonKnightMiliaFirst', false, 390, 0],
+  ['U13Fatal', false, 551, 0],
+  ['U14Trickster', false, 498, 0],
+  ['U15Warrior', false, 467, 0],
+  ['U16Couple', false, 430, 0],
+  ['U17Bandit', false, 434, 0],
+  ['U18Carpenter', false, 396, 0],
+  ['U19WildArrowRubi', true, 398, 0],
+  ['U20WildArrowStallion', true, 398, 0],
+  ['U21BlacksmithMose21', false, 507, 0],
+  ['U22BlacksmithMaas22', false, 509, 0],
+  ['U23BlacksmithMoose23', false, 509, 0],
+  ['U24BlacksmithMeese24', false, 509, 0],
+  ['U25BeautySonya', true, 693, 0],
+  ['U26KoboldPlus1', false, 445, 0],
+  ['U27BeatEmUp', true, 717, 0],
+  ['U28Ninja', false, 548, 0],
+  ['U29MartialArts', false, 706, 0],
+  ['U30LepantFamily', false, 537, 0],
+  ['U31MasterPupil', false, 431, 0],
 ];
 
 /** who casts what: [member key, rune id, level slot] */
@@ -49,7 +72,7 @@ export function playUniteScene(tag, seed, { spell, rounds } = {}) {
   const x = tag.endsWith('x');
   const plain = x ? tag.slice(0, -1) : tag;
   const idx = tag.slice(1, 3);
-  const partyTag = `UX-${idx}-slow`;
+  const partyTag = tag.includes('MiliaFirst') ? `UX-${idx}b-slow` : `UX-${idx}-slow`;
   const uniteKey = Object.values(UNITE_KEYS)[Number(idx)];
   const def = UNITES[uniteKey];
   const lastRound = x ? 3 : 2;
@@ -84,7 +107,7 @@ export function playUniteScene(tag, seed, { spell, rounds } = {}) {
     heap,
   });
   // (the area Unites kill the native-HP Kobolds: the recording raised their HP)
-  if ([2, 9, 19, 20, 25, 31].includes(Number(idx)))
+  if ([2, 9, 14, 19, 20, 25, 29, 31].includes(Number(idx)))
     battle.enemies.combatants.forEach((e) => (e.HP = 30000));
   const out = { calls: -1, pred: /** @type {any} */ (null) };
   let on = false;
@@ -136,11 +159,15 @@ export function playUniteScene(tag, seed, { spell, rounds } = {}) {
   return { heap, battle, ...out };
 }
 
+/** The party of a scene's tag */
+export const sceneParty = (/** @type {string} */ tag) =>
+  tag.includes('MiliaFirst') ? `UX-${tag.slice(1, 3)}b-slow` : `UX-${tag.slice(1, 3)}-slow`;
+
 /** The arena the heap has after the Unite round (plain tag) or after the Defend round that follows it (x tag), against the recorded prompt's @param {string} tag @param {string} seed */
 export function uniteSceneArena(tag, seed) {
   const x = tag.endsWith('x');
   const { heap } = playUniteScene(tag, seed, { rounds: x ? 2 : 1 });
-  const stem = `oracle_unite_kobold2/kobold2-${tag}_UX-${tag.slice(1, 3)}-slow_${seed}_r${x ? 3 : 2}_prompt`;
+  const stem = `oracle_unite_kobold2/kobold2-${tag}_${sceneParty(tag)}_${seed}_r${x ? 3 : 2}_prompt`;
   return diffArena(heap, {
     arena: new Uint8Array(fs.readFileSync(new URL(`${stem}.bin`, FIXTURES))),
     sidecar: JSON.parse(fs.readFileSync(new URL(`${stem}.json`, FIXTURES), 'utf8')),

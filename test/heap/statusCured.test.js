@@ -101,7 +101,7 @@ describe("Drops of Kindness' cure (ASK 112)", () => {
     const wind = cure(true).cures[0];
     const drops = cure(true, RUNES.WATER, 0).cures[0];
     assert.equal(drops[2], true);
-    // (Drops' effect comes at its 321st tick and the clear one later, Healing Wind's at its 301st)
-    assert.equal(drops[3] - wind[3], 321 + 1 - 301);
+    // (Drops' effect comes at its 319th tick (ASK 117: battle ticks, without the 2 lag frames of a slow caster's loader window) and the clear one later, Healing Wind's at its 301st)
+    assert.equal(drops[3] - wind[3], 319 + 1 - 301);
   });
 });

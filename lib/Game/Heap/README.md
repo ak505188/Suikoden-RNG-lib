@@ -328,7 +328,10 @@ Fog of Deception), the model has no known word wrong in 31 of 36 (action, round)
 
 - Fog of Deception and Scream (both whole-party spells, no target to pick): wrong by the parity of the draw index; one more or fewer menu frame in the action round (`heap.menuDelay` 1) makes both right, so it is the
   recording script's menu input (the target step is skipped), not the battle.
-- Healing Wind on Luc in round 2, seed 9e3779b1: Luc holds a Silence icon from round 1 that the cure frees and the Banshee's roll builds again; the model keeps the icon (`statusHeld`), the casts' RNG counts differ.
+- Healing Wind on Luc in round 2, seed 9e3779b1: Luc holds a Silence icon from round 1 that the cure frees and the Banshee's roll builds again. The heap now keeps each status icon's three blocks
+  (`VfxHeap.statusIcons`, with the party member) and frees them when PartyActions tells it of a cure (`statusCured`), as ASK 112 recorded for Healing Wind: the clear is 2 frames before the spell's roll, the free 1 frame
+  before it (40, 40, 52; the next Silence icon reused the same three addresses). Any other cure (Drops of Kindness, which does cure status on a living target: the user checked it on v1.1, and a dead target does not fire the spell; ASK 112's static read said otherwise;
+  the whole-party spells, Antitoxin, Needle) or two icons at once still flags every spell: the frame or order is inferred or not recorded.
   Both recorded Unites (Talisman, Wild Arrow) change three to five of the five casts on both monsters, hence the Unite flag. scripts/ask110Check.mjs (UNTIMED=1) reproduces the table.
 
 ### 7d.2 The Special round with a party Attack (ASK 12 answer, 2026-11-12)

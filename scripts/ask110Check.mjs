@@ -6,6 +6,7 @@ import { ORACLES } from '../test/helpers/oracleManifest.js';
 import { startOracle } from '../test/helpers/oracleStart.js';
 import { CASTS, defend, rune } from '../test/helpers/heapScenarios.js';
 import { liveList } from '../test/helpers/heapAfterMoves.js';
+import { diffArena } from '../lib/Game/Heap/ArenaDiff.js';
 import { RUNES } from '../lib/Game/Magic/Runes.js';
 import { STATUS } from '../lib/Game/Constants.js';
 import { ACTION_TYPES } from '../lib/Game/Battle/Actions.js';
@@ -185,6 +186,26 @@ for (const spell of ['FlamingArrow', 'Explosion', 'Thor', 'BlackShadow', 'Hell']
         );
       rng.raw = (parseInt(seed, 16) + k) >>> 0;
       battle.playTurn(actions);
+      if (process.env.DIFF_ARENA && acting) {
+        const stem = `${DIR}${name}-${tag}_L-fire-slow_${seed}_r${r + 1}_prompt`;
+        const report = diffArena(heap, {
+          arena: new Uint8Array(fs.readFileSync(`${stem}.bin`)),
+          sidecar: JSON.parse(fs.readFileSync(`${stem}.json`, 'utf8')),
+        });
+        console.error(
+          'ARENA',
+          tag,
+          seed,
+          'layoutDiffers',
+          report.layoutDiffers,
+          'freeWrong',
+          report.byKind.free.wrong,
+          'freeGap',
+          report.byKind.free.gap,
+          'menuWrong',
+          report.byKind.menu.wrong,
+        );
+      }
       if (process.env.SHOW_IDX)
         console.error(
           'IDX',

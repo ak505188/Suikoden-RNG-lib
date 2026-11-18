@@ -96,9 +96,19 @@ export function startUnite(partyTag, seed, monster = 'kobold2') {
 
 /**
  * Round 1 (the Unite, or the control's Defends) then the cast in round 2: the heap's prediction of the cast's words and its RNG call count.
- * @param {string} partyTag @param {string} seed @param {string} spell @param {boolean} unite @param {'kobold2' | 'banshee'} [monster]
+ * @param {string} partyTag @param {string} seed @param {string} spell @param {boolean | 'boar'} unite - 'boar': Pahn casts his Boar Rune in round 1 (ASK 125, the Command Rune's Unbalanced)
+ * @param {'kobold2' | 'banshee'} [monster] @param {(round: number, heap: VfxHeap, battle: Battle) => void} [onRound] - called after each round
+ * @param {number} [castRound] - the round of the cast (the rounds between are all Defend)
  */
-export function castAfterRound(partyTag, seed, spell, unite, monster = 'kobold2') {
+export function castAfterRound(
+  partyTag,
+  seed,
+  spell,
+  unite,
+  monster = 'kobold2',
+  onRound,
+  castRound = 2,
+) {
   const { heap, battle, rng, spec } = startUnite(partyTag, seed, monster);
   const out = { calls: -1, pred: /** @type {any} */ (null) };
   let on = false;
@@ -120,16 +130,24 @@ export function castAfterRound(partyTag, seed, spell, unite, monster = 'kobold2'
       return result;
     };
   }
+  // (the Boar Rune's recording had the monsters' HP at 30000: the Kobold it hits does not die)
+  if (unite === 'boar') battle.enemies.combatants.forEach((e) => (e.HP = 30000));
   const n = battle.party.combatants.length;
-  for (let round = 1; round <= 2; round++) {
+  for (let round = 1; round <= castRound; round++) {
     battle.party.combatants.forEach((c) => {
       if (c.HP > 0) c.HP = c.stats.HP - 1;
     });
     const actions = /** @type {any[]} */ (Array(n).fill(defend));
-    if (round === 1 && unite)
+    if (round === 1 && unite === 'boar') {
+      // (Pahn is slot 0 of U-00-slow: his rune is the Boar Rune, id 8, spell slot 0, on the first Kobold)
+      battle.party.combatants[0].setRune(
+        /** @type {any} */ (Object.values(RUNES).find((x) => x.id === 8)),
+      );
+      actions[0] = rune(0, 0);
+    } else if (round === 1 && unite)
       for (const m of spec.members)
         actions[m] = { type: ACTION_TYPES.UNITE, uniteKey: spec.uniteKey, target: 0 };
-    if (round === 2) {
+    if (round === castRound) {
       for (const [member, id, slot] of spec.casts[spell]) {
         battle.party.combatants[member].status[STATUS.SILENCE] = false;
         battle.party.combatants[member].setRune(
@@ -141,6 +159,7 @@ export function castAfterRound(partyTag, seed, spell, unite, monster = 'kobold2'
     }
     rng.raw = (parseInt(seed, 16) + round) >>> 0;
     battle.playTurn(actions);
+    onRound?.(round, heap, battle);
   }
   return out;
 }

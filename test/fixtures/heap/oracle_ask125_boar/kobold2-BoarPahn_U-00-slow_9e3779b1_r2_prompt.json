@@ -1,0 +1,32 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x8018ab00", "0x80189388"],
+  "build": "v10",
+  "drawIdx": 1,
+  "enemyHp": "29704,30000",
+  "fight": "kobold2, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018e1b8", "0x8018e148", "0x8018dfd8", "0x8018de68", "0x8018e290", "0x8018ddc0", "0x8018dd98", "0x8018dc28", "0x8018dab8", "0x8018de08", "0x8018da00", "0x8018d9d0", "0x8018d860", "0x8018d6f0", "0x8018da58", "0x8018d640", "0x8018d610", "0x8018d4a0", "0x8018d330", "0x8018d690", "0x8018d260", "0x8018d220", "0x8018d0b0", "0x8018cf40", "0x8018d2d0", "0x8018cea0", "0x8018ce78", "0x8018cd08", "0x8018cb98", "0x8018cee0", "0x8018cb10", "0x8018caf8", "0x8018c988", "0x8018c818", "0x8018cb38", "0x8018c648", "0x8018c588", "0x8018c418", "0x8018c2a8", "0x8018c7b8", "0x8018c278", "0x8018e2f0", "0x8018ab00", "0x80189388"],
+  "file": "kobold2-BoarPahn_U-00-slow_9e3779b1_r2_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7835]],
+  "freeListRaw": [["0x80182000", 3696]],
+  "menuState": "0x8018e2f0",
+  "moment": "Fight prompt of round 2",
+  "name": "kobold2-BoarPahn_U-00-slow_9e3779b1_r2_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "U-00-slow",
+  "partyHp": "598,596,598",
+  "partyOrder": "1:6:r8:mp9,9,9,9 2:8:r0:mp8,6,5,2 3:2:r0:mp8,6,5,2",
+  "previousRoundTiming": {
+    "drawIdxEnd": 1,
+    "drawIdxStart": 0,
+    "frames": 531,
+    "lag": 0,
+    "lagAt": "-",
+    "ticks": 531
+  },
+  "round": 2,
+  "rover": "0x80182000",
+  "seed": "0x9e3779b1",
+  "tag": "BoarPahn"
+}

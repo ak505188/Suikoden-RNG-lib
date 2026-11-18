@@ -2,6 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { liveList, liveWords } from '../helpers/heapAfterMoves.js';
 import {
+  isDefendVariant,
   playUniteScene,
   sceneParty,
   uniteSceneArena,
@@ -22,7 +23,7 @@ const MENU_WRONG = { U29MartialArts: 745, U12DragonKnightMiliaFirst: 48 };
 for (const [plain, withIcons, recorded, off] of UNITE_SCENES) {
   for (const tag of /** @type {string[]} */ (withIcons ? [plain, `${plain}x`] : [plain])) {
     describe(`${tag} (${sceneParty(tag)}), two Kobolds`, () => {
-      if (!tag.endsWith('x'))
+      if (!isDefendVariant(tag))
         it(`round 1 is ${recorded} frames${off ? ` (${-off} ticks short)` : ''}`, () => {
           // (the round's last tick + 22 is the round complete frame, plus 1 in the recordings' numbering)
           const { battle } = playUniteScene(tag, SEED, { rounds: 1 });
@@ -37,9 +38,10 @@ for (const [plain, withIcons, recorded, off] of UNITE_SCENES) {
       const live = liveWords(
         /** @type {any} */ (`kobold2-${tag}`),
         'after_move',
-        `_${sceneParty(tag)}_cast_r${tag.endsWith('x') ? 3 : 2}`,
+        `_${sceneParty(tag)}_cast_r${isDefendVariant(tag) ? 3 : 2}`,
       );
-      for (const spell of Object.keys(SCENE_CASTS)) {
+      // (ASK 125's fast and mixed x runs have the round-3 prompt only: their cast files are empty)
+      for (const spell of Object.keys(live).length > 0 ? Object.keys(SCENE_CASTS) : []) {
         it(`${spell}: nothing flagged for the Unite, no known word wrong, the recording's RNG count`, () => {
           const { heap, pred, calls } = playUniteScene(tag, SEED, { spell });
           assert.equal(heap.tainted.size, 0);

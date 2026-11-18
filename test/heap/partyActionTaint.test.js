@@ -94,17 +94,19 @@ describe('the spells flagged after a party action', () => {
       );
     assert.equal(fisherman(2).tainted.size, 0);
     assert.equal(fisherman(1).tainted.size, 5);
-    // the Dragon Knight's two lists follow its initiator, the Beauty Unites' the party's speed (the slow party's list frees everything it allocates; the fast and mixed parties' leaves two blocks that are not
-    // icons: still flagged); the Beat'em Up leaves Pahn's icon (built at his roll), so without it landed every spell is flagged
+    // the Dragon Knight's two lists follow its initiator, the Beauty Unites' the party's speed (slow, mixed and fast parties each have a list that frees everything it allocates, ASK 125 for the last
+    // two); the Beat'em Up leaves Pahn's icon (built at his roll), so without it landed every spell is flagged
     assert.equal(unite('DRAGON_KNIGHT', 2).tainted.size, 0);
     assert.equal(unite('BEAUTY_VALERIA', 3).tainted.size, 0);
-    const fastBeauty = slowHeap({ index: 0, party: 'L-fire' });
-    fastBeauty.roundStart();
-    fastBeauty.partyUnite({ uniteKey: 'BEAUTY_VALERIA', member: 0, tick: 50, participants: 3 });
-    fastBeauty.roundEnd({
-      actions: [0, 1, 2].map((member) => ({ member, type: 'Unite', uniteKey: 'BEAUTY_VALERIA' })),
-    });
-    assert.equal(fastBeauty.tainted.size, 5);
+    for (const party of ['L-fire', 'UX-09-mix']) {
+      const beauty = slowHeap({ index: 0, party });
+      beauty.roundStart();
+      beauty.partyUnite({ uniteKey: 'BEAUTY_VALERIA', member: 0, tick: 50, participants: 3 });
+      beauty.roundEnd({
+        actions: [0, 1, 2].map((member) => ({ member, type: 'Unite', uniteKey: 'BEAUTY_VALERIA' })),
+      });
+      assert.equal(beauty.tainted.size, 0, party);
+    }
     assert.equal(unite('BEAT_EM_UP', 2).tainted.size, 5);
   });
 });

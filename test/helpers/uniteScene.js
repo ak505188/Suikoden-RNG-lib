@@ -30,6 +30,11 @@ export const UNITE_SCENES = [
   ['U07PrettyBoy', false, 500, 0],
   ['U08PrettyGirl', true, 554, 0],
   ['U09BeautyCleo', true, 560, 0],
+  // (ASK 125: the Beauty Unites in a fast and a mixed party)
+  ['U09BeautyCleo_fast', true, 527, 0],
+  ['U09BeautyCleo_mix', true, 509, 0],
+  ['U25BeautySonya_fast', true, 571, 0],
+  ['U25BeautySonya_mix', true, 565, 0],
   ['U10Flash', true, 523, 0],
   ['U11Kobold', false, 398, 0],
   ['U12DragonKnight', false, 396, 0],
@@ -67,12 +72,15 @@ export const SCENE_CASTS = /** @type {Record<string, [string, number, number][]>
   Hell: [['MCDOHL', 1, 2]],
 });
 
+/** Whether a tag is the "x" variant (round 2 all Defend, the casts in round 3): a trailing x, but not the mixed party's "_mix" @param {string} tag */
+export const isDefendVariant = (tag) => tag.endsWith('x') && !tag.endsWith('_mix');
+
 /** @param {string} tag @param {string} seed @param {{ spell?: string, rounds?: number }} [options] `rounds`: how many rounds to play (default: the cast round) */
 export function playUniteScene(tag, seed, { spell, rounds } = {}) {
-  const x = tag.endsWith('x');
+  const x = isDefendVariant(tag);
   const plain = x ? tag.slice(0, -1) : tag;
   const idx = tag.slice(1, 3);
-  const partyTag = tag.includes('MiliaFirst') ? `UX-${idx}b-slow` : `UX-${idx}-slow`;
+  const partyTag = sceneParty(tag);
   const uniteKey = Object.values(UNITE_KEYS)[Number(idx)];
   const def = UNITES[uniteKey];
   const lastRound = x ? 3 : 2;
@@ -161,11 +169,13 @@ export function playUniteScene(tag, seed, { spell, rounds } = {}) {
 
 /** The party of a scene's tag */
 export const sceneParty = (/** @type {string} */ tag) =>
-  tag.includes('MiliaFirst') ? `UX-${tag.slice(1, 3)}b-slow` : `UX-${tag.slice(1, 3)}-slow`;
+  tag.includes('MiliaFirst')
+    ? `UX-${tag.slice(1, 3)}b-slow`
+    : `UX-${tag.slice(1, 3)}-${/_(fast|mix)x?$/.exec(tag)?.[1] ?? 'slow'}`;
 
 /** The arena the heap has after the Unite round (plain tag) or after the Defend round that follows it (x tag), against the recorded prompt's @param {string} tag @param {string} seed */
 export function uniteSceneArena(tag, seed) {
-  const x = tag.endsWith('x');
+  const x = isDefendVariant(tag);
   const { heap } = playUniteScene(tag, seed, { rounds: x ? 2 : 1 });
   const stem = `oracle_unite_kobold2/kobold2-${tag}_${sceneParty(tag)}_${seed}_r${x ? 3 : 2}_prompt`;
   return diffArena(heap, {

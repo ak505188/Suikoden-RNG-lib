@@ -39,8 +39,9 @@ describe("the character Unites' heap events", () => {
         assert.equal(freeList(heap), before, `${key}: the free blocks`);
       }
     }
-    // (23 of the 32 free every block; the 9 that leave blocks are the ones that Unbalance their participants or sleep the enemies)
-    assert.equal(balanced, 23);
+    // (25 of the 32 free every block; the 7 that leave blocks are the ones that Unbalance their participants: ASK 107's cut-short fast / mixed Beauty lists, which left two more, are replaced by
+    // ASK 125's complete ones and the default list of the Beauty Unites is the slow party's)
+    assert.equal(balanced, 25);
   });
 
   it('a Battle starting a Unite tells its heap: the events are queued at the handler start', () => {

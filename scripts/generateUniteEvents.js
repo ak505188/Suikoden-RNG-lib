@@ -25,6 +25,49 @@ function normalise(own) {
   });
 }
 
+/**
+ * A Unite's own events from a per-frame trace of its round (ASK 125, Suikoden-Bizhawk-HUD enemy_profiles/vfx_effects/ask125): from the 16384-byte loader's allocation on, without the blocks of the round-end setup
+ * that the last frame allocates (the next round's, the same in every party) and the frees of blocks allocated before.
+ * @param {string} file @returns {{ kind: string, size: number, ptr: number }[]}
+ */
+function traceOwn(file) {
+  const rows = fs
+    .readFileSync(
+      new URL(
+        `../../Suikoden-Bizhawk-HUD/enemy_profiles/vfx_effects/ask125/${file}`,
+        import.meta.url,
+      ),
+      'utf8',
+    )
+    .split('\n')
+    .flatMap((line) => {
+      const m = line.match(/^F(\d+) (a|f) (.*)$/);
+      if (!m) return [];
+      const v = m[3].split(' ');
+      return [
+        {
+          f: Number(m[1]),
+          kind: m[2],
+          size: m[2] === 'a' ? Number(v[0]) : 0,
+          ptr: parseInt(m[2] === 'a' ? v[1] : v[0], 16),
+        },
+      ];
+    });
+  const loader = rows.find((r) => r.kind === 'a' && r.size === 16384)?.f ?? Infinity;
+  const lastAllocFrame = Math.max(...rows.filter((r) => r.kind === 'a').map((r) => r.f));
+  const live = new Set();
+  /** @type {{ kind: string, size: number, ptr: number }[]} */
+  const own = [];
+  for (const r of rows) {
+    if (r.f < loader || (r.kind === 'a' && r.f === lastAllocFrame)) continue;
+    if (r.kind === 'a') live.add(r.ptr);
+    else if (!live.delete(r.ptr)) continue;
+    own.push({ kind: r.kind, size: r.size, ptr: r.ptr });
+  }
+  if (live.size > 0) throw new Error(`${file}: ${live.size} blocks never freed`);
+  return own;
+}
+
 /** @type {Record<string, number[]>} */
 const events = {};
 /** @type {Record<string, { lists: number, runs: string[][] }>} */
@@ -45,6 +88,22 @@ for (const [i, key] of keys.entries()) {
   if (ranked.length > 1) {
     variants[key] = { lists: ranked.length, runs: ranked.map(([, r]) => r) };
     alternatives[key] = ranked.map(([list, r]) => ({ runs: r, events: JSON.parse(list) }));
+  }
+  // the Beauty Unites in a fast or a mixed party (ASK 125; ASK 107's lists for them were cut short: 164 allocations against the 216 / 207 of these traces)
+  if (key === 'BEAUTY_VALERIA' || key === 'BEAUTY_SONYA') {
+    const tag = key === 'BEAUTY_VALERIA' ? 'U09BeautyCleo' : 'U25BeautySonya';
+    const short = key === 'BEAUTY_VALERIA' ? 'u09' : 'u25';
+    const slow = alternatives[key].find((l) => l.runs.every((r) => r.includes('_slow_')));
+    if (!slow) throw new Error(`${key}: no slow list`);
+    alternatives[key] = [
+      slow,
+      ...['mix', 'fast'].map((cls) => ({
+        runs: [`${short}_${cls}_ask125`],
+        events: normalise(traceOwn(`trace_kobold2_${tag}_${cls}_r1.txt`)),
+      })),
+    ];
+    variants[key] = { lists: 3, runs: alternatives[key].map((l) => l.runs) };
+    events[key] = slow.events;
   }
   // (every allocation is freed: the Unite leaves the free memory as it found it)
   const allocs = events[key].filter((e) => e > 0).length;

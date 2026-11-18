@@ -1,0 +1,2 @@
+oracle act casts: kobold2 tag U25BeautySonya_fastx party UX-25-fast, action round 2 (BeautySonya), cast = round 3 (RNG seed + round), enemy force 1
+done

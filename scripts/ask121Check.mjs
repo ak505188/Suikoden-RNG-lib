@@ -330,6 +330,7 @@ for (const seed of seeds) {
       const want = live[spell][seed];
       let wrong = 0,
         flagged = 0,
+        guessWrong = 0,
         cnt = 0;
       if (pred) {
         const liveL = liveList(want);
@@ -341,8 +342,10 @@ for (const seed of seeds) {
           : pred.unknown;
         words.forEach((w, i) => {
           cnt++;
-          if (flags[i]) flagged++;
-          else if (w !== liveL[i]) wrong++;
+          if (flags[i]) {
+            flagged++;
+            if (w !== liveL[i]) guessWrong++;
+          } else if (w !== liveL[i]) wrong++;
         });
       }
       console.log(
@@ -353,6 +356,8 @@ for (const seed of seeds) {
         wrong,
         'flagged',
         `${flagged}/${cnt}`,
+        'guessWrong',
+        guessWrong,
         'calls',
         calls,
         'real',

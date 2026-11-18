@@ -1,0 +1,2 @@
+oracle act casts: kobold2 tag U09BeautyCleo_fastx party UX-09-fast, action round 2 (BeautyCleo), cast = round 3 (RNG seed + round), enemy force 1
+done

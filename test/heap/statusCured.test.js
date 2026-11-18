@@ -14,7 +14,7 @@ import { slowHeap } from '../helpers/heapFixtures.js';
 // A party spell that cures a status icon: the heap hears of it (ASK 112). Healing Wind's cure of an icon the heap knows frees its three blocks (40, 40, 52) one tick after the clear; any other cure flags every spell.
 const HEALING_WIND_SLOT = 2;
 
-/** @param {boolean} silenced @param {typeof RUNES.WIND} [rune] @param {number} [slot] */
+/** @param {boolean} silenced @param {(typeof RUNES)[keyof typeof RUNES]} [rune] @param {number} [slot] */
 function cure(silenced, rune = RUNES.WIND, slot = HEALING_WIND_SLOT) {
   const heap = slowHeap({ index: 0 });
   const cleo = new Character(CHARACTER_KEYS.CLEO)

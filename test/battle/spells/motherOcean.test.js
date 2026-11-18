@@ -16,8 +16,8 @@ import { applySpell } from '../../../lib/Game/Magic/Behavior.js';
 
 // Mother Ocean (Flowing Rune slot 3, whole party): its heal step restores every party member to full HP and
 // zeroes a byte of their combatant record, which is the same invalid flag Yell clears, so it revives downed
-// members too (the spell's description says so as well). A member who floated away is out of reach. UNVERIFIED:
-// that it cures nothing, unlike the +300 heals.
+// members too (the spell's description says so as well). A member who floated away is out of reach. It cures too (ASK 124 recorded
+// it clearing both members' Silence one frame before their icons are freed; the decompile reading "no cure" was wrong).
 const MOTHER_OCEAN_SLOT = 3;
 
 const makeCleo = () => {
@@ -90,11 +90,13 @@ describe('Mother Ocean effect', () => {
     assert.strictEqual(gremio.HP, 20);
   });
 
-  it("doesn't cure ailments", () => {
+  it('cures ailments (ASK 124: a Silence icon is cleared)', () => {
     const cleo = makeCleo().setHP(10);
     cleo.status[STATUS.POISON] = true;
+    cleo.status[STATUS.SILENCE] = true;
     cast([cleo]);
-    assert.strictEqual(cleo.status[STATUS.POISON], true);
+    assert.strictEqual(cleo.status[STATUS.POISON], false);
+    assert.strictEqual(cleo.status[STATUS.SILENCE], false);
   });
 });
 

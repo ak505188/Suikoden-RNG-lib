@@ -1,0 +1,28 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x80188f28", "0x801877b0"],
+  "build": "v10",
+  "drawIdx": 1,
+  "fight": "whip_wolf, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018c638", "0x8018c5c8", "0x8018c458", "0x8018c2e8", "0x8018c710", "0x8018c208", "0x8018c1c0", "0x8018c050", "0x8018bee0", "0x8018c288", "0x8018be28", "0x8018bdf8", "0x8018bc88", "0x8018bb18", "0x8018be80", "0x8018ba68", "0x8018ba38", "0x8018b8c8", "0x8018b758", "0x8018bab8", "0x8018b688", "0x8018b648", "0x8018b4d8", "0x8018b368", "0x8018b6f8", "0x8018b2c8", "0x8018b2a0", "0x8018b130", "0x8018afc0", "0x8018b308", "0x8018af38", "0x8018af20", "0x8018adb0", "0x8018ac40", "0x8018af60", "0x8018aa70", "0x8018a9b0", "0x8018a840", "0x8018a6d0", "0x8018abe0", "0x8018a6a0", "0x8018c770", "0x80188f28", "0x801877b0"],
+  "file": "whip_wolf_L-fire_daa66d13_r4_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 6955]],
+  "freeListRaw": [["0x80182000", 2805]],
+  "menuState": "0x8018c770",
+  "moment": "Fight prompt of round 4",
+  "name": "whip_wolf_L-fire_daa66d13_r4_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire",
+  "previousRoundTiming": {
+    "drawIdxEnd": 1,
+    "drawIdxStart": 1,
+    "frames": 272,
+    "lag": 0,
+    "lagAt": "-",
+    "ticks": 272
+  },
+  "round": 4,
+  "rover": "0x80182000",
+  "seed": "0xdaa66d13"
+}

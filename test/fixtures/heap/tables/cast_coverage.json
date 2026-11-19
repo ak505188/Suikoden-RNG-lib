@@ -786,5 +786,15 @@
    "BlackShadow": 2,
    "Hell": 2
   }
+ },
+ "whip_wolf": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "whip_wolf/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

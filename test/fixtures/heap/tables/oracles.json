@@ -2540,5 +2540,48 @@
       "free": 229,
       "menu": 2115
     }
+  },
+  {
+    "name": "whip_wolf",
+    "label": "Whip Wolf group",
+    "dir": "oracle_whip_wolf_slow",
+    "enemies": [
+      "HELL_HOUND_1",
+      "HELL_HOUND_1",
+      "HELL_HOUND_1",
+      "WHIP_WOLF"
+    ],
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 96
+    }
+  },
+  {
+    "name": "whip_wolf",
+    "label": "Whip Wolf group, fast party",
+    "dir": "oracle_whip_wolf_fast",
+    "enemies": [
+      "HELL_HOUND_1",
+      "HELL_HOUND_1",
+      "HELL_HOUND_1",
+      "WHIP_WOLF"
+    ],
+    "fast": true,
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 94
+    }
   }
 ]

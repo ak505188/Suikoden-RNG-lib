@@ -83,7 +83,9 @@ function playUnite(key, count, homes = /** @type {number[]} */ ([])) {
 
 describe('the character Unites replay their recorded schedules', () => {
   for (const [key, schedule] of Object.entries(UNITE_SCHEDULES)) {
-    const def = UNITES[/** @type {keyof typeof UNITES} */ (key)];
+    const def = /** @type {import('../../lib/Game/Unites.js').Unite} */ (
+      UNITES[/** @type {keyof typeof UNITES} */ (key)]
+    );
     if (DYNAMIC.has(key)) continue;
     const counts = /** @type {(1 | 2 | 3 | 4 | 5 | 6)[]} */ (
       schedule.independent ? [1, 2, 3, 4, 5, 6] : [1]
@@ -97,11 +99,14 @@ describe('the character Unites replay their recorded schedules', () => {
         const expected = def.target === 'AOE' ? count : 1;
         assert.equal(damage.length, expected, 'enemies hit');
         // (a Unite that fires on its initiator's impact: the frame follows who won the turn roll)
+        const { trigger } = def;
         const frames =
-          def.trigger.on === 'initiatorImpact'
+          trigger.on === 'initiatorImpact'
             ? schedule.participants.map((p) => (p.impact ?? 0) + 1)
-            : def.name.startsWith('Flash')
-              ? schedule.participants.map((p) => (p.impact ?? 0) + 17)
+            : trigger.on === 'timer' && trigger.afterInitiatorImpact !== undefined
+              ? schedule.participants.map(
+                  (p) => (p.impact ?? 0) + (trigger.afterInitiatorImpact ?? 0),
+                )
               : [schedule.damage[0][0]];
         for (const event of damage)
           assert.ok(frames.includes(event.tick - S), `frame ${event.tick - S} in ${frames}`);

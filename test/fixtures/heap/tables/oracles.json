@@ -1820,5 +1820,42 @@
       "free": 0,
       "menu": 58
     }
+  },
+  {
+    "name": "red_slime",
+    "label": "a Red Slime",
+    "dir": "oracle_red_slime_slow",
+    "enemies": [
+      "RED_SLIME"
+    ],
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 57
+    }
+  },
+  {
+    "name": "red_slime",
+    "label": "a Red Slime, fast party",
+    "dir": "oracle_red_slime_fast",
+    "enemies": [
+      "RED_SLIME"
+    ],
+    "fast": true,
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 56
+    }
   }
 ]

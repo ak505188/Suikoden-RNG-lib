@@ -570,5 +570,15 @@
   "casts": 45,
   "unknown": 0,
   "bySpell": {}
+ },
+ "red_slime": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "red_slime/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

@@ -2798,5 +2798,42 @@
       "free": 0,
       "menu": 508
     }
+  },
+  {
+    "name": "kerberos",
+    "label": "Kerberos",
+    "dir": "oracle_kerberos_slow",
+    "enemies": [
+      "KERBEROS"
+    ],
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 55,
+      "menu": 21
+    }
+  },
+  {
+    "name": "kerberos",
+    "label": "Kerberos, fast party",
+    "dir": "oracle_kerberos_fast",
+    "enemies": [
+      "KERBEROS"
+    ],
+    "fast": true,
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 55,
+      "menu": 21
+    }
   }
 ]

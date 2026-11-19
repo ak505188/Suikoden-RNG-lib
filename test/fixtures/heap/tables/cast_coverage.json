@@ -854,5 +854,21 @@
   "casts": 45,
   "unknown": 0,
   "bySpell": {}
+ },
+ "kerberos": {
+  "casts": 45,
+  "unknown": 18,
+  "bySpell": {
+   "BlackShadow": 9,
+   "Hell": 9
+  }
+ },
+ "kerberos/fast": {
+  "casts": 45,
+  "unknown": 18,
+  "bySpell": {
+   "BlackShadow": 9,
+   "Hell": 9
+  }
  }
 }

@@ -1,0 +1,28 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x80188bb8", "0x80187440"],
+  "build": "v10",
+  "drawIdx": 0,
+  "fight": "kerberos, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018c240", "0x8018c1d0", "0x8018c060", "0x8018bef0", "0x8018c318", "0x8018be68", "0x8018be50", "0x8018bce0", "0x8018bb70", "0x8018be90", "0x8018bab8", "0x8018ba88", "0x8018b918", "0x8018b7a8", "0x8018bb10", "0x8018b6f8", "0x8018b6c8", "0x8018b558", "0x8018b3e8", "0x8018b748", "0x8018b318", "0x8018b2d8", "0x8018b168", "0x8018aff8", "0x8018b388", "0x8018af58", "0x8018af30", "0x8018adc0", "0x8018ac50", "0x8018af98", "0x8018abc8", "0x8018abb0", "0x8018aa40", "0x8018a8d0", "0x8018abf0", "0x8018a700", "0x8018a640", "0x8018a4d0", "0x8018a360", "0x8018a870", "0x8018a330", "0x8018c378", "0x80188bb8", "0x80187440"],
+  "file": "kerberos_L-fire_3c6ef362_r4_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 6828], ["0x8018f650", 673]],
+  "freeListRaw": [["0x8018f650", 673], ["0x80182000", 2695]],
+  "menuState": "0x8018c378",
+  "moment": "Fight prompt of round 4",
+  "name": "kerberos_L-fire_3c6ef362_r4_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire",
+  "previousRoundTiming": {
+    "drawIdxEnd": 0,
+    "drawIdxStart": 1,
+    "frames": 145,
+    "lag": 0,
+    "lagAt": "-",
+    "ticks": 145
+  },
+  "round": 4,
+  "rover": "0x8018f650",
+  "seed": "0x3c6ef362"
+}

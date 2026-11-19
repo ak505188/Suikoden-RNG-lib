@@ -4,9 +4,8 @@ import Battle from '../../lib/Game/Battle/Battle.js';
 import { ACTION_TYPES } from '../../lib/Game/Battle/Actions.js';
 import { ENEMY_KEYS } from '../../lib/Game/Keys.js';
 import { RUNES } from '../../lib/Game/Magic/Runes.js';
-import VfxHeap from '../../lib/Game/Heap/VfxHeap.js';
 import RNG from '../../lib/rng.js';
-import { loadHeapDump } from './heapAfterMoves.js';
+import { slowHeap } from './heapFixtures.js';
 import Rounds from '../fixtures/enemies/crystal_core_lv60_hp5000_rounds.json' with { type: 'json' };
 
 // Whole battles from round 1 (party L-fire-slow, the heap built from the round-1 prompt): ten scenarios luc1-5 and vf1-5, Crystal Core at
@@ -47,7 +46,7 @@ export const CASTS =
 /**
  * @param {string} scenario
  * @param {string} seed
- * @param {{ delay?: number, spell?: string, after?: (round: number, heap: VfxHeap) => void, calls?: { n: number }, menuFrames?: number }} [options]
+ * @param {{ delay?: number, spell?: string, after?: (round: number, heap: import('../../lib/Game/Heap/VfxHeap.js').default) => void, calls?: { n: number }, menuFrames?: number }} [options]
  *   `delay`: the menu time before the cast round's confirm; `spell`: cast it in the cast round; `after`: called after each round
  */
 export function play(scenario, seed, { delay = 0, spell, after, calls, menuFrames } = {}) {
@@ -57,12 +56,7 @@ export function play(scenario, seed, { delay = 0, spell, after, calls, menuFrame
   characters[0].stats.SPD = 1;
   characters[3].stats.SPD = 1;
   const rng = new RNG(0);
-  const heap = new VfxHeap(loadHeapDump('crystal_core_L-fire-slow_r1_prompt'), {
-    route: 'Free Will',
-    party: 'L-fire-slow',
-    index: 0,
-    menuFrames,
-  });
+  const heap = slowHeap({ index: 0, menuFrames });
   if (calls) {
     for (const method of /** @type {const} */ (['castSpell', 'castFlamingArrow'])) {
       const original = /** @type {(...a: any[]) => any} */ (heap[method]).bind(heap);

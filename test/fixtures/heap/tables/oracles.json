@@ -1783,5 +1783,42 @@
       "free": 0,
       "menu": 722
     }
+  },
+  {
+    "name": "elite_soldier_1",
+    "label": "an Elite Soldier (Lv52)",
+    "dir": "oracle_elite_soldier_1_slow",
+    "enemies": [
+      "ELITE_SOLDIER_1"
+    ],
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 57
+    }
+  },
+  {
+    "name": "elite_soldier_1",
+    "label": "an Elite Soldier (Lv52), fast party",
+    "dir": "oracle_elite_soldier_1_fast",
+    "enemies": [
+      "ELITE_SOLDIER_1"
+    ],
+    "fast": true,
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 58
+    }
   }
 ]

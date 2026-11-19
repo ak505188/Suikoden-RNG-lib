@@ -560,5 +560,15 @@
   "casts": 45,
   "unknown": 0,
   "bySpell": {}
+ },
+ "elite_soldier_1": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "elite_soldier_1/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

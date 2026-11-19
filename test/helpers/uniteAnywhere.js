@@ -23,6 +23,7 @@ export const SCENE_ENEMIES = {
   wyvern: ['WYVERN'],
   rb3: ['ROCK_BUSTER', 'ROCK_BUSTER', 'ROCK_BUSTER'],
   six: Array(6).fill('HOLLY_BOY_2'),
+  banshee: ['BANSHEE'],
 };
 /** Who casts what in the casts' round, by member key: [member key, rune id, level slot]; the Talisman's party has no Luc @type {Record<string, Record<string, [string, number, number][]>>} */
 export const CASTS = {
@@ -59,7 +60,7 @@ export const CASTS = {
   },
 };
 
-/** @typedef {{ scene: string, tag: string, partyTag: string, variant?: string, uniteRound?: number, seed?: string, hp1?: string[], enemyHp?: number[], attack?: string }} UniteScene `enemyHp`: each enemy's HP (the maximum stays 30000), `attack`: the member key who Attacks the first enemy in the Unite's round (ASK 125 item 5b: the target dies first); `hp1`: the members whose HP is 1 at round 1 (ASK 125 item 5); a Unite with a member down falls back to Defend, as in the game */
+/** @typedef {{ scene: string, tag: string, partyTag: string, variant?: string, uniteRound?: number, seed?: string, hp1?: string[], enemyHp?: number[], native?: boolean, attack?: string, command?: { key: string, runeId: number, slot: number } }} UniteScene `command`: a Command Rune cast in round 1 instead of the Unite (ASK 130: Valeria's Falcon Rune), `enemyHp`: each enemy's HP (the maximum stays 30000, the monsters' own when `native`), `attack`: the member key who Attacks the first enemy in the Unite's round (ASK 125 item 5b: the target dies first); `hp1`: the members whose HP is 1 at round 1 (ASK 125 item 5); a Unite with a member down falls back to Defend, as in the game */
 
 /** @param {UniteScene} s @param {number} r */
 export const uniteStem = (s, r) =>
@@ -103,9 +104,10 @@ export function playUniteAnywhere(s, { spell, rounds } = {}) {
     freeWillGate: 10,
     heap,
   });
+  // (the monsters' own HP and maximum when `native`, the recorded ones of ASK 130 part 3; `enemyHp` then forces single values)
   battle.enemies.combatants.forEach((e, i) => {
-    e.stats = { ...e.stats, HP: 30000 };
-    e.HP = s.enemyHp?.[i] ?? 30000;
+    if (!s.native) e.stats = { ...e.stats, HP: 30000 };
+    e.HP = s.enemyHp?.[i] ?? (s.native ? e.stats.HP : 30000);
   });
   const out = { calls: -1, pred: /** @type {any} */ (null) };
   let on = false;
@@ -132,7 +134,7 @@ export function playUniteAnywhere(s, { spell, rounds } = {}) {
   const uniteIndex =
     s.tag === 'DeadPart' ? 9 : s.tag.startsWith('Target') ? 0 : Number(s.tag.slice(1, 3));
   const uniteKey = Object.values(UNITE_KEYS)[uniteIndex];
-  const def = UNITES[uniteKey];
+  const def = s.command ? { participants: /** @type {string[]} */ ([]) } : UNITES[uniteKey];
   const idx = (/** @type {string} */ key) =>
     battle.party.combatants.findIndex((c) => c.key === key);
   const n = battle.party.combatants.length;
@@ -146,6 +148,11 @@ export function playUniteAnywhere(s, { spell, rounds } = {}) {
       if (k === 1 && s.hp1?.includes(c.key)) c.HP = 1;
     });
     const actions = /** @type {any[]} */ (Array(n).fill(defend));
+    if (k === 1 && s.command) {
+      const c = battle.party.combatants[idx(s.command.key)];
+      c.setRune(/** @type {any} */ (Object.values(RUNES).find((r) => r.id === s.command?.runeId)));
+      actions[idx(s.command.key)] = rune(s.command.slot, 0);
+    }
     if (k === uniteRound && s.attack)
       actions[idx(s.attack)] = { type: ACTION_TYPES.ATTACK, target: 0 };
     // (a participant who died in an earlier round: the menu would not offer the Unite; the recording chose it, and it fell back to Defend)

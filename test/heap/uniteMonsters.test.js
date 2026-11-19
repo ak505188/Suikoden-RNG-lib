@@ -33,6 +33,12 @@ const MENU_WRONG = {
   'wyvern/U13Fatal': 69,
   'wyvern/U27BeatEmUp': 59,
   'rb3/U01Fisherman': 479,
+  'rb3/U01Fisherman_native': 479,
+  'rb3/U01Fisherman_kill1': 250,
+  'rb3/U02WildArrowSylvina_native': 375,
+  'rb3/U02WildArrowSylvina_kill1': 39,
+  'rb3/U13Fatal_native': 42,
+  'rb3/U13Fatal_kill1': 42,
   'rb3/U02WildArrowSylvina': 375,
   'rb3/U13Fatal': 42,
   'rb3/U27BeatEmUp': 20,
@@ -56,7 +62,10 @@ function describeScene(s, liveSuffix, name, checkRound = true) {
         );
       assert.equal(report.layoutDiffers, 0);
       assert.equal(report.byKind.free.wrong, 0);
-      assert.equal(report.byKind.menu.wrong, MENU_WRONG[`${s.scene}/${s.tag}`] ?? 0);
+      assert.equal(
+        report.byKind.menu.wrong,
+        MENU_WRONG[`${s.scene}/${s.tag}${s.native ? s.variant : ''}`] ?? 0,
+      );
       assert.equal(heap.tainted.size, 0);
     });
     /** @type {ReturnType<typeof liveWords>} */
@@ -83,7 +92,10 @@ function describeScene(s, liveSuffix, name, checkRound = true) {
         const wrong = words.filter(
           (/** @type {number} */ w, /** @type {number} */ i) => !flags[i] && w !== want[i],
         );
-        assert.equal(wrong.length, CAST_WRONG[`${s.scene}/${s.tag}/${spell}`] ?? 0);
+        assert.equal(
+          wrong.length,
+          CAST_WRONG[`${s.scene}/${s.tag}${s.native ? s.variant : ''}/${spell}`] ?? 0,
+        );
         // (Explosion's words are under the Unite's blocks: unknown, and its RNG count follows them)
         if (!wrong.length && flags.every((/** @type {boolean} */ f) => !f))
           assert.equal(calls, live[spell][seed].calls);
@@ -94,6 +106,34 @@ function describeScene(s, liveSuffix, name, checkRound = true) {
 for (const scene of ['claydoll', 'wyvern', 'rb3', 'six'])
   for (const [tag, partyTag] of TAGS)
     describeScene({ scene, tag, partyTag }, '', `${tag} on ${scene}`);
+
+// ASK 130 part 3: the monsters' own HP (three Rock Busters of 600, six Holly Boys of 80), the Unites' hits kill (the six) or, with the first Rock Buster at HP 1, one of three ("kill1")
+const NATIVE = /** @type {[string, string, string, string][]} */ ([
+  ...['_native', '_kill1'].flatMap((v) =>
+    TAGS.filter(([tag]) =>
+      ['U00Talisman', 'U01Fisherman', 'U02WildArrowSylvina', 'U13Fatal'].includes(tag),
+    ).map(
+      ([tag, partyTag]) =>
+        /** @type {[string, string, string, string]} */ (['rb3', tag, partyTag, v]),
+    ),
+  ),
+  ['six', 'U00Talisman', 'U-00-slow', '_native'],
+  ['six', 'U01Fisherman', 'UX-01-slow', '_native'],
+  ['six', 'U13Fatal', 'UX-13-slow', '_native'],
+]);
+for (const [scene, tag, partyTag, variant] of NATIVE)
+  describeScene(
+    {
+      scene,
+      tag,
+      partyTag,
+      variant,
+      native: true,
+      ...(variant === '_kill1' ? { enemyHp: [1, 600, 600] } : {}),
+    },
+    '',
+    `${tag} on ${scene} with the monsters' own HP${variant === '_kill1' ? ', the first at 1' : ''}`,
+  );
 
 for (const [tag, partyTag] of TAGS.slice(0, 2))
   for (const round of [1, 2, 3])

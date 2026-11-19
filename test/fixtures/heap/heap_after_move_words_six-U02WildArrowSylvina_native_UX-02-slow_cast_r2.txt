@@ -1,0 +1,3 @@
+oracle act casts: six tag U02WildArrowSylvina_native party UX-02-slow, action round 1 (WildArrowSylvina), cast = round 2 (RNG seed + round), enemy force 1
+seed 9e3779b1 PREP ERROR ...cts/Suikoden-Bizhawk-HUD/scripts/EnemyOracleActCasts.lua:228: ...cts/Suikoden-Bizhawk-HUD/scripts/EnemyOracleActCasts.lua:210: round did not complete: nil
+done

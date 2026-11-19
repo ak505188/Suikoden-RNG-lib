@@ -69,8 +69,10 @@ describe('ItemEvents (ASK 106)', () => {
       [0, 1],
       [4, 1],
     ]);
+    // (the Dragon seal incense needs the party: every member gets a Medicine's effect; ASK 130's table has Kasumi, 40-byte arrays)
     assert.equal(itemEvents('DRAGON_SEAL_INCENSE', 'FLIK'), undefined);
-    assert.equal(itemEvents('MEDICINE', 'KASUMI'), undefined);
+    assert.equal(itemEvents('MEDICINE', 'KASUMI')?.events[2], 40);
+    assert.equal(itemEvents('MEDICINE', 'NOBODY'), undefined);
   });
 
   it('a Medicine used at a tick is queued at it and leaves the free blocks as they were', () => {

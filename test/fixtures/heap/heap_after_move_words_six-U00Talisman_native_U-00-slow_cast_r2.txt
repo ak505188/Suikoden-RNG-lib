@@ -1,0 +1,2 @@
+oracle act casts: six tag U00Talisman_native party U-00-slow, action round 1 (Talisman), cast = round 2 (RNG seed + round), enemy force 1
+done

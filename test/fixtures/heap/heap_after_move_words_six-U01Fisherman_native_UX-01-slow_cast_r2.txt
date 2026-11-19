@@ -1,0 +1,2 @@
+oracle act casts: six tag U01Fisherman_native party UX-01-slow, action round 1 (Fisherman), cast = round 2 (RNG seed + round), enemy force 1
+done

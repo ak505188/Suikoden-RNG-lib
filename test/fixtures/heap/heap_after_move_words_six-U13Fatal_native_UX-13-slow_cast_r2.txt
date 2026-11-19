@@ -1,0 +1,2 @@
+oracle act casts: six tag U13Fatal_native party UX-13-slow, action round 1 (Fatal), cast = round 2 (RNG seed + round), enemy force 1
+done

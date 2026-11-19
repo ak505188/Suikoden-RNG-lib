@@ -545,5 +545,15 @@
   "bySpell": {
    "Explosion": 6
   }
+ },
+ "whip_master": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "whip_master/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

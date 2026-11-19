@@ -74,13 +74,17 @@ function relabel(name, data) {
  * The packages that mix several monster kinds in one group (ASK 49: three Kobolds and a Kobold Mage): the kind to split out and whether the events no slot owns (the Special's own effect objects) are its.
  * The split keeps the events of the kind's slots (the enemies' slots in ascending order are the package's `enemy_keys` in order), renumbers the frees, and drops the types in which the kind did nothing; the other
  * kinds' moves are in their own packages (the Kobold's Attack: kobold_sword).
- * @type {Record<string, { kind: string, unowned: boolean }>}
  */
-const SPLIT = { kobold_mage: { kind: 'KOBOLD_MAGE', unowned: true } };
+/** @type {Record<string, { kind: string, unowned: boolean, name?: string }>} */
+const SPLIT = {
+  kobold_mage: { kind: 'KOBOLD_MAGE', unowned: true },
+  // (the Whip Master's only move in 36 rounds, the lib's AI chooses its Command every round: the three Hell Hounds' attacks, whose effect blocks no slot owns)
+  whip_master: { kind: 'WHIP_MASTER', unowned: true, name: 'Command' },
+};
 
 /**
  * The extractor's types reduced to one kind's own events.
- * @param {any[]} types @param {any[]} rounds @param {string[]} keys @param {{ kind: string, unowned: boolean }} split
+ * @param {any[]} types @param {any[]} rounds @param {string[]} keys @param {{ kind: string, unowned: boolean, name?: string }} split
  */
 function splitKind(types, rounds, keys, split) {
   const slotSets = rounds.map((/** @type {{ slots: number[] }} */ r) =>
@@ -119,7 +123,7 @@ function splitKind(types, rounds, keys, split) {
           late_frees: [],
         }))
         .filter((/** @type {{ events: unknown[] }} */ v) => v.events.length > 0);
-      return { ...t, variants, signature: [] };
+      return { ...t, name: split.name ?? t.name, variants, signature: [] };
     })
     .filter((/** @type {{ variants: unknown[] }} */ t) => t.variants.length > 0);
 }

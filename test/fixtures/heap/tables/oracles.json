@@ -1719,5 +1719,48 @@
       "free": 0,
       "menu": 1382
     }
+  },
+  {
+    "name": "whip_master",
+    "label": "three Hell Hounds and a Whip Master",
+    "dir": "oracle_whip_master_slow",
+    "enemies": [
+      "HELL_HOUND_2",
+      "HELL_HOUND_2",
+      "HELL_HOUND_2",
+      "WHIP_MASTER"
+    ],
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 81
+    }
+  },
+  {
+    "name": "whip_master",
+    "label": "three Hell Hounds and a Whip Master, fast party",
+    "dir": "oracle_whip_master_fast",
+    "enemies": [
+      "HELL_HOUND_2",
+      "HELL_HOUND_2",
+      "HELL_HOUND_2",
+      "WHIP_MASTER"
+    ],
+    "fast": true,
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 81
+    }
   }
 ]

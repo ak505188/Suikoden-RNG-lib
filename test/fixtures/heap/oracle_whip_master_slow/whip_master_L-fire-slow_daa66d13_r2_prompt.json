@@ -1,0 +1,28 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x80189b28", "0x801883b0"],
+  "build": "v10",
+  "drawIdx": 1,
+  "fight": "whip_master, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018d238", "0x8018d1c8", "0x8018d058", "0x8018cee8", "0x8018d310", "0x8018ce08", "0x8018cdc0", "0x8018cc50", "0x8018cae0", "0x8018ce88", "0x8018ca28", "0x8018c9f8", "0x8018c888", "0x8018c718", "0x8018ca80", "0x8018c668", "0x8018c638", "0x8018c4c8", "0x8018c358", "0x8018c6b8", "0x8018c288", "0x8018c248", "0x8018c0d8", "0x8018bf68", "0x8018c2f8", "0x8018bec8", "0x8018bea0", "0x8018bd30", "0x8018bbc0", "0x8018bf08", "0x8018bb38", "0x8018bb20", "0x8018b9b0", "0x8018b840", "0x8018bb60", "0x8018b670", "0x8018b5b0", "0x8018b440", "0x8018b2d0", "0x8018b7e0", "0x8018b2a0", "0x8018d370", "0x80189b28", "0x801883b0"],
+  "file": "whip_master_L-fire-slow_daa66d13_r2_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7339]],
+  "freeListRaw": [["0x80182000", 3189]],
+  "menuState": "0x8018d370",
+  "moment": "Fight prompt of round 2",
+  "name": "whip_master_L-fire-slow_daa66d13_r2_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire-slow",
+  "previousRoundTiming": {
+    "drawIdxEnd": 1,
+    "drawIdxStart": 1,
+    "frames": 272,
+    "lag": 0,
+    "lagAt": "-",
+    "ticks": 272
+  },
+  "round": 2,
+  "rover": "0x80182000",
+  "seed": "0xdaa66d13"
+}

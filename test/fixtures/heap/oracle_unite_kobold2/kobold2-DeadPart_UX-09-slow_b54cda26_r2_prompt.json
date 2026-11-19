@@ -1,0 +1,32 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x8018a8c0", "0x80189148"],
+  "build": "v10",
+  "drawIdx": 0,
+  "enemyHp": "120,120",
+  "fight": "kobold2, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018df78", "0x8018df08", "0x8018dd98", "0x8018dc28", "0x8018e050", "0x8018db80", "0x8018db58", "0x8018d9e8", "0x8018d878", "0x8018dbc8", "0x8018d7c0", "0x8018d790", "0x8018d620", "0x8018d4b0", "0x8018d818", "0x8018d400", "0x8018d3d0", "0x8018d260", "0x8018d0f0", "0x8018d450", "0x8018d020", "0x8018cfe0", "0x8018ce70", "0x8018cd00", "0x8018d090", "0x8018cc60", "0x8018cc38", "0x8018cac8", "0x8018c958", "0x8018cca0", "0x8018c8d0", "0x8018c8b8", "0x8018c748", "0x8018c5d8", "0x8018c8f8", "0x8018c408", "0x8018c348", "0x8018c1d8", "0x8018c068", "0x8018c578", "0x8018c038", "0x8018e0b0", "0x8018a8c0", "0x80189148"],
+  "file": "kobold2-DeadPart_UX-09-slow_b54cda26_r2_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7763]],
+  "freeListRaw": [["0x80182000", 3624]],
+  "menuState": "0x8018e0b0",
+  "moment": "Fight prompt of round 2",
+  "name": "kobold2-DeadPart_UX-09-slow_b54cda26_r2_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "UX-09-slow",
+  "partyHp": "0,595,270,1,1",
+  "partyOrder": "1:1:r0:mp8,6,5,2 2:8:r1:mp8,6,5,2 3:26:r2:mp9,8,6,5 4:0:r0:mp8,6,5,2 5:36:r0:mp8,6,5,2",
+  "previousRoundTiming": {
+    "drawIdxEnd": 0,
+    "drawIdxStart": 0,
+    "frames": 192,
+    "lag": 0,
+    "lagAt": "-",
+    "ticks": 192
+  },
+  "round": 2,
+  "rover": "0x80182000",
+  "seed": "0xb54cda26",
+  "tag": "DeadPart"
+}

@@ -1,0 +1,2 @@
+oracle act casts: kobold2 tag TargetAlive party U-00-npfast, action round 1 (control Defend), cast = round 2 (RNG seed + round), enemy force 1
+done

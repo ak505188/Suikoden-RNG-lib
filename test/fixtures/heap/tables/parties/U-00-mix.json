@@ -1,0 +1,113 @@
+[
+ {
+  "HP": 599,
+  "key": "MCDOHL",
+  "rune": {
+   "id": 0
+  },
+  "MP": [
+   8,
+   6,
+   5,
+   2
+  ],
+  "EXP": 505,
+  "LVL": 53,
+  "id": 8,
+  "stats": {
+   "LUK": 149,
+   "DEF": 135,
+   "HP": 599,
+   "MGC": 154,
+   "SPD": 163,
+   "PWR": 143,
+   "SKL": 169
+  },
+  "weapon": {
+   "lvl": 8,
+   "runePiece": {
+    "amount": 0,
+    "element": "NONE"
+   }
+  },
+  "inventory": [],
+  "status": {
+   "balloon": 0,
+   "poison": false
+  }
+ },
+ {
+  "HP": 599,
+  "key": "PAHN",
+  "rune": {
+   "id": 0
+  },
+  "MP": [
+   8,
+   6,
+   5,
+   2
+  ],
+  "EXP": 505,
+  "LVL": 53,
+  "id": 6,
+  "stats": {
+   "LUK": 149,
+   "DEF": 135,
+   "HP": 599,
+   "MGC": 154,
+   "SPD": 1,
+   "PWR": 143,
+   "SKL": 169
+  },
+  "weapon": {
+   "lvl": 8,
+   "runePiece": {
+    "amount": 0,
+    "element": "NONE"
+   }
+  },
+  "inventory": [],
+  "status": {
+   "balloon": 0,
+   "poison": false
+  }
+ },
+ {
+  "HP": 599,
+  "key": "GREMIO",
+  "rune": {
+   "id": 0
+  },
+  "MP": [
+   8,
+   6,
+   5,
+   2
+  ],
+  "EXP": 505,
+  "LVL": 53,
+  "id": 2,
+  "stats": {
+   "LUK": 149,
+   "DEF": 135,
+   "HP": 599,
+   "MGC": 154,
+   "SPD": 163,
+   "PWR": 143,
+   "SKL": 169
+  },
+  "weapon": {
+   "lvl": 8,
+   "runePiece": {
+    "amount": 0,
+    "element": "NONE"
+   }
+  },
+  "inventory": [],
+  "status": {
+   "balloon": 0,
+   "poison": false
+  }
+ }
+]

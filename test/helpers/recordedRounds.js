@@ -237,8 +237,9 @@ function playRound(battle, rng, idxOf, partyLen, round) {
  * Every round of every seed of one fixture run, each played on its own battle (the RNG is
  * rewritten at every confirm, so a seed's rounds continue in one battle).
  * @param {any} run one fixture run, as the converted JSON reads it (see RecordedRun)
+ * @param {{ ownResolves?: boolean }} [options] - `ownResolves`: the Larvae's attack resolves are the battle's own (Battle.idleResolve, the sprite's idle cycle), not the fixture's recorded `attackResolves`
  */
-export function playRecordedRun(run) {
+export function playRecordedRun(run, { ownResolves = false } = {}) {
   return run.seeds.map(({ seed, rounds }) => {
     const party = PlayerParty.fromCharacterJSON(
       structuredClone(/** @type {any} */ (run.characters)),
@@ -269,10 +270,12 @@ export function playRecordedRun(run) {
       },
       // round-clock frames -> sim ticks: a roll on frame F is the sim tick F - CLOCK - 1 (the HP change is
       // the hit frame itself)
-      attackResolve: (enemy) => {
-        const i = attackResolves.findIndex(([actor]) => actor === idxOf.get(enemy.label));
-        return i < 0 ? undefined : attackResolves.splice(i, 1)[0][2] - CLOCK;
-      },
+      ...(!ownResolves && {
+        attackResolve: (/** @type {import('../../lib/Game/Battle/Enemy.js').default} */ enemy) => {
+          const i = attackResolves.findIndex(([actor]) => actor === idxOf.get(enemy.label));
+          return i < 0 ? undefined : attackResolves.splice(i, 1)[0][2] - CLOCK;
+        },
+      }),
       flamingArrowWords: () => flamingArrowWords,
       castBurst: () => (castBurst === undefined ? undefined : castBurst - CLOCK),
       timingEvents: () => {
@@ -301,11 +304,12 @@ export function playRecordedRun(run) {
  * records.
  * @param {any} data the converted fixture JSON (see RecordedRun)
  * @param {string} title
+ * @param {{ ownResolves?: boolean }} [options] - see playRecordedRun
  */
-export function describeFixture(data, title) {
+export function describeFixture(data, title, options = {}) {
   describe(title, () => {
     for (const run of data.runs) {
-      for (const { seed, rounds } of playRecordedRun(run)) {
+      for (const { seed, rounds } of playRecordedRun(run, options)) {
         for (const r of rounds) {
           it(`${run.party}${run.scenario ? ` ${run.scenario}` : ''} seed ${seed} round ${r.round}`, () => {
             assert.deepStrictEqual(

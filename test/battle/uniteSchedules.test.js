@@ -92,7 +92,8 @@ describe('the character Unites replay their recorded schedules', () => {
       it(`${def.name} (${key}) against ${count} enem${count === 1 ? 'y' : 'ies'}: the damage events are on the recorded frame`, () => {
         const { unite, damage } = playUnite(key, count);
         assert.ok(unite, 'the Unite ran');
-        const S = unite.tick + 1;
+        // (S, the tick the gather runs: the Unites whose effect loads first, the Beauty Unites, the Warrior and the Couple, start the choreography `delay` ticks after the tick after the Unite starts)
+        const S = unite.tick + 1 + schedule.delay;
         const expected = def.target === 'AOE' ? count : 1;
         assert.equal(damage.length, expected, 'enemies hit');
         // (a Unite that fires on its initiator's impact: the frame follows who won the turn roll)
@@ -127,7 +128,7 @@ describe('the Unites that follow the enemies (ASK 108)', () => {
   ) => {
     const { unite, damage } = playUnite(key, count, homes);
     assert.ok(unite);
-    return damage.map((e) => e.tick - (unite.tick + 1));
+    return damage.map((e) => e.tick - (unite.tick + 1 + UNITE_SCHEDULES[key].delay));
   };
 
   it('the Trickster hits each enemy as the sweep passes it: 163 + floor(-x / 8)', () => {
@@ -168,7 +169,10 @@ describe('the Unites that follow the enemies (ASK 108)', () => {
       it(`${key} against ${count}: the particles' rolls, each enemy's Sleep roll, then 3 damage rolls per enemy on frame 318`, () => {
         const { unite, damage, log } = playUnite(key, count);
         assert.ok(unite);
-        assert.deepStrictEqual([...new Set(damage.map((e) => e.tick - (unite.tick + 1)))], [318]);
+        assert.deepStrictEqual(
+          [...new Set(damage.map((e) => e.tick - (unite.tick + 1 + UNITE_SCHEDULES[key].delay)))],
+          [318],
+        );
         assert.equal(damage.length, count);
         // (the particles roll 150 times at S; those whose first roll is 30 or 31 (mod 32) skip the first burst of the 90 re-randomisations, 3 rolls each)
         const rng = new RNG(0x1234).jump(unite.rng);

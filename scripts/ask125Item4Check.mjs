@@ -10,7 +10,8 @@ import { ENEMY_KEYS, UNITE_KEYS } from '../lib/Game/Keys.js';
 import { UNITES } from '../lib/Game/Unites.js';
 import { RUNES } from '../lib/Game/Magic/Runes.js';
 import { defend, rune } from '../test/helpers/heapScenarios.js';
-const HUD = '/home/alex/Projects/Suikoden-Bizhawk-HUD/enemy_profiles/';
+import { HUD } from './hud.js';
+const PROFILES = `${HUD}/enemy_profiles/`;
 const RECORDED = {
   npfast: {
     Defend: 566,
@@ -32,10 +33,10 @@ const RECORDED = {
 const def = UNITES[UNITE_KEYS.BEAUTY_CLEO ?? Object.values(UNITE_KEYS)[9]];
 for (const party of ['npfast', 'npslow']) {
   const partyTag = `UX-09-${party}`;
-  const json = JSON.parse(fs.readFileSync(`${HUD}parties/${partyTag}.json`, 'utf8'));
+  const json = JSON.parse(fs.readFileSync(`${PROFILES}parties/${partyTag}.json`, 'utf8'));
   const sidecar = JSON.parse(
     fs.readFileSync(
-      `${HUD}vfx_effects/ask125/oracle_gen/kobold2-U09BeautyCleo_${party}_Defend_${partyTag}_9e3779b1_r1_prompt.json`,
+      `${PROFILES}vfx_effects/ask125/oracle_gen/kobold2-U09BeautyCleo_${party}_Defend_${partyTag}_9e3779b1_r1_prompt.json`,
       'utf8',
     ),
   );

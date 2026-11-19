@@ -4,9 +4,9 @@
 // pad bytes of system 2's G4 records (read from the busyend dump of test/fixtures/heap: the buffer's last 0x3d8 bytes).
 // usage: node scripts/generateSpecialLoaderWords.js [<vfx_effects dir>]   then: npx prettier --write lib/Game/Heap/SpecialLoaderWords.js
 import fs from 'node:fs';
+import { HUD } from './hud.js';
 
-const DIR =
-  process.argv[2] ?? '/home/alex/Projects/Suikoden-Bizhawk-HUD/enemy_profiles/vfx_effects';
+const DIR = process.argv[2] ?? `${HUD}/enemy_profiles/vfx_effects`;
 const LOADER = 0x8018b890;
 const stale = JSON.parse(fs.readFileSync(`${DIR}/sobj_stale_words_slow_v10.json`, 'utf8')).words;
 

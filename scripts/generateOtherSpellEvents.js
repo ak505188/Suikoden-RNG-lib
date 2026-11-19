@@ -4,9 +4,9 @@
 // 510 recordings: no event lost). The list is the same for every tag, target, seed and round of a spell.
 // usage: node scripts/generateOtherSpellEvents.js [<vfx_effects dir>]    then: npx prettier --write lib/Game/Heap/OtherSpellEvents.js
 import fs from 'node:fs';
+import { HUD } from './hud.js';
 
-const DIR =
-  process.argv[2] ?? '/home/alex/Projects/Suikoden-Bizhawk-HUD/enemy_profiles/vfx_effects';
+const DIR = process.argv[2] ?? `${HUD}/enemy_profiles/vfx_effects`;
 const lists = JSON.parse(fs.readFileSync(`${DIR}/party_action_event_lists_v2.json`, 'utf8'));
 const FIVE = ['Flaming Arrow', 'Explosion', 'Thor', 'Black Shadow', 'Hell'];
 // the library's spell names where the recordings' differ

@@ -3,9 +3,9 @@
 // number of trailing events that come after the round's menu rebuild (late frees), plus the first-allocation offsets of the rounds.
 // usage: node scripts/generateMoveEvents.js [<Suikoden-Bizhawk-HUD>/enemy_profiles/vfx_effects]   then: npx prettier --write lib/Game/Heap/GeneratedMoveEvents.js
 import fs from 'node:fs';
+import { HUD } from './hud.js';
 
-const DIR =
-  process.argv[2] ?? '/home/alex/Projects/Suikoden-Bizhawk-HUD/enemy_profiles/vfx_effects';
+const DIR = process.argv[2] ?? `${HUD}/enemy_profiles/vfx_effects`;
 
 /**
  * @typedef {[number, number, string]} AgentEvent [relative tick, +size | -(1-based allocation index), return address]

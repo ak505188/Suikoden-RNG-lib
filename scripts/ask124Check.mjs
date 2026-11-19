@@ -13,10 +13,9 @@ import { diffArena } from '../lib/Game/Heap/ArenaDiff.js';
 import { RUNES } from '../lib/Game/Magic/Runes.js';
 import { STATUS } from '../lib/Game/Constants.js';
 import { ACTION_TYPES } from '../lib/Game/Battle/Actions.js';
+import { HUD } from './hud.js';
 
-const DIR =
-  process.env.ASK_DIR ??
-  '/home/alex/Projects/Suikoden-Bizhawk-HUD/enemy_profiles/vfx_effects/ask124/oracle_gen/';
+const DIR = process.env.ASK_DIR ?? `${HUD}/enemy_profiles/vfx_effects/ask124/oracle_gen/`;
 const item = (itemKey, target) => ({ type: ACTION_TYPES.ITEM, itemKey, target });
 const BANSHEE = { monster: 'banshee', seed: '78dde6c4', arena: '9e3779b1' };
 // the party's members: 0 McDohl, 1 Viktor, 2 Flik, 3 Luc, 4 Tengaar, 5 Hellion (the Banshee silences 4 and 5 in round 1 at this seed)

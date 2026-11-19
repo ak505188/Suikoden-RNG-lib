@@ -4,15 +4,12 @@
 import fs from 'node:fs';
 import { GENERATED_MOVE_EVENTS } from '../lib/Game/Heap/GeneratedMoveEvents.js';
 import { deriveMoveTables } from '../lib/Game/Heap/GeneratedMoves.js';
+import { HUD } from './hud.js';
 
-const DIR =
-  process.argv[2] ?? '/home/alex/Projects/Suikoden-Bizhawk-HUD/enemy_profiles/vfx_effects';
-const ORACLE_GEN =
-  process.env.ORACLE_GEN ??
-  '/home/alex/Projects/Suikoden-Bizhawk-HUD/enemy_profiles/vfx_effects/oracle_gen';
+const DIR = process.argv[2] ?? `${HUD}/enemy_profiles/vfx_effects`;
+const ORACLE_GEN = process.env.ORACLE_GEN ?? `${HUD}/enemy_profiles/vfx_effects/oracle_gen`;
 
-/** The words the recorded oracles contradict (scripts/calibrateMoveWords.mjs): "ENEMY.move" -> [[allocation index, byte offset], ...] */
-/** @type {Record<string, [number, number][]>} */
+/** The words the recorded oracles contradict (scripts/calibrateMoveWords.mjs): "ENEMY.move" -> [[allocation index, byte offset], ...] @type {Record<string, [number, number][]>} */
 const DROPS = JSON.parse(
   fs.readFileSync(new URL('./data/moveWordDrops.json', import.meta.url), 'utf8'),
 );
@@ -27,6 +24,9 @@ const withoutDrops = (table, name) =>
         ]),
     )
     .filter(([, words]) => words.length > 0);
+
+/** The base of the console's cached RAM: an address of the arena with its top byte 0x80 */
+const KSEG0 = 0x80000000;
 
 /**
  * The addresses the allocations of a sample round had (the `a` lines of the agent's rounds file: frame, size, address, return address), by the order they were made in.
@@ -62,6 +62,8 @@ function pointersRelative(table, type) {
   const allocs = sampleAllocations(type);
   const own = type.allocs?.length ?? 0;
   if (!allocs) return table;
+  const into = (/** @type {number} */ address) =>
+    allocs.slice(0, own).findIndex((a) => address >= a.addr && address < a.addr + a.size);
   // (the sample round's first allocations are the move's: the table's own, same sizes and return addresses)
   const ok = (type.allocs ?? []).every(
     (a, i) => allocs[i]?.size === a.size && allocs[i]?.ra === a.ra,
@@ -72,11 +74,9 @@ function pointersRelative(table, type) {
     words.map(([offset, word, partial]) => {
       if (partial)
         return /** @type {[number, number, number?, number?]} */ ([offset, word, partial]);
-      const into = (/** @type {number} */ address) =>
-        allocs.slice(0, own).findIndex((a) => address >= a.addr && address < a.addr + a.size);
-      // (a link in the packets' ordering table: the size byte on top and the address, the arena's, in the low 24 bits: flag 4, the offset taken from the block's low 24 bits)
-      const tagged = word >>> 24 !== 0x80 && word >>> 24 < 0x20;
-      const j = into(tagged ? (0x80000000 | (word & 0xffffff)) >>> 0 : word);
+      // (a link in the packets' ordering table: the size byte (below 0x20) on top and the address, the arena's, in the low 24 bits: flag 4, the offset taken from the block's low 24 bits)
+      const tagged = word >>> 24 !== KSEG0 >>> 24 && word >>> 24 < 0x20;
+      const j = into(tagged ? (KSEG0 | (word & 0xffffff)) >>> 0 : word);
       if (j < 0) return /** @type {[number, number, number?, number?]} */ ([offset, word]);
       const base = tagged ? allocs[j].addr & 0xffffff : allocs[j].addr;
       const flag = tagged ? 4 : 3;
@@ -87,8 +87,7 @@ function pointersRelative(table, type) {
   ]);
 }
 
-/** The move types by enemy file and allocation count: [enemy key, move name] (the simulator's ENEMY_MOVE_EVENTS names) */
-/** @type {Record<string, Record<number, [string, string]>>} */
+/** The move types by enemy file and allocation count: [enemy key, move name] (the simulator's ENEMY_MOVE_EVENTS names) @type {Record<string, Record<number, [string, string]>>} */
 const MOVES = {
   wyvern: { 21: ['WYVERN', 'BreathWind'], 135: ['WYVERN', 'BreathFire'] },
   clay_doll: {
@@ -114,6 +113,31 @@ function keepWord(w, alloc, enemy) {
   return !(enemy === 'WYVERN' && w[0] === 12 && alloc.size === 40 && alloc.ra === '800e2084');
 }
 
+/**
+ * The words of one recorded allocation that the move wrote with a constant value, as [byte offset, word].
+ * @param {{ size: number, ra: string, words: [number, string, string | null][] }} alloc @param {string} [enemy]
+ * @returns {[number, number][]}
+ */
+const constantWords = (alloc, enemy = '') =>
+  alloc.words
+    .filter((w) => keepWord(w, alloc, enemy))
+    .map((w) => [w[0], parseInt(/** @type {string} */ (w[2]), 16) >>> 0]);
+
+/**
+ * A move's table from the agent's type: [allocation index, constant words] for the allocations that have any.
+ * @param {{ allocs: { index: number, size: number, ra: string, words: [number, string, string | null][] }[] }} type @param {string} [enemy]
+ * @returns {[number, [number, number, number?, number?][]][]}
+ */
+function wordTable(type, enemy = '') {
+  /** @type {[number, [number, number][]][]} */
+  const table = [];
+  for (const alloc of type.allocs) {
+    const words = constantWords(alloc, enemy);
+    if (words.length) table.push([alloc.index, words]);
+  }
+  return table;
+}
+
 /** @type {Record<string, Record<string, [number, [number, number, number?, number?][]][]>>} */
 const out = {};
 for (const [file, moves] of Object.entries(MOVES)) {
@@ -122,15 +146,7 @@ for (const [file, moves] of Object.entries(MOVES)) {
     const move = moves[/** @type {keyof typeof moves} */ (type.signature_len)];
     if (!move) continue;
     const [enemy, name] = move;
-    /** @type {[number, [number, number, number?, number?][]][]} */
-    const table = [];
-    for (const alloc of type.allocs) {
-      const words = alloc.words
-        .filter((/** @type {[number, string, string | null]} */ w) => keepWord(w, alloc, enemy))
-        .map((/** @type {[number, string, string]} */ w) => [w[0], parseInt(w[2], 16) >>> 0]);
-      if (words.length) table.push([alloc.index, words]);
-    }
-    (out[enemy] ??= {})[name] = pointersRelative(table, type);
+    (out[enemy] ??= {})[name] = pointersRelative(wordTable(type, enemy), type);
   }
 }
 
@@ -150,19 +166,8 @@ for (const [file, moves] of Object.entries(MOVES)) {
     for (const alloc of type.allocs) {
       const i = alloc.index;
       /** @type {[number, number]} */
-      const where =
-        i < 15
-          ? [1, i]
-          : i < 31
-            ? [0, i - 15]
-            : i < 46
-              ? [1, i - 16]
-              : i < 49
-                ? [1, i - 16]
-                : [0, i - 49 + 16];
-      const words = alloc.words
-        .filter((/** @type {[number, string, string | null]} */ w) => keepWord(w, alloc, ''))
-        .map((/** @type {[number, string, string]} */ w) => [w[0], parseInt(w[2], 16) >>> 0]);
+      const where = i < 15 ? [1, i] : i < 31 ? [0, i - 15] : i < 49 ? [1, i - 16] : [0, i - 33];
+      const words = constantWords(alloc);
       if (words.length) (where[0] ? delf : viperman).push([where[1], words]);
     }
     out.VIPERMAN = { Attack: viperman };
@@ -258,14 +263,7 @@ for (const [file, moves] of Object.entries(MOVES)) {
               b.samples - a.samples,
           )[0];
       if (!type) continue;
-      /** @type {[number, [number, number, number?, number?][]][]} */
-      const table = [];
-      for (const alloc of type.allocs) {
-        const words = alloc.words
-          .filter((/** @type {[number, string, string | null]} */ w) => keepWord(w, alloc, ''))
-          .map((/** @type {[number, string, string]} */ w) => [w[0], parseInt(w[2], 16) >>> 0]);
-        if (words.length) table.push([alloc.index, words]);
-      }
+      const table = wordTable(type);
       // (a missed Attack's table states a wrong word in the Death Boar, Death Machine, Kobold, Ninja, Earth Golem and Rock Buster oracles, and the Ninja's Special: events only there)
       if (name === 'Special' && key.startsWith('NINJA')) continue;
       if (table.length && !SKIP.has(`${key}.${name}`)) {

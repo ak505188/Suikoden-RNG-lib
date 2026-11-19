@@ -17,9 +17,10 @@ import HeapModel from '../lib/Game/Heap/HeapModel.js';
 import { RUNES } from '../lib/Game/Magic/Runes.js';
 import { STATUS } from '../lib/Game/Constants.js';
 import { liveList } from '../test/helpers/heapAfterMoves.js';
+import { HUD } from './hud.js';
 
-const HUD = '/home/alex/Projects/Suikoden-Bizhawk-HUD/enemy_profiles/';
-const DIR = process.env.ASK_DIR ?? `${HUD}vfx_effects/ask121/oracle_gen/`;
+const PROFILES = `${HUD}/enemy_profiles/`;
+const DIR = process.env.ASK_DIR ?? `${PROFILES}vfx_effects/ask121/oracle_gen/`;
 const tag = process.argv[2];
 const seedArg = process.argv[3];
 const x = tag.endsWith('x');
@@ -77,7 +78,7 @@ const run = (seed) => {
     },
     { party: partyTag, index: (sc.drawIdx + 1) % 2, menuFrames: 19, route: 'Free Will' },
   );
-  const json = JSON.parse(fs.readFileSync(`${HUD}parties/${partyTag}.json`, 'utf8'));
+  const json = JSON.parse(fs.readFileSync(`${PROFILES}parties/${partyTag}.json`, 'utf8'));
   const order = sc.partyOrder.split(' ').map((s) => Number(s.split(':')[1]));
   const characters = order.map((id) => structuredClone(json.find((c) => c.id === id)));
   const rng = new RNG(0);

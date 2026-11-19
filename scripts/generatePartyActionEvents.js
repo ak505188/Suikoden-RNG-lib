@@ -4,9 +4,9 @@
 // (checked here). Event format of EnemyMoveEvents: a positive number is an allocation of that many bytes, -k the free of the k-th one.
 // usage: node scripts/generatePartyActionEvents.js [<vfx_effects dir>]    then: npx prettier --write lib/Game/Heap/PartyActionEvents.js
 import fs from 'node:fs';
+import { HUD } from './hud.js';
 
-const DIR =
-  process.argv[2] ?? '/home/alex/Projects/Suikoden-Bizhawk-HUD/enemy_profiles/vfx_effects';
+const DIR = process.argv[2] ?? `${HUD}/enemy_profiles/vfx_effects`;
 const lists = JSON.parse(fs.readFileSync(`${DIR}/party_action_event_lists_v1.json`, 'utf8'));
 
 /** @param {{ kind: string, size: number, frees_own_alloc?: number | null }[]} extra */

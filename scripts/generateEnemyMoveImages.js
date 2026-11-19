@@ -3,10 +3,10 @@
 // then: npx prettier --write lib/Game/Heap/EnemyMoveImages.js lib/Game/Heap/HitKeyTables.js (the output is one line per table)
 import fs from 'node:fs';
 import { scanPrediction } from '../lib/Game/Heap/ScanPrediction.js';
+import { HUD } from './hud.js';
 
 const DIR =
-  process.argv[2] ??
-  '/home/alex/Projects/Suikoden-Bizhawk-HUD/enemy_profiles/enemies/crystal_core_lv60_hp5000/heap_block_images';
+  process.argv[2] ?? `${HUD}/enemy_profiles/enemies/crystal_core_lv60_hp5000/heap_block_images`;
 
 /**
  * @param {{ n: number, ptr: string, words: string, varyingIn20Seeds: number[] }[]} blocks
@@ -20,7 +20,7 @@ function image(file) {
   return { blocks: pack(json.moveBlocks), menu: pack(json.menuBlocks) };
 }
 
-const DUMPS = process.argv[3] ?? '/home/alex/Projects/Suikoden-Bizhawk-HUD/scripts/heap/data/dumps';
+const DUMPS = process.argv[3] ?? `${HUD}/scripts/heap/data/dumps`;
 
 /**
  * An in-round image built from castpre dumps of several seeds (the arena right before the cast): the blocks of `like` (pointers and

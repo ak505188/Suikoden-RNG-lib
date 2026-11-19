@@ -10,10 +10,9 @@ import { diffArena } from '../lib/Game/Heap/ArenaDiff.js';
 import { RUNES } from '../lib/Game/Magic/Runes.js';
 import { STATUS } from '../lib/Game/Constants.js';
 import { ACTION_TYPES } from '../lib/Game/Battle/Actions.js';
+import { HUD } from './hud.js';
 
-const DIR =
-  process.env.ASK_DIR ??
-  '/home/alex/Projects/Suikoden-Bizhawk-HUD/enemy_profiles/vfx_effects/ask110/oracle_gen/';
+const DIR = process.env.ASK_DIR ?? `${HUD}/enemy_profiles/vfx_effects/ask110/oracle_gen/`;
 const setRune = (battle, i, id) =>
   battle.party.combatants[i].setRune(Object.values(RUNES).find((x) => x.id === id));
 // tag -> { runes: {member: id}, acts: {member: action}, items }

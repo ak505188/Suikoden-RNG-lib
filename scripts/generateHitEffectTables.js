@@ -3,9 +3,9 @@
 // from Suikoden-Bizhawk-HUD/enemy_profiles/vfx_effects. usage: node scripts/generateHitEffectTables.js [<vfx_effects dir>]
 // then: npx prettier --write lib/Game/Heap/HitEffectTables.js test/fixtures/heap/tables/hit_effect_trace.json
 import fs from 'node:fs';
+import { HUD } from './hud.js';
 
-const DIR =
-  process.argv[2] ?? '/home/alex/Projects/Suikoden-Bizhawk-HUD/enemy_profiles/vfx_effects';
+const DIR = process.argv[2] ?? `${HUD}/enemy_profiles/vfx_effects`;
 const read = (/** @type {string} */ f) => JSON.parse(fs.readFileSync(`${DIR}/${f}`, 'utf8'));
 
 const gte = read('libgte_rsin_rcos_v10.json');

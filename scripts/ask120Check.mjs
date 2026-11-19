@@ -16,10 +16,11 @@ import { RUNES } from '../lib/Game/Magic/Runes.js';
 import { STATUS } from '../lib/Game/Constants.js';
 import { liveList } from '../test/helpers/heapAfterMoves.js';
 import { diffArena } from '../lib/Game/Heap/ArenaDiff.js';
+import { HUD } from './hud.js';
 
-const HUD = '/home/alex/Projects/Suikoden-Bizhawk-HUD/enemy_profiles/';
-const A120 = `${HUD}vfx_effects/ask120/oracle_gen/`;
-const A110 = `${HUD}vfx_effects/ask110/oracle_gen/`;
+const PROFILES = `${HUD}/enemy_profiles/`;
+const A120 = `${PROFILES}vfx_effects/ask120/oracle_gen/`;
+const A110 = `${PROFILES}vfx_effects/ask110/oracle_gen/`;
 const [name, tag, seedArg] = process.argv.slice(2);
 const PARTIES = {
   control: null,
@@ -46,7 +47,7 @@ const run = (spec, seed) => {
     },
     { party: spec.party, index: (sc.drawIdx + 1) % 2, menuFrames: 19, route: 'Free Will' },
   );
-  const json = JSON.parse(fs.readFileSync(`${HUD}parties/${spec.party}.json`, 'utf8'));
+  const json = JSON.parse(fs.readFileSync(`${PROFILES}parties/${spec.party}.json`, 'utf8'));
   // the Fight menu's slot order (partyOrder "slot:id:..."), not the file's
   const order = sc.partyOrder.split(' ').map((s) => Number(s.split(':')[1]));
   const characters = order.map((id) => structuredClone(json.find((c) => c.id === id)));

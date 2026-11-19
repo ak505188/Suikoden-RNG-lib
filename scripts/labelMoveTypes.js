@@ -12,10 +12,10 @@ import { EnemyParty, PlayerParty } from '../lib/Game/Battle/Party.js';
 import Battle, { BATTLE_STATUS } from '../lib/Game/Battle/Battle.js';
 import { defend } from '../test/helpers/heapScenarios.js';
 import Rounds from '../test/fixtures/enemies/crystal_core_lv60_hp5000_rounds.json' with { type: 'json' };
+import { HUD } from './hud.js';
 
 const names = (process.argv[2] ?? '').split(',').filter(Boolean);
-const DIR =
-  process.argv[3] ?? '/home/alex/Projects/Suikoden-Bizhawk-HUD/enemy_profiles/vfx_effects';
+const DIR = process.argv[3] ?? `${HUD}/enemy_profiles/vfx_effects`;
 const run = /** @type {any} */ (Rounds).runs.find(
   (/** @type {any} */ r) => r.scenario === 'kill_spell',
 );

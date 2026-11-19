@@ -2924,5 +2924,42 @@
       "free": 0,
       "menu": 1045
     }
+  },
+  {
+    "name": "bonbon",
+    "label": "BonBon",
+    "dir": "oracle_bonbon_slow",
+    "enemies": [
+      "BONBON"
+    ],
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 56
+    }
+  },
+  {
+    "name": "bonbon",
+    "label": "BonBon, fast party",
+    "dir": "oracle_bonbon_fast",
+    "enemies": [
+      "BONBON"
+    ],
+    "fast": true,
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 57
+    }
   }
 ]

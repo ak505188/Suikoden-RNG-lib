@@ -898,5 +898,15 @@
   "bySpell": {
    "Explosion": 5
   }
+ },
+ "bonbon": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "bonbon/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

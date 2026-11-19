@@ -14,7 +14,7 @@ import {
 // the slow parties, the monsters' HP rigged to 30000. The Unite's own events do not depend on the monster or the round: the round has the recorded length (the scene's own offset: 0 on the Wyvern, 1 elsewhere), the next
 // prompt's layout and free memory are the recording's, nothing is flagged, and the five casts after it have no known word wrong and the recorded RNG counts. The Fight menu's words after the Wyvern's and the
 // Rock Busters' rounds are the monster's file loader's bytes where the build writes nothing (ASK 134): unknown, not the move table's (`underMoveBlock`), so nothing is known wrong; the Beat'em Up's Thor after
-// them still has one known word wrong (not the menu object's, ASK 138: the Wyvern's is a hit-effect block's animation field that its move table has at 0, the Rock Busters' the header of a block the lib frees in another order because its Rock Buster tick table is the Clay Doll's: ASK 139).
+// on the Wyvern still has one known word wrong (not the menu object's, ASK 138: a hit-effect block's animation field that the Wyvern's move table has at 0). The Rock Busters' was a block header the lib freed in the wrong order (ASK 139: the Rock Busters' frees on a frame come after every move's allocations).
 // Also here: the other 25 Unites in the fast and mixed parties (ASK 130 part 2: all exact in layout, free memory and casts; the Martial Arts' menu words were the slow party's 745 until its list had frames, ASK 136; the Wild Arrow with Rubi
 // was 1 tick too long until ASK 132 (the Unbalanced status roll), and the Master Pupil in the mixed party 9 until ASK 131: its participants' busy times were swapped, so a Kobold's target scan took McDohl); the Talisman in the fast, mixed and slow Talisman parties (item 3); a Unite after a participant died in an earlier round (item 5a: the Kobolds' attacks killed Cleo in 5 of 7 seeds, the Unite then falls back to
 // Defend, and a party member's death allocates nothing: the arenas after both rounds are exact with nothing flagged, and round 2 has the recorded length: the survivors' Unite attempt, which the recorder forced and the menu would not offer (`forceUnite`), waits until every
@@ -32,7 +32,7 @@ const OFFSET = { claydoll: 1, wyvern: 0, rb3: 1, six: 1, kobold2: 1 };
 /** The rounds the simulator still gets ticks wrong (none now: the Wild Arrow with Rubi was 1 long until ASK 132, see the Unbalanced roll in PartyActions.js) */
 const TICKS_EXTRA = /** @type {Record<string, number>} */ ({});
 /** @type {Record<string, number>} the known words wrong in a cast (one of the menu's) */
-const CAST_WRONG = { 'wyvern/U27BeatEmUp/Thor': 1, 'rb3/U27BeatEmUp/Thor': 1 };
+const CAST_WRONG = { 'wyvern/U27BeatEmUp/Thor': 1 };
 
 /** @param {import('../helpers/uniteAnywhere.js').UniteScene} s @param {string} liveSuffix @param {string} name */
 function describeScene(s, liveSuffix, name, checkRound = true) {

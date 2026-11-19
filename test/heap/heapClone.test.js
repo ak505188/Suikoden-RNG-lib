@@ -2,12 +2,27 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { slowHeap } from '../helpers/heapFixtures.js';
 import { play } from '../helpers/heapScenarios.js';
+import { CLONE_FIELDS } from '../../lib/Game/Heap/VfxHeap.js';
 
 // clone() copies the heap's fields by hand: a field the constructor or a round sets and the clone misses silently takes another value in a cloned battle (stalePool 'wipe' became 'arena').
 const newHeap = (/** @type {{ stalePool?: 'arena' | 'wipe' }} */ extra = {}) =>
   slowHeap({ index: 0, ...extra });
 
 describe('VfxHeap.clone', () => {
+  // (the fields `clone()` copies itself: the party's pending Attacks, the status icons, `state` and the move being scheduled)
+  const OWN = ['pendingAttacks', 'statusIcons', 'state', '_preEnemyState', '_enemyPtrs'];
+
+  it('lists every field the constructor sets in one of the copy strategies, once', () => {
+    const listed = Object.values(CLONE_FIELDS).flat();
+    assert.equal(new Set(listed).size, listed.length, 'no field in two lists');
+    for (const key of Object.keys(newHeap()))
+      assert.ok(listed.includes(key) || OWN.includes(key), `${key} has a copy strategy`);
+    // (the fields only a round sets: the clone taken mid-round copies them too)
+    const fresh = newHeap();
+    const lateFields = listed.filter((key) => !(key in fresh));
+    assert.deepEqual(lateFields.sort(), ['_enemyScheduleInfo', 'roundRngCount']);
+  });
+
   it('keeps the stale pool option', () => {
     assert.equal(newHeap({ stalePool: 'wipe' }).clone().stalePool, 'wipe');
   });

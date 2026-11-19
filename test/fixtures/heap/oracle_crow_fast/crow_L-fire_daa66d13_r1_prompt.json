@@ -1,0 +1,28 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x801891c0", "0x80187a48"],
+  "build": "v10",
+  "drawIdx": 0,
+  "fight": "crow, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018c878", "0x8018c808", "0x8018c698", "0x8018c528", "0x8018c950", "0x8018c480", "0x8018c458", "0x8018c2e8", "0x8018c178", "0x8018c4c8", "0x8018c0c0", "0x8018c090", "0x8018bf20", "0x8018bdb0", "0x8018c118", "0x8018bd00", "0x8018bcd0", "0x8018bb60", "0x8018b9f0", "0x8018bd50", "0x8018b920", "0x8018b8e0", "0x8018b770", "0x8018b600", "0x8018b990", "0x8018b560", "0x8018b538", "0x8018b3c8", "0x8018b258", "0x8018b5a0", "0x8018b1d0", "0x8018b1b8", "0x8018b048", "0x8018aed8", "0x8018b1f8", "0x8018ad08", "0x8018ac48", "0x8018aad8", "0x8018a968", "0x8018ae78", "0x8018a938", "0x8018c9b0", "0x801891c0", "0x80187a48"],
+  "file": "crow_L-fire_daa66d13_r1_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7027]],
+  "freeListRaw": [["0x80182000", 2888]],
+  "menuState": "0x8018c9b0",
+  "moment": "Fight prompt of round 1",
+  "name": "crow_L-fire_daa66d13_r1_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire",
+  "previousRoundTiming": {
+    "drawIdxEnd": 0,
+    "drawIdxStart": 1,
+    "frames": 191,
+    "lag": 0,
+    "lagAt": "-",
+    "ticks": 191
+  },
+  "round": 1,
+  "rover": "0x80182000",
+  "seed": "0xdaa66d13"
+}

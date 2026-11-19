@@ -700,5 +700,15 @@
   "casts": 27,
   "unknown": 0,
   "bySpell": {}
+ },
+ "crow": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "crow/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

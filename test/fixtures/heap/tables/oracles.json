@@ -2300,5 +2300,44 @@
       "free": 0,
       "menu": 311
     }
+  },
+  {
+    "name": "crow",
+    "label": "Crow",
+    "dir": "oracle_crow_slow",
+    "enemies": [
+      "CROW",
+      "CROW"
+    ],
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 125
+    }
+  },
+  {
+    "name": "crow",
+    "label": "Crow, fast party",
+    "dir": "oracle_crow_fast",
+    "enemies": [
+      "CROW",
+      "CROW"
+    ],
+    "fast": true,
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 124
+    }
   }
 ]

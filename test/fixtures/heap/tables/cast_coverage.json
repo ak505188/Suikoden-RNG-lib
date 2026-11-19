@@ -830,5 +830,19 @@
   "bySpell": {
    "Explosion": 9
   }
+ },
+ "killer_slime": {
+  "casts": 45,
+  "unknown": 8,
+  "bySpell": {
+   "Explosion": 8
+  }
+ },
+ "killer_slime/fast": {
+  "casts": 45,
+  "unknown": 5,
+  "bySpell": {
+   "Explosion": 5
+  }
  }
 }

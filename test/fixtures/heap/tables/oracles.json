@@ -2710,5 +2710,46 @@
       "free": 0,
       "menu": 1159
     }
+  },
+  {
+    "name": "killer_slime",
+    "label": "Killer Slime group",
+    "dir": "oracle_killer_slime_slow",
+    "enemies": [
+      "KILLER_SLIME",
+      "KILLER_SLIME",
+      "KILLER_SLIME"
+    ],
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 1045
+    }
+  },
+  {
+    "name": "killer_slime",
+    "label": "Killer Slime group, fast party",
+    "dir": "oracle_killer_slime_fast",
+    "enemies": [
+      "KILLER_SLIME",
+      "KILLER_SLIME",
+      "KILLER_SLIME"
+    ],
+    "fast": true,
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 1049
+    }
   }
 ]

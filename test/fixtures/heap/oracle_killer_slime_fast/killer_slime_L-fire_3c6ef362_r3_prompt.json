@@ -1,0 +1,28 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x8018a180", "0x80188a08"],
+  "build": "v10",
+  "drawIdx": 1,
+  "fight": "killer_slime, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018d838", "0x8018d7c8", "0x8018d658", "0x8018d4e8", "0x8018d910", "0x8018d440", "0x8018d418", "0x8018d2a8", "0x8018d138", "0x8018d488", "0x8018d080", "0x8018d050", "0x8018cee0", "0x8018cd70", "0x8018d0d8", "0x8018ccc0", "0x8018cc90", "0x8018cb20", "0x8018c9b0", "0x8018cd10", "0x8018c8e0", "0x8018c8a0", "0x8018c730", "0x8018c5c0", "0x8018c950", "0x8018c520", "0x8018c4f8", "0x8018c388", "0x8018c218", "0x8018c560", "0x8018c190", "0x8018c178", "0x8018c008", "0x8018be98", "0x8018c1b8", "0x8018bcc8", "0x8018bc08", "0x8018ba98", "0x8018b928", "0x8018be38", "0x8018b8f8", "0x8018d970", "0x8018a180", "0x80188a08"],
+  "file": "killer_slime_L-fire_3c6ef362_r3_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7531]],
+  "freeListRaw": [["0x80182000", 3392]],
+  "menuState": "0x8018d970",
+  "moment": "Fight prompt of round 3",
+  "name": "killer_slime_L-fire_3c6ef362_r3_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire",
+  "previousRoundTiming": {
+    "drawIdxEnd": 1,
+    "drawIdxStart": 0,
+    "frames": 369,
+    "lag": 0,
+    "lagAt": "-",
+    "ticks": 369
+  },
+  "round": 3,
+  "rover": "0x80182000",
+  "seed": "0x3c6ef362"
+}

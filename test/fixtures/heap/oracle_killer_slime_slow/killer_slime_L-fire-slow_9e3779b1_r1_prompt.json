@@ -1,0 +1,20 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x8018a150", "0x801889d8"],
+  "build": "v10",
+  "drawIdx": 1,
+  "fight": "killer_slime, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018d838", "0x8018d7c8", "0x8018d658", "0x8018d4e8", "0x8018d910", "0x8018d420", "0x8018d3e8", "0x8018d278", "0x8018d108", "0x8018d488", "0x8018d050", "0x8018d020", "0x8018ceb0", "0x8018cd40", "0x8018d0a8", "0x8018cc90", "0x8018cc60", "0x8018caf0", "0x8018c980", "0x8018cce0", "0x8018c8b0", "0x8018c870", "0x8018c700", "0x8018c590", "0x8018c920", "0x8018c4f0", "0x8018c4c8", "0x8018c358", "0x8018c1e8", "0x8018c530", "0x8018c160", "0x8018c148", "0x8018bfd8", "0x8018be68", "0x8018c188", "0x8018bc98", "0x8018bbd8", "0x8018ba68", "0x8018b8f8", "0x8018be08", "0x8018b8c8", "0x8018d970", "0x8018a150", "0x801889d8"],
+  "file": "killer_slime_L-fire-slow_9e3779b1_r1_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7531]],
+  "freeListRaw": [["0x80182000", 3386]],
+  "menuState": "0x8018d970",
+  "moment": "Fight prompt of round 1",
+  "name": "killer_slime_L-fire-slow_9e3779b1_r1_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire-slow",
+  "round": 1,
+  "rover": "0x80182000",
+  "seed": "0x9e3779b1"
+}

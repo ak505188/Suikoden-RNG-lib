@@ -32,9 +32,7 @@ const OFFSET = { claydoll: 1, wyvern: 0, rb3: 1, six: 1, kobold2: 1 };
 /** The rounds the simulator still gets ticks wrong (none now: the Wild Arrow with Rubi was 1 long until ASK 132, see the Unbalanced roll in PartyActions.js) */
 const TICKS_EXTRA = /** @type {Record<string, number>} */ ({});
 /** @type {Record<string, number>} the wrong words of the Fight menu at the next prompt */
-const MENU_WRONG = {
-  'kobold2/U29_Eikei_Pahn': 745,
-};
+const MENU_WRONG = /** @type {Record<string, number>} */ ({});
 /** @type {Record<string, number>} the known words wrong in a cast (one of the menu's) */
 const CAST_WRONG = { 'wyvern/U27BeatEmUp/Thor': 1, 'rb3/U27BeatEmUp/Thor': 1 };
 

@@ -138,6 +138,26 @@ for (const [i, key] of keys.entries()) {
     variants[key] = { lists: 3, runs: alternatives[key].map((l) => l.runs) };
     events[key] = slow.events;
   }
+  // the Martial Arts' own events with their frames from the first (ASK 136, from the traces of ASK 135: the 88-byte context block, the 40-byte sets of its start and 34 effect sets of 52 / 80 / 80; the Kobolds'
+  // hit sets taken out; the same list, frame for frame, in the slow, mixed and fast parties). ASK 107's list for it (152 allocations, no frames) is a different, shorter one: its effect sets lay at other addresses.
+  if (key === 'MARTIAL_ARTS') {
+    const own = JSON.parse(
+      fs.readFileSync(
+        '../Suikoden-Bizhawk-HUD/enemy_profiles/vfx_effects/ask135/martial_arts_own.json',
+        'utf8',
+      ),
+    ).events;
+    const list = {
+      runs: ['u29_slow_ask136', 'u29_mix_ask136', 'u29_fast_ask136'],
+      events: /** @type {{ op: string, size: number, alloc_id: number }[]} */ (own).map((e) =>
+        e.op === 'alloc' ? e.size : -(e.alloc_id + 1),
+      ),
+      ticks: /** @type {{ t: number }[]} */ (own).map((e) => e.t),
+    };
+    alternatives[key] = [list];
+    variants[key] = { lists: 1, runs: [list.runs] };
+    events[key] = list.events;
+  }
   // (every allocation is freed: the Unite leaves the free memory as it found it)
   const allocs = events[key].filter((e) => e > 0).length;
   const frees = events[key].filter((e) => e < 0).length;
@@ -166,7 +186,7 @@ export const UNITE_EVENT_VARIANTS = ${JSON.stringify(variants)};
 /**
  * Every list of those Unites, the most common first (UNITE_EVENTS' is the first), with the runs that gave it: the Beauty Unites' lists follow the party's speed (the slow party's is the longer one, 402
  * events, which two Kobolds in a slow party recorded too: ASK 121), the Dragon Knight's its initiator (Milia's impact fires the damage on S + 90, Futch's on S + 96: the spark comes before the effect's
- * frees or after them).
+ * frees or after them); the Martial Arts' is a single timed one (ASK 136: its effect sets lie where the game has them while the Unite runs).
  * @type {Record<string, { runs: string[], events: number[], ticks?: number[] }[]>}
  */
 export const UNITE_EVENT_LISTS = ${JSON.stringify(alternatives)};

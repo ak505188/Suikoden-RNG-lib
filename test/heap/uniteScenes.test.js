@@ -15,11 +15,11 @@ import {
 // counts. Tags ending in x: round 2 all Defend, the arena and the casts of round 3 (the icons are freed at that round's end, 40 / 40 / 52 after the menu's rebuild).
 const SEED = '9e3779b1';
 
-// (the Fight menu's object overlaps the Unite's freed blocks in two scenes, where the model claims words the Unite's sprite data overwrote: the Martial Arts' party has Pahn first, the Dragon Knight's Milia first;
-// the casts are not affected. ASK 135: the Martial Arts' effect sets, 52 / 80 / 80 packet blocks rewritten every frame whose last words stay when they are freed, lie at other addresses than the model's, which applies
-// the list as one block at S; the party's speed does not matter (the same 745 words in the slow, mixed and fast parties). A timed list, as the Beauty Unites have, would fix it: ASK 136)
+// (the Fight menu's object overlaps the Unite's freed blocks in the Dragon Knight's scene (Milia first), where the model claims words the Unite's sprite data overwrote; the casts are not affected. The
+// Martial Arts had 745 such words in every party until it had a timed list (ASK 136): its effect sets, 52 / 80 / 80 packet blocks rewritten every frame whose last words stay when they are freed, now lie
+// where the game has them, and the words under them are unknown)
 /** @type {Record<string, number>} */
-const MENU_WRONG = { U29MartialArts: 745, U12DragonKnightMiliaFirst: 48 };
+const MENU_WRONG = { U12DragonKnightMiliaFirst: 48 };
 
 for (const [plain, withIcons, recorded, off] of UNITE_SCENES) {
   for (const tag of /** @type {string[]} */ (withIcons ? [plain, `${plain}x`] : [plain])) {

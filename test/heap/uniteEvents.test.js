@@ -7,7 +7,11 @@ import { EnemyParty, PlayerParty } from '../../lib/Game/Battle/Party.js';
 import Battle from '../../lib/Game/Battle/Battle.js';
 import { ACTION_TYPES } from '../../lib/Game/Battle/Actions.js';
 import { UNITES } from '../../lib/Game/Unites.js';
-import { UNITE_EVENTS, UNITE_EVENT_VARIANTS } from '../../lib/Game/Heap/UniteEvents.js';
+import {
+  UNITE_EVENTS,
+  UNITE_EVENT_LISTS,
+  UNITE_EVENT_VARIANTS,
+} from '../../lib/Game/Heap/UniteEvents.js';
 import { slowHeap } from '../helpers/heapFixtures.js';
 
 // The 32 character Unites' heap events (Suikoden-Bizhawk-HUD ASK 107): recorded lists applied as one block at the Unite's start.
@@ -15,14 +19,21 @@ const freeList = (/** @type {ReturnType<typeof slowHeap>} */ heap) =>
   JSON.stringify(heap.state.heap.freeList().sort((a, b) => a[0] - b[0]));
 
 describe("the character Unites' heap events", () => {
-  it("every Unite has a list; 4 of them have more than one (the Beauty Unites and the Beat'em Up by party speed, the Dragon Knight by initiator)", () => {
+  it("every Unite has a list; 4 of them have more than one (the Beauty Unites and the Beat'em Up by party speed, the Dragon Knight by initiator), and the Martial Arts' is a timed one (ASK 136)", () => {
     assert.equal(Object.keys(UNITE_EVENTS).length, 32);
     assert.deepStrictEqual(Object.keys(UNITE_EVENT_VARIANTS).sort(), [
       'BEAT_EM_UP',
       'BEAUTY_SONYA',
       'BEAUTY_VALERIA',
       'DRAGON_KNIGHT',
+      'MARTIAL_ARTS',
     ]);
+    // (the Martial Arts' own events with their frames from the first: 228 allocations, every one freed, the same in the slow, mixed and fast parties)
+    const [list, ...others] = UNITE_EVENT_LISTS.MARTIAL_ARTS;
+    assert.equal(others.length, 0);
+    assert.equal(list.events.length, 456);
+    assert.equal(list.ticks?.length, 456);
+    assert.equal(list.events.filter((e) => e > 0).length, 228);
   });
 
   it('a Unite that frees everything it allocates leaves the free blocks as they were; the others leave only their Unbalanced icons', () => {

@@ -85,6 +85,8 @@ const SPLIT = {
   whip_master: { kind: 'WHIP_MASTER', unowned: true, name: 'Command' },
   // (the Beast Commander's Command, the only move of the 36 rounds: the three Killer Rabbits strike at once and their effect blocks no slot owns)
   killer_rabbit: { kind: 'BEAST_COMMANDER', unowned: true, name: 'Command' },
+  // (Ekidonna's Special, the extractor's BreathWind of 57 / 60 allocations, labelled to her slot 10 throughout: the 51 of her own; the Imperial Guards' attacks are the generic spark)
+  ekidonna: { kind: 'EKIDONNA', unowned: false, name: 'Special' },
   // (the Holly Spirit's own slot: the two Holly Boys are removed in round 1 and nothing else acts after; holly_spirit is the same recording under another name)
   holly_boy_2: { kind: 'HOLLY_SPIRIT', unowned: false },
 };

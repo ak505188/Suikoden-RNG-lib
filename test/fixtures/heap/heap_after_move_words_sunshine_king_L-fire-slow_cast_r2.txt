@@ -1,0 +1,17 @@
+oracle casts: sunshine_king party L-fire-slow, 1 Defend rounds before the cast (cast = round 2, RNG seed + round), enemy force 1
+[moves r1=AttackHit(296f 296t lag 0 lagat - idx 0 e1:e3c4>e542>e548>e552>e55a>e3d2)] FlamingArrow seed 9e3779b1 | live 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4e,b34,63 | rand calls real 496, from live words 496, baked 496 | ctx 80191270 | enemyFirst=true allocsBeforeCtx=66
+[moves r1=AttackHit(297f 297t lag 0 lagat - idx 1 e1:e3c4>e542>e548>e552>e55a>e3d2)] FlamingArrow seed 3c6ef362 | live 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4e,b34,63 | rand calls real 528, from live words 528, baked 528 | ctx 80191270 | enemyFirst=true allocsBeforeCtx=66
+[moves r1=AttackHit(296f 296t lag 0 lagat - idx 0 e1:e3c4>e542>e548>e552>e55a>e3d2)] FlamingArrow seed daa66d13 | live 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4e,b34,63 | rand calls real 512, from live words 512, baked 512 | ctx 80191270 | enemyFirst=true allocsBeforeCtx=66
+[moves r1=AttackHit(296f 296t lag 0 lagat - idx 0 e1:e3c4>e542>e548>e552>e55a>e3d2)] Explosion seed 9e3779b1 | live 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,f69,8,f82,20f,80,56 | rand calls real 1220, from live words 1220, baked 1216 | ctx 801911e0 | enemyFirst=true allocsBeforeCtx=66
+[moves r1=AttackHit(297f 297t lag 0 lagat - idx 1 e1:e3c4>e542>e548>e552>e55a>e3d2)] Explosion seed 3c6ef362 | live 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,f69,8,f82,20f,80,56 | rand calls real 1242, from live words 1242, baked 1238 | ctx 801911e0 | enemyFirst=true allocsBeforeCtx=66
+[moves r1=AttackHit(296f 296t lag 0 lagat - idx 0 e1:e3c4>e542>e548>e552>e55a>e3d2)] Explosion seed daa66d13 | live 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,f69,8,f82,20f,80,56 | rand calls real 1212, from live words 1212, baked 1208 | ctx 801911e0 | enemyFirst=true allocsBeforeCtx=66
+[moves r1=AttackHit(296f 296t lag 0 lagat - idx 0 e1:e3c4>e542>e548>e552>e55a>e3d2)] Thor seed 9e3779b1 | live 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 | rand calls real 554, from live words 554, baked 554 | ctx 80191250 | enemyFirst=true allocsBeforeCtx=66
+[moves r1=AttackHit(297f 297t lag 0 lagat - idx 1 e1:e3c4>e542>e548>e552>e55a>e3d2)] Thor seed 3c6ef362 | live 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 | rand calls real 598, from live words 598, baked 598 | ctx 80191250 | enemyFirst=true allocsBeforeCtx=66
+[moves r1=AttackHit(296f 296t lag 0 lagat - idx 0 e1:e3c4>e542>e548>e552>e55a>e3d2)] Thor seed daa66d13 | live 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 | rand calls real 578, from live words 578, baked 578 | ctx 80191250 | enemyFirst=true allocsBeforeCtx=66
+[moves r1=AttackHit(296f 296t lag 0 lagat - idx 0 e1:e3c4>e542>e548>e552>e55a>e3d2)] BlackShadow seed 9e3779b1: struct alloc never seen
+[moves r1=AttackHit(297f 297t lag 0 lagat - idx 1 e1:e3c4>e542>e548>e552>e55a>e3d2)] BlackShadow seed 3c6ef362: struct alloc never seen
+[moves r1=AttackHit(296f 296t lag 0 lagat - idx 0 e1:e3c4>e542>e548>e552>e55a>e3d2)] BlackShadow seed daa66d13: struct alloc never seen
+[moves r1=AttackHit(296f 296t lag 0 lagat - idx 0 e1:e3c4>e542>e548>e552>e55a>e3d2)] Hell seed 9e3779b1: struct alloc never seen
+[moves r1=AttackHit(297f 297t lag 0 lagat - idx 1 e1:e3c4>e542>e548>e552>e55a>e3d2)] Hell seed 3c6ef362: struct alloc never seen
+[moves r1=AttackHit(296f 296t lag 0 lagat - idx 0 e1:e3c4>e542>e548>e552>e55a>e3d2)] Hell seed daa66d13: struct alloc never seen
+done

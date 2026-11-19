@@ -614,5 +614,15 @@
   "casts": 45,
   "unknown": 0,
   "bySpell": {}
+ },
+ "sunshine_king": {
+  "casts": 27,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "sunshine_king/fast": {
+  "casts": 27,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

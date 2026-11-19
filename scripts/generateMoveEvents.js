@@ -133,6 +133,10 @@ function splitKind(types, rounds, keys, split) {
     .filter((/** @type {{ variants: unknown[] }} */ t) => t.variants.length > 0);
 }
 
+// the packages whose only move the simulator names otherwise than the extractor's footprint guess (the Sunshine King's one move in 36 rounds is an area spell the extractor calls Attack)
+/** @type {Record<string, string>} */
+const RENAME = { sunshine_king: 'Sunshine' };
+
 /** @type {Record<string, { enemyKeys: string[], rounds: { party: string, round: number, start_offset: number | null, first_idx: number, ticks: number, frames: number, move_type: number, variant: number }[], types: { id: number, name: string, slot: number | null, samples: number, signature: number[], variants: Variant[] }[] }>} */
 const out = {};
 // packages whose oracle does not replay yet (their tables would feed the derived ones): the Holly Boys' flee (ASK 140: the effect differs by whether other Holly Boys remain; the lib's AI makes two flee in round 1 where the recording has hit sets, and the fights end early), the others are open (COVERAGE_PLAN.md)
@@ -150,7 +154,10 @@ for (const file of fs.readdirSync(DIR).filter((f) => /^ask47_.*\.json$/.test(f))
   if (EXCLUDE.has(name)) continue;
   const raw = JSON.parse(fs.readFileSync(`${DIR}/${file}`, 'utf8'));
   const data = { ...raw, ...relabel(name, raw) };
-  data.move_types = data.types;
+  data.move_types = data.types.map((/** @type {any} */ t) => ({
+    ...t,
+    name: RENAME[name] ?? t.name,
+  }));
   if (SPLIT[name]) {
     data.move_types = splitKind(data.move_types, data.rounds, data.enemy_keys, SPLIT[name]);
     data.enemy_keys = [SPLIT[name].kind];

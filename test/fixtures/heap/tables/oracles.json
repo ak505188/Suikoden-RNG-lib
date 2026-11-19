@@ -1984,5 +1984,42 @@
       "free": 0,
       "menu": 257
     }
+  },
+  {
+    "name": "sunshine_king",
+    "label": "Sunshine King",
+    "dir": "oracle_sunshine_king_slow",
+    "enemies": [
+      "SUNSHINE_KING"
+    ],
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 273
+    }
+  },
+  {
+    "name": "sunshine_king",
+    "label": "Sunshine King, fast party",
+    "dir": "oracle_sunshine_king_fast",
+    "enemies": [
+      "SUNSHINE_KING"
+    ],
+    "fast": true,
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 274
+    }
   }
 ]

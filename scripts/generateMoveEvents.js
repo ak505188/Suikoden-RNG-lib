@@ -16,10 +16,13 @@ const DIR =
 function pack(events) {
   /** @type {[number, number][]} */
   const groups = [];
-  for (const [tick] of events) {
+  // (a group is one tick's run of allocations or of frees: the game's frame allocates and frees in turns, and a mixed group would hide the order of the two)
+  let before = 0;
+  for (const [tick, value] of events) {
     const last = groups[groups.length - 1];
-    if (last && last[0] === tick) last[1]++;
+    if (last && last[0] === tick && Math.sign(value) === before) last[1]++;
     else groups.push([tick, 1]);
+    before = Math.sign(value);
   }
   return { events: events.map((e) => e[1]), groups };
 }

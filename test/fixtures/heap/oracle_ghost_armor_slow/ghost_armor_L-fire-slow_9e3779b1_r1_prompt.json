@@ -1,0 +1,20 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x8018a710", "0x80188f98"],
+  "build": "v10",
+  "drawIdx": 0,
+  "fight": "ghost_armor, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018dd98", "0x8018dd28", "0x8018dbb8", "0x8018da48", "0x8018de70", "0x8018d9c0", "0x8018d9a8", "0x8018d838", "0x8018d6c8", "0x8018d9e8", "0x8018d610", "0x8018d5e0", "0x8018d470", "0x8018d300", "0x8018d668", "0x8018d250", "0x8018d220", "0x8018d0b0", "0x8018cf40", "0x8018d2a0", "0x8018ce70", "0x8018ce30", "0x8018ccc0", "0x8018cb50", "0x8018cee0", "0x8018cab0", "0x8018ca88", "0x8018c918", "0x8018c7a8", "0x8018caf0", "0x8018c720", "0x8018c708", "0x8018c598", "0x8018c428", "0x8018c748", "0x8018c258", "0x8018c198", "0x8018c028", "0x8018beb8", "0x8018c3c8", "0x8018be88", "0x8018ded0", "0x8018a710", "0x80188f98"],
+  "file": "ghost_armor_L-fire-slow_9e3779b1_r1_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7703]],
+  "freeListRaw": [["0x80182000", 3570]],
+  "menuState": "0x8018ded0",
+  "moment": "Fight prompt of round 1",
+  "name": "ghost_armor_L-fire-slow_9e3779b1_r1_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire-slow",
+  "round": 1,
+  "rover": "0x80182000",
+  "seed": "0x9e3779b1"
+}

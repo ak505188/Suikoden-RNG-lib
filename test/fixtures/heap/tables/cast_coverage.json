@@ -634,5 +634,21 @@
   "casts": 45,
   "unknown": 0,
   "bySpell": {}
+ },
+ "ghost_armor": {
+  "casts": 45,
+  "unknown": 27,
+  "bySpell": {
+   "Explosion": 9,
+   "BlackShadow": 9,
+   "Hell": 9
+  }
+ },
+ "ghost_armor/fast": {
+  "casts": 45,
+  "unknown": 9,
+  "bySpell": {
+   "Explosion": 9
+  }
  }
 }

@@ -135,9 +135,9 @@ function splitKind(types, rounds, keys, split) {
     .filter((/** @type {{ variants: unknown[] }} */ t) => t.variants.length > 0);
 }
 
-// the packages whose only move the simulator names otherwise than the extractor's footprint guess (the Sunshine King's one move in 36 rounds is an area spell the extractor calls Attack)
+// the packages whose only move the simulator names otherwise than the extractor's footprint guess (the Sunshine King's one move in 36 rounds is an area spell the extractor calls Attack; the Ghost Armor's is the Devil Armor's multi-hit, the extractor's AttackHit)
 /** @type {Record<string, string>} */
-const RENAME = { sunshine_king: 'Sunshine' };
+const RENAME = { sunshine_king: 'Sunshine', ghost_armor: 'Ghost Spirits' };
 
 /** @type {Record<string, { enemyKeys: string[], rounds: { party: string, round: number, start_offset: number | null, first_idx: number, ticks: number, frames: number, move_type: number, variant: number }[], types: { id: number, name: string, slot: number | null, samples: number, signature: number[], variants: Variant[] }[] }>} */
 const out = {};

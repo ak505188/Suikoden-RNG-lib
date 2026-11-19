@@ -2064,5 +2064,48 @@
       "free": 0,
       "menu": 82
     }
+  },
+  {
+    "name": "ghost_armor",
+    "label": "Ghost Armor",
+    "dir": "oracle_ghost_armor_slow",
+    "enemies": [
+      "GHOST_ARMOR"
+    ],
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 22,
+      "menu": 1006
+    },
+    "openSpells": [
+      "Explosion"
+    ]
+  },
+  {
+    "name": "ghost_armor",
+    "label": "Ghost Armor, fast party",
+    "dir": "oracle_ghost_armor_fast",
+    "enemies": [
+      "GHOST_ARMOR"
+    ],
+    "fast": true,
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 22,
+      "menu": 1006
+    },
+    "openSpells": [
+      "Explosion"
+    ]
   }
 ]

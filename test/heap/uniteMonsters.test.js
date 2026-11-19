@@ -1,5 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { liveList, liveWords } from '../helpers/heapAfterMoves.js';
 import { CASTS, SEED, playUniteAnywhere, uniteAnywhereArena } from '../helpers/uniteAnywhere.js';
 
@@ -7,7 +8,8 @@ import { CASTS, SEED, playUniteAnywhere, uniteAnywhereArena } from '../helpers/u
 // the slow parties, the monsters' HP rigged to 30000. The Unite's own events do not depend on the monster or the round: the round has the recorded length (the scene's own offset: 0 on the Wyvern, 1 elsewhere), the next
 // prompt's layout and free memory are the recording's, nothing is flagged, and the five casts after it have no known word wrong and the recorded RNG counts. Open: the Fight menu's words after the Wyvern's and the
 // Rock Busters' rounds, which the menu model (the monsters' name rows, the Wyvern's Wind objects) does not reproduce: the counts are pinned; the Beat'em Up's Thor after them reads one of those words.
-// Also here: the Talisman in the fast, mixed and slow Talisman parties (item 3); a Unite after a participant died in an earlier round (item 5a: the Kobolds' attacks killed Cleo in 5 of 7 seeds, the Unite then falls back to
+// Also here: the other 25 Unites in the fast and mixed parties (ASK 130 part 2: all exact in layout, free memory and casts; the Martial Arts' menu words are the slow party's 745, the Wild Arrow with Rubi
+// is 1 tick and the Master Pupil in the mixed party 9 ticks too long); the Talisman in the fast, mixed and slow Talisman parties (item 3); a Unite after a participant died in an earlier round (item 5a: the Kobolds' attacks killed Cleo in 5 of 7 seeds, the Unite then falls back to
 // Defend, and a party member's death allocates nothing: the arenas after both rounds are exact with nothing flagged; the round's length is not asserted: the Defend round after the death is 6 to 30 ticks short in the
 // simulator, an open question of the Kobolds' attacks); and the Talisman whose target McDohl's Attack kills first (item 5b: it hits the other Kobold).
 const TAGS = /** @type {[string, string][]} */ ([
@@ -20,8 +22,11 @@ const TAGS = /** @type {[string, string][]} */ ([
 ]);
 /** the simulator's last tick + 22 over the recorded ticks, by scene */
 const OFFSET = { claydoll: 1, wyvern: 0, rb3: 1, six: 1, kobold2: 1 };
+/** The rounds the simulator still gets a few ticks wrong: ASK 130's Wild Arrow with Rubi (1 long, fast and mixed) and Master Pupil in the mixed party (9 long) @type {Record<string, number>} */
+const TICKS_EXTRA = { U19_Kirkis_Rubi_fast: 1, U19_Kirkis_Rubi_mix: 1, U31_Hero_Kai_mix: 9 };
 /** @type {Record<string, number>} the wrong words of the Fight menu at the next prompt */
 const MENU_WRONG = {
+  'kobold2/U29_Eikei_Pahn': 745,
   'wyvern/U00Talisman': 65,
   'wyvern/U01Fisherman': 436,
   'wyvern/U02WildArrowSylvina': 336,
@@ -45,7 +50,8 @@ function describeScene(s, liveSuffix, name, checkRound = true) {
       if (checkRound)
         assert.equal(
           battle.turn.tick + 22 - ticks,
-          OFFSET[/** @type {keyof typeof OFFSET} */ (s.scene)],
+          OFFSET[/** @type {keyof typeof OFFSET} */ (s.scene)] +
+            (TICKS_EXTRA[`${s.tag}${s.variant ?? ''}`] ?? 0),
           'round length',
         );
       assert.equal(report.layoutDiffers, 0);
@@ -162,6 +168,13 @@ describe("a Unite whose target McDohl's Attack kills first (the Talisman, party 
     ['TargetKilled7', '538453d7'],
     ['TargetKilled8', 'f1bbcd88'],
   ];
+  // (ASK 130: the casts were recorded for three of the eight seeds and the alive control)
+  const CASTS_RECORDED = new Set([
+    'TargetKilled1',
+    'TargetKilled2',
+    'TargetKilled3',
+    'TargetAlive',
+  ]);
   for (const [tag, seed] of [...SEEDS, ['TargetAlive', '9e3779b1']]) {
     const scene = {
       scene: 'kobold2',
@@ -170,6 +183,10 @@ describe("a Unite whose target McDohl's Attack kills first (the Talisman, party 
       seed,
       ...(tag === 'TargetAlive' ? {} : { enemyHp: [1, 30000], attack: 'MCDOHL' }),
     };
+    if (CASTS_RECORDED.has(tag)) {
+      describeScene(scene, '', `${tag} (${seed}), with the casts after it`);
+      continue;
+    }
     it(`${tag} (${seed}): the round is the recorded length, the next prompt the recording's, nothing flagged`, () => {
       const { heap, battle } = playUniteAnywhere(scene, { rounds: 1 });
       const { report, ticks } = uniteAnywhereArena(scene, heap);
@@ -181,3 +198,16 @@ describe("a Unite whose target McDohl's Attack kills first (the Talisman, party 
     });
   }
 });
+
+// the 25 Unites of ASK 130 part 2, in the fast and the mixed party (the scenes are the fixtures' prompt files)
+const SPEED_SCENES = fs
+  .readdirSync(new URL('../fixtures/heap/oracle_unite_kobold2/', import.meta.url))
+  .flatMap((f) => {
+    const m = f.match(
+      /^kobold2-(U\d{2}_[A-Za-z_]+?)_(fast|mix)_((?:U|UX)-\d+-(?:fast|mix))_9e3779b1_r1_prompt\.json$/,
+    );
+    return m ? [{ scene: 'kobold2', tag: m[1], variant: `_${m[2]}`, partyTag: m[3] }] : [];
+  })
+  .sort((a, b) => (a.tag + a.variant).localeCompare(b.tag + b.variant));
+for (const scene of SPEED_SCENES)
+  describeScene(scene, '', `${scene.tag}${scene.variant} (${scene.partyTag}), two Kobolds`);

@@ -36,6 +36,17 @@ export const CASTS = {
     BlackShadow: [['MCDOHL', 1, 1]],
     Hell: [['MCDOHL', 1, 2]],
   },
+  // (the Elf Unite's party: McDohl and the three elves; Sylvina casts the Flaming Arrow and pairs with McDohl's Thor)
+  E: {
+    FlamingArrow: [['SYLVINA', 2, 0]],
+    Explosion: [['MCDOHL', 27, 2]],
+    Thor: [
+      ['MCDOHL', 5, 3],
+      ['SYLVINA', 3, 3],
+    ],
+    BlackShadow: [['MCDOHL', 1, 1]],
+    Hell: [['MCDOHL', 1, 2]],
+  },
   U: {
     FlamingArrow: [['GREMIO', 2, 0]],
     Explosion: [['MCDOHL', 27, 2]],
@@ -125,7 +136,9 @@ export function playUniteAnywhere(s, { spell, rounds } = {}) {
   const idx = (/** @type {string} */ key) =>
     battle.party.combatants.findIndex((c) => c.key === key);
   const n = battle.party.combatants.length;
-  const casters = CASTS[s.partyTag.startsWith('UX') ? 'UX' : 'U'];
+  // (the parties with Luc cast as the UX parties do, the Talisman's has Gremio instead, the Elf Unite's Sylvina)
+  const has = (/** @type {string} */ key) => battle.party.combatants.some((c) => c.key === key);
+  const casters = CASTS[has('LUC') ? 'UX' : has('SYLVINA') ? 'E' : 'U'];
   const last = rounds ?? (spell ? uniteRound + 1 : uniteRound);
   for (let k = 1; k <= last; k++) {
     battle.party.combatants.forEach((c) => {

@@ -1,0 +1,28 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x801871e0", "0x80185a68"],
+  "build": "v10",
+  "drawIdx": 0,
+  "fight": "furfur, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018a898", "0x8018a828", "0x8018a6b8", "0x8018a548", "0x8018a970", "0x8018a4a0", "0x8018a478", "0x8018a308", "0x8018a198", "0x8018a4e8", "0x8018a0e0", "0x8018a0b0", "0x80189f40", "0x80189dd0", "0x8018a138", "0x80189d20", "0x80189cf0", "0x80189b80", "0x80189a10", "0x80189d70", "0x80189940", "0x80189900", "0x80189790", "0x80189620", "0x801899b0", "0x80189580", "0x80189558", "0x801893e8", "0x80189278", "0x801895c0", "0x801891f0", "0x801891d8", "0x80189068", "0x80188ef8", "0x80189218", "0x80188d28", "0x80188c68", "0x80188af8", "0x80188988", "0x80188e98", "0x80188958", "0x8018a9d0", "0x801871e0", "0x80185a68"],
+  "file": "furfur_L-fire_3c6ef362_r3_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 6007]],
+  "freeListRaw": [["0x80182000", 1868]],
+  "menuState": "0x8018a9d0",
+  "moment": "Fight prompt of round 3",
+  "name": "furfur_L-fire_3c6ef362_r3_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire",
+  "previousRoundTiming": {
+    "drawIdxEnd": 0,
+    "drawIdxStart": 0,
+    "frames": 146,
+    "lag": 0,
+    "lagAt": "-",
+    "ticks": 146
+  },
+  "round": 3,
+  "rover": "0x80182000",
+  "seed": "0x3c6ef362"
+}

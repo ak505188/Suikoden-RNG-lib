@@ -2107,5 +2107,44 @@
     "openSpells": [
       "Explosion"
     ]
+  },
+  {
+    "name": "furfur",
+    "label": "Furfur",
+    "dir": "oracle_furfur_slow",
+    "enemies": [
+      "FURFUR",
+      "FURFUR"
+    ],
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 97
+    }
+  },
+  {
+    "name": "furfur",
+    "label": "Furfur, fast party",
+    "dir": "oracle_furfur_fast",
+    "enemies": [
+      "FURFUR",
+      "FURFUR"
+    ],
+    "fast": true,
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 95
+    }
   }
 ]

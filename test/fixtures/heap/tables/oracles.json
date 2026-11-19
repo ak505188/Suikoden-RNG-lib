@@ -1762,5 +1762,26 @@
       "free": 0,
       "menu": 81
     }
+  },
+  {
+    "name": "red_elemental",
+    "label": "three Red Elementals and a Clay Doll",
+    "dir": "oracle_red_elemental_slow",
+    "enemies": [
+      "RED_ELEMENTAL",
+      "RED_ELEMENTAL",
+      "RED_ELEMENTAL",
+      "CLAY_DOLL"
+    ],
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 722
+    }
   }
 ]

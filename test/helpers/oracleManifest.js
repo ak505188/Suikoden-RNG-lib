@@ -24,7 +24,8 @@ const HAND_WRITTEN = [
     timed: true,
     rounds: 2,
     casts: [1, 2],
-    gap: { free: 0, menu: 470 },
+    // (523 since ASK 140: 105 of the Clay Doll's table words are left out, the oracles of the Red Elementals' group contradict them)
+    gap: { free: 0, menu: 523 },
   },
   {
     name: 'kobold2',

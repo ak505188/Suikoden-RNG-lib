@@ -555,5 +555,10 @@
   "casts": 45,
   "unknown": 0,
   "bySpell": {}
+ },
+ "red_elemental": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

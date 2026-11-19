@@ -160,12 +160,15 @@ for (const [file, moves] of Object.entries(MOVES)) {
       // (a missed Attack's table states a wrong word in the Death Boar, Death Machine, Kobold, Ninja, Earth Golem and Rock Buster oracles, and the Ninja's Special: events only there)
       if (name === 'Special' && key.startsWith('NINJA')) continue;
       if (table.length && !SKIP.has(`${key}.${name}`)) {
-        const final = name === 'Attack' ? 'AttackMiss' : name;
-        (out[key] ??= {})[final] = withoutDrops(table, `${key}.${final}`);
+        (out[key] ??= {})[name === 'Attack' ? 'AttackMiss' : name] = table;
       }
     }
   }
 }
+// (the words the recorded oracles contradict, from every section above)
+for (const [key, moves] of Object.entries(out))
+  for (const [name, table] of Object.entries(moves))
+    moves[name] = withoutDrops(table, `${key}.${name}`);
 const body = JSON.stringify(out);
 fs.writeFileSync(
   new URL('../lib/Game/Heap/EnemyMoveWords.js', import.meta.url),

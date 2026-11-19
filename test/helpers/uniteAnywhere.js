@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import RNG from '../../lib/rng.js';
-import VfxHeap from '../../lib/Game/Heap/VfxHeap.js';
+import { recordedStart } from './recordedStart.js';
 import Enemy from '../../lib/Game/Battle/Enemy.js';
 import { EnemyParty, PlayerParty } from '../../lib/Game/Battle/Party.js';
 import Battle from '../../lib/Game/Battle/Battle.js';
@@ -72,26 +72,7 @@ export const uniteStem = (s, r) =>
  */
 export function playUniteAnywhere(s, { spell, rounds } = {}) {
   const uniteRound = s.uniteRound ?? 1;
-  const first = JSON.parse(fs.readFileSync(new URL(`${uniteStem(s, 1)}.json`, FIXTURES), 'utf8'));
-  // (the Unite of the tag's name; "DeadPart" has no index of its own: Beauty)
-  const heap = new VfxHeap(
-    {
-      arena: new Uint8Array(fs.readFileSync(new URL(`${uniteStem(s, 1)}.bin`, FIXTURES))),
-      rover: Number(first.rover),
-      menuState: Number(first.menuState),
-      battleBlocks: [Number(first.battleBlocks[0]), Number(first.battleBlocks[1])],
-    },
-    { party: s.partyTag, index: (first.drawIdx + 1) % 2, menuFrames: 19, route: 'Free Will' },
-  );
-  const json = JSON.parse(
-    fs.readFileSync(new URL(`tables/parties/${s.partyTag}.json`, FIXTURES), 'utf8'),
-  );
-  const order = /** @type {string} */ (first.partyOrder)
-    .split(' ')
-    .map((p) => Number(p.split(':')[1]));
-  const characters = order.map((id) =>
-    structuredClone(json.find((/** @type {any} */ c) => c.id === id)),
-  );
+  const { heap, characters } = recordedStart(uniteStem(s, 1), s.partyTag);
   const rng = new RNG(0);
   const battle = new Battle({
     party: PlayerParty.fromCharacterJSON(characters),

@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import RNG from '../../lib/rng.js';
-import VfxHeap from '../../lib/Game/Heap/VfxHeap.js';
+import { recordedStart } from './recordedStart.js';
 import Enemy from '../../lib/Game/Battle/Enemy.js';
 import { EnemyParty, PlayerParty } from '../../lib/Game/Battle/Party.js';
 import Battle from '../../lib/Game/Battle/Battle.js';
@@ -37,30 +37,9 @@ export const otherStem = (party, kind, file = '') =>
 export function playUniteOther(party, kind, { spell, speed, rounds } = {}) {
   const partyTag = `UX-09-${party}`;
   const stem = otherStem(party, kind, 'r1_prompt');
-  const sidecar = JSON.parse(fs.readFileSync(new URL(`${stem}.json`, FIXTURES), 'utf8'));
-  const heap = new VfxHeap(
-    {
-      arena: new Uint8Array(fs.readFileSync(new URL(`${stem}.bin`, FIXTURES))),
-      rover: Number(sidecar.rover),
-      menuState: Number(sidecar.menuState),
-      battleBlocks: [Number(sidecar.battleBlocks[0]), Number(sidecar.battleBlocks[1])],
-    },
-    {
-      party: speed ? `${partyTag}-${speed}` : partyTag,
-      index: (sidecar.drawIdx + 1) % 2,
-      menuFrames: 19,
-      route: 'Free Will',
-    },
-  );
-  const json = JSON.parse(
-    fs.readFileSync(new URL(`tables/parties/${partyTag}.json`, FIXTURES), 'utf8'),
-  );
-  const order = /** @type {string} */ (sidecar.partyOrder)
-    .split(' ')
-    .map((s) => Number(s.split(':')[1]));
-  const characters = order.map((id) =>
-    structuredClone(json.find((/** @type {any} */ c) => c.id === id)),
-  );
+  const { heap, characters } = recordedStart(stem, partyTag, {
+    heapParty: speed ? `${partyTag}-${speed}` : partyTag,
+  });
   const rng = new RNG(0);
   const battle = new Battle({
     party: PlayerParty.fromCharacterJSON(characters),

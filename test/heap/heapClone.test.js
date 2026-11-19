@@ -37,4 +37,33 @@ describe('VfxHeap.clone', () => {
         assert.deepStrictEqual(copy[key], heap[key], key);
     }
   });
+
+  // (`uniteMove` points into `pendingMoves`, and the Unite's icons and death cut replace the entry: the copy's pointer follows its own list, the original's stays)
+  it('copies a Unite that is running: its pointer into the moves, the icons it gained and the cut a death makes', () => {
+    const heap = newHeap();
+    assert.ok(heap.partyUnite({ uniteKey: 'FISHERMAN', member: 0, tick: 10, participants: 2 }));
+    const copy = heap.clone();
+    for (const key of Object.keys(heap)) {
+      assert.ok(key in copy, `${key} is cloned`);
+      if (key !== 'state' && key !== '_preEnemyState')
+        assert.deepStrictEqual(copy[key], heap[key], key);
+    }
+    assert.ok(
+      copy.pendingMoves.includes(copy.uniteMove),
+      "the copy's pointer is into its own moves",
+    );
+    copy.uniteIcon({ member: 0, tick: 20 });
+    assert.equal(copy.uniteMove.uniteIcons.landed.length, 1);
+    assert.ok(copy.pendingMoves.includes(copy.uniteMove), 'and still is, after an icon');
+    assert.equal(heap.uniteMove.uniteIcons.landed.length, 0, 'the original gained no icon');
+
+    const arrows = newHeap();
+    assert.ok(
+      arrows.partyUnite({ uniteKey: 'WILD_ARROW_SYLVINA', member: 0, tick: 10, participants: 2 }),
+    );
+    const cut = arrows.clone();
+    cut.uniteDeath({ at: 100 });
+    assert.equal(cut.pendingMoves.at(-1)?.deathAt, 100);
+    assert.equal(arrows.pendingMoves.at(-1)?.deathAt, undefined, 'the original is not cut');
+  });
 });

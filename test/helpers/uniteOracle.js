@@ -1,6 +1,5 @@
-import fs from 'node:fs';
 import RNG from '../../lib/rng.js';
-import VfxHeap from '../../lib/Game/Heap/VfxHeap.js';
+import { recordedStart } from './recordedStart.js';
 import Enemy from '../../lib/Game/Battle/Enemy.js';
 import { EnemyParty, PlayerParty } from '../../lib/Game/Battle/Party.js';
 import Battle from '../../lib/Game/Battle/Battle.js';
@@ -12,7 +11,6 @@ import { defend, rune } from './heapScenarios.js';
 
 // The two Unite parties of ASK 110 / 120 on two Kobolds (bow): the first prompt of round 1 (oracle_unite_kobold2), the Unite in round 1 and the five casts in round 2, with no recorded hit frame.
 // `U-00-slow` is McDohl, Pahn, Gremio (the Fight menu's slot order Pahn, McDohl, Gremio) and plays Talisman; `UL-03-slow` is McDohl, Luc, Kirkis, Stallion, Sylvina and plays the Elf Unite (the recording's "Wild Arrow").
-const FIXTURES = new URL('../fixtures/heap/', import.meta.url);
 
 /** @type {Record<string, { control: string, uniteKey: string, members: number[], casts: Record<string, [number, number, number][]> }>} */
 export const UNITE_PARTIES = {
@@ -56,27 +54,7 @@ export const UNITE_PARTIES = {
 export function startUnite(partyTag, seed, monster = 'kobold2') {
   const spec = UNITE_PARTIES[partyTag];
   const stem = `oracle_unite_${monster}/${monster}-${spec.control}_${partyTag}_${seed}_r1_prompt`;
-  const sidecar = JSON.parse(fs.readFileSync(new URL(`${stem}.json`, FIXTURES), 'utf8'));
-  const heap = new VfxHeap(
-    {
-      arena: new Uint8Array(fs.readFileSync(new URL(`${stem}.bin`, FIXTURES))),
-      rover: Number(sidecar.rover),
-      menuState: Number(sidecar.menuState),
-      battleBlocks: [Number(sidecar.battleBlocks[0]), Number(sidecar.battleBlocks[1])],
-    },
-    // (the heap's index is the draw buffer's at the first confirm: the recorded prompt's plus the odd number of frames the confirm comes after it; with it the Banshee's ring words are exact in every party)
-    { party: partyTag, index: (sidecar.drawIdx + 1) % 2, menuFrames: 19, route: 'Free Will' },
-  );
-  const json = JSON.parse(
-    fs.readFileSync(new URL(`tables/parties/${partyTag}.json`, FIXTURES), 'utf8'),
-  );
-  // (the Fight menu's slot order, "slot:id:...", not the file's)
-  const order = /** @type {string} */ (sidecar.partyOrder)
-    .split(' ')
-    .map((s) => Number(s.split(':')[1]));
-  const characters = order.map((id) =>
-    structuredClone(json.find((/** @type {any} */ c) => c.id === id)),
-  );
+  const { heap, characters } = recordedStart(stem, partyTag);
   const rng = new RNG(0);
   const battle = new Battle({
     party: PlayerParty.fromCharacterJSON(characters),
@@ -97,7 +75,7 @@ export function startUnite(partyTag, seed, monster = 'kobold2') {
 /**
  * Round 1 (the Unite, or the control's Defends) then the cast in round 2: the heap's prediction of the cast's words and its RNG call count.
  * @param {string} partyTag @param {string} seed @param {string} spell @param {boolean | 'boar'} unite - 'boar': Pahn casts his Boar Rune in round 1 (ASK 125, the Command Rune's Unbalanced)
- * @param {'kobold2' | 'banshee'} [monster] @param {(round: number, heap: VfxHeap, battle: Battle) => void} [onRound] - called after each round
+ * @param {'kobold2' | 'banshee'} [monster] @param {(round: number, heap: import('../../lib/Game/Heap/VfxHeap.js').default, battle: Battle) => void} [onRound] - called after each round
  * @param {number} [castRound] - the round of the cast (the rounds between are all Defend)
  */
 export function castAfterRound(

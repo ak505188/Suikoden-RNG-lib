@@ -2583,5 +2583,44 @@
       "free": 0,
       "menu": 94
     }
+  },
+  {
+    "name": "bandit_green",
+    "label": "Bandit green group",
+    "dir": "oracle_bandit_green_slow",
+    "enemies": [
+      "BANDIT_GREEN",
+      "BANDIT_GREEN"
+    ],
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 227
+    }
+  },
+  {
+    "name": "bandit_green",
+    "label": "Bandit green group, fast party",
+    "dir": "oracle_bandit_green_fast",
+    "enemies": [
+      "BANDIT_GREEN",
+      "BANDIT_GREEN"
+    ],
+    "fast": true,
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 229
+    }
   }
 ]

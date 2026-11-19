@@ -796,5 +796,15 @@
   "casts": 45,
   "unknown": 0,
   "bySpell": {}
+ },
+ "bandit_green": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "bandit_green/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

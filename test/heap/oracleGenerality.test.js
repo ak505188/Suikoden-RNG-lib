@@ -49,8 +49,6 @@ for (const oracle of ORACLES) {
         'BlackShadow',
         'Hell',
       ])) {
-        // (a spell the registry lists as open for the package: its cast reads one word wrong, see the package's note in lib/Game/Heap/README.md; it is not tested, not hidden)
-        if (/** @type {any} */ (oracle).openSpells?.includes(spell)) continue;
         for (const seed of Object.keys(live[spell] ?? {})) {
           it(`${spell} seed ${seed}: no known word is wrong`, () => {
             const sim = cast(seed, before, spell);

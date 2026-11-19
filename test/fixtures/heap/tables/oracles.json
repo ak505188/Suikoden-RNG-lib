@@ -2081,10 +2081,7 @@
     "gap": {
       "free": 22,
       "menu": 1006
-    },
-    "openSpells": [
-      "Explosion"
-    ]
+    }
   },
   {
     "name": "ghost_armor",
@@ -2103,10 +2100,7 @@
     "gap": {
       "free": 22,
       "menu": 1006
-    },
-    "openSpells": [
-      "Explosion"
-    ]
+    }
   },
   {
     "name": "furfur",

@@ -45,9 +45,9 @@ const libName = (csvName) =>
  */
 export const MANUAL = {
   Hell: {
-    lag: 441,
+    lag: 444,
     source:
-      'ASK 63: the death flag comes 890 frames after the cast, 449 ticks (ASK 128: the round never completes)',
+      'ASK 128: 444 lag frames between the cast start and the first round-end allocation (the round never completes: Hell kills every enemy, whatever its HP, and the battle ends); ASK 63 had 441 to the death flag',
   },
 };
 

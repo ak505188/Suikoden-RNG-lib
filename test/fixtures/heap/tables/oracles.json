@@ -2659,5 +2659,56 @@
       "free": 0,
       "menu": 352
     }
+  },
+  {
+    "name": "soldier_ant",
+    "label": "Soldier Ant group",
+    "dir": "oracle_soldier_ant_slow",
+    "enemies": [
+      "SOLDIER_ANT",
+      "SOLDIER_ANT",
+      "SOLDIER_ANT",
+      "SOLDIER_ANT",
+      "SOLDIER_ANT",
+      "SOLDIER_ANT"
+    ],
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 1073
+    },
+    "seeds": [
+      "9e3779b1",
+      "3c6ef362"
+    ]
+  },
+  {
+    "name": "soldier_ant",
+    "label": "Soldier Ant group, fast party",
+    "dir": "oracle_soldier_ant_fast",
+    "enemies": [
+      "SOLDIER_ANT",
+      "SOLDIER_ANT",
+      "SOLDIER_ANT",
+      "SOLDIER_ANT",
+      "SOLDIER_ANT",
+      "SOLDIER_ANT"
+    ],
+    "fast": true,
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 1159
+    }
   }
 ]

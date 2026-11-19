@@ -816,5 +816,19 @@
   "casts": 45,
   "unknown": 0,
   "bySpell": {}
+ },
+ "soldier_ant": {
+  "casts": 45,
+  "unknown": 9,
+  "bySpell": {
+   "Explosion": 9
+  }
+ },
+ "soldier_ant/fast": {
+  "casts": 45,
+  "unknown": 9,
+  "bySpell": {
+   "Explosion": 9
+  }
  }
 }

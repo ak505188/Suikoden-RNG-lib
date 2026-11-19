@@ -1,0 +1,28 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x8018a390", "0x80188c18"],
+  "build": "v10",
+  "drawIdx": 1,
+  "fight": "soldier_ant, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018da78", "0x8018da08", "0x8018d898", "0x8018d728", "0x8018db50", "0x8018d660", "0x8018d628", "0x8018d4b8", "0x8018d348", "0x8018d6c8", "0x8018d290", "0x8018d260", "0x8018d0f0", "0x8018cf80", "0x8018d2e8", "0x8018ced0", "0x8018cea0", "0x8018cd30", "0x8018cbc0", "0x8018cf20", "0x8018caf0", "0x8018cab0", "0x8018c940", "0x8018c7d0", "0x8018cb60", "0x8018c730", "0x8018c708", "0x8018c598", "0x8018c428", "0x8018c770", "0x8018c3a0", "0x8018c388", "0x8018c218", "0x8018c0a8", "0x8018c3c8", "0x8018bed8", "0x8018be18", "0x8018bca8", "0x8018bb38", "0x8018c048", "0x8018bb08", "0x8018dbb0", "0x8018a390", "0x80188c18"],
+  "file": "soldier_ant_L-fire_daa66d13_r3_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7603]],
+  "freeListRaw": [["0x80182000", 3458]],
+  "menuState": "0x8018dbb0",
+  "moment": "Fight prompt of round 3",
+  "name": "soldier_ant_L-fire_daa66d13_r3_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire",
+  "previousRoundTiming": {
+    "drawIdxEnd": 1,
+    "drawIdxStart": 1,
+    "frames": 410,
+    "lag": 0,
+    "lagAt": "-",
+    "ticks": 410
+  },
+  "round": 3,
+  "rover": "0x80182000",
+  "seed": "0xdaa66d13"
+}

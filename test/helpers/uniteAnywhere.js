@@ -60,7 +60,7 @@ export const CASTS = {
   },
 };
 
-/** @typedef {{ scene: string, tag: string, partyTag: string, variant?: string, uniteRound?: number, seed?: string, hp1?: string[], enemyHp?: number[], native?: boolean, attack?: string, command?: { key: string, runeId: number, slot: number } }} UniteScene `command`: a Command Rune cast in round 1 instead of the Unite (ASK 130: Valeria's Falcon Rune), `enemyHp`: each enemy's HP (the maximum stays 30000, the monsters' own when `native`), `attack`: the member key who Attacks the first enemy in the Unite's round (ASK 125 item 5b: the target dies first); `hp1`: the members whose HP is 1 at round 1 (ASK 125 item 5); a Unite with a member down falls back to Defend, as in the game */
+/** @typedef {{ scene: string, tag: string, partyTag: string, variant?: string, uniteRound?: number, seed?: string, hp1?: string[], enemyHp?: number[], native?: boolean, forceUnite?: boolean, attack?: string, command?: { key: string, runeId: number, slot: number } }} UniteScene `command`: a Command Rune cast in round 1 instead of the Unite (ASK 130: Valeria's Falcon Rune), `enemyHp`: each enemy's HP (the maximum stays 30000, the monsters' own when `native`), `attack`: the member key who Attacks the first enemy in the Unite's round (ASK 125 item 5b: the target dies first); `hp1`: the members whose HP is 1 at round 1 (ASK 125 item 5); a Unite with a member down falls back to Defend, as in the game */
 
 /** @param {UniteScene} s @param {number} r */
 export const uniteStem = (s, r) =>
@@ -109,6 +109,8 @@ export function playUniteAnywhere(s, { spell, rounds } = {}) {
     if (!s.native) e.stats = { ...e.stats, HP: 30000 };
     e.HP = s.enemyHp?.[i] ?? (s.native ? e.stats.HP : 30000);
   });
+  // (the recorder forced the Unite on the survivors of a dead participant: the menu would not offer it, so the plan check is off for those scenes)
+  if (s.forceUnite) battle.party.checkUnites = () => {};
   const out = { calls: -1, pred: /** @type {any} */ (null) };
   let on = false;
   if (spell) {
@@ -157,7 +159,7 @@ export function playUniteAnywhere(s, { spell, rounds } = {}) {
       actions[idx(s.attack)] = { type: ACTION_TYPES.ATTACK, target: 0 };
     // (a participant who died in an earlier round: the menu would not offer the Unite; the recording chose it, and it fell back to Defend)
     const down = def.participants.some((key) => battle.party.combatants[idx(key)].outOfFight);
-    if (k === uniteRound && !down)
+    if (k === uniteRound && (!down || s.forceUnite))
       for (const key of def.participants)
         actions[idx(key)] = { type: ACTION_TYPES.UNITE, uniteKey, target: 0 };
     if (spell && k === uniteRound + 1) {

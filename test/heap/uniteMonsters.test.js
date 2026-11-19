@@ -2,16 +2,22 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { liveList, liveWords } from '../helpers/heapAfterMoves.js';
-import { CASTS, SEED, playUniteAnywhere, uniteAnywhereArena } from '../helpers/uniteAnywhere.js';
+import {
+  CASTS,
+  SEED,
+  playUniteAnywhere,
+  uniteAnywhereArena,
+  uniteStem,
+} from '../helpers/uniteAnywhere.js';
 
 // ASK 125 items 2, 3, 5 and 6: the character Unites on a Clay Doll, a Wyvern, three Rock Busters and six weak monsters (Holly Boys), and the Talisman and the Fisherman in rounds 1, 2 and 3 (all Defend before them),
 // the slow parties, the monsters' HP rigged to 30000. The Unite's own events do not depend on the monster or the round: the round has the recorded length (the scene's own offset: 0 on the Wyvern, 1 elsewhere), the next
 // prompt's layout and free memory are the recording's, nothing is flagged, and the five casts after it have no known word wrong and the recorded RNG counts. Open: the Fight menu's words after the Wyvern's and the
 // Rock Busters' rounds, which the menu model (the monsters' name rows, the Wyvern's Wind objects) does not reproduce: the counts are pinned; the Beat'em Up's Thor after them reads one of those words.
 // Also here: the other 25 Unites in the fast and mixed parties (ASK 130 part 2: all exact in layout, free memory and casts; the Martial Arts' menu words are the slow party's 745, the Wild Arrow with Rubi
-// is 1 tick and the Master Pupil in the mixed party 9 ticks too long); the Talisman in the fast, mixed and slow Talisman parties (item 3); a Unite after a participant died in an earlier round (item 5a: the Kobolds' attacks killed Cleo in 5 of 7 seeds, the Unite then falls back to
-// Defend, and a party member's death allocates nothing: the arenas after both rounds are exact with nothing flagged; the round's length is not asserted: the Defend round after the death is 6 to 30 ticks short in the
-// simulator, an open question of the Kobolds' attacks); and the Talisman whose target McDohl's Attack kills first (item 5b: it hits the other Kobold).
+// is 1 tick too long; the Master Pupil in the mixed party was 9 until ASK 131: its participants' busy times were swapped, so a Kobold's target scan took McDohl); the Talisman in the fast, mixed and slow Talisman parties (item 3); a Unite after a participant died in an earlier round (item 5a: the Kobolds' attacks killed Cleo in 5 of 7 seeds, the Unite then falls back to
+// Defend, and a party member's death allocates nothing: the arenas after both rounds are exact with nothing flagged, and round 2 has the recorded length: the survivors' Unite attempt, which the recorder forced and the menu would not offer (`forceUnite`), waits until every
+// busy byte is clear and then fails to Defend, so the order rolls come late; ASK 131 traced it, and the 6 to 30 ticks the Defend round was short were the harness turning those Unite commands into Defends); and the Talisman whose target McDohl's Attack kills first (item 5b: it hits the other Kobold).
 const TAGS = /** @type {[string, string][]} */ ([
   ['U00Talisman', 'U-00-slow'],
   ['U01Fisherman', 'UX-01-slow'],
@@ -22,8 +28,8 @@ const TAGS = /** @type {[string, string][]} */ ([
 ]);
 /** the simulator's last tick + 22 over the recorded ticks, by scene */
 const OFFSET = { claydoll: 1, wyvern: 0, rb3: 1, six: 1, kobold2: 1 };
-/** The rounds the simulator still gets a few ticks wrong: ASK 130's Wild Arrow with Rubi (1 long, fast and mixed) and Master Pupil in the mixed party (9 long) @type {Record<string, number>} */
-const TICKS_EXTRA = { U19_Kirkis_Rubi_fast: 1, U19_Kirkis_Rubi_mix: 1, U31_Hero_Kai_mix: 9 };
+/** The rounds the simulator still gets ticks wrong (none now: the Wild Arrow with Rubi was 1 long until ASK 132, see the Unbalanced roll in PartyActions.js) */
+const TICKS_EXTRA = /** @type {Record<string, number>} */ ({});
 /** @type {Record<string, number>} the wrong words of the Fight menu at the next prompt */
 const MENU_WRONG = {
   'kobold2/U29_Eikei_Pahn': 745,
@@ -169,11 +175,14 @@ describe('a Unite after a participant died (Cleo, Eileen and Valeria at 1 HP in 
       seed,
       hp1: ['CLEO', 'EILEEN', 'VALERIA'],
       uniteRound: 2,
+      forceUnite: true,
     };
-    it(`seed ${seed}: the arenas after round 1 and round 2 are the recording's, nothing flagged`, () => {
+    it(`seed ${seed}: the arenas after round 1 and round 2 are the recording's, round 2 the recorded length, nothing flagged`, () => {
       for (const round of [1, 2]) {
-        const { heap } = playUniteAnywhere(scene, { rounds: round });
-        const { report } = uniteAnywhereArena(scene, heap, round + 1);
+        const { heap, battle } = playUniteAnywhere(scene, { rounds: round });
+        const { report, ticks } = uniteAnywhereArena(scene, heap, round + 1);
+        // (the recording has round 2's length only: the survivors' Unite waits for every busy byte and fails; ASK 131)
+        if (round === 2) assert.equal(battle.turn.tick + 22 - ticks, 1, 'round 2 length');
         assert.equal(report.layoutDiffers, 0, `round ${round}`);
         assert.equal(report.byKind.free.wrong, 0);
         assert.equal(report.byKind.menu.wrong, 0);
@@ -189,6 +198,7 @@ describe('a Unite after a participant died (Cleo, Eileen and Valeria at 1 HP in 
       seed: '3c6ef362',
       hp1: ['CLEO', 'EILEEN', 'VALERIA'],
       uniteRound: 2,
+      forceUnite: true,
     },
     '',
     'the casts after seed 3c6ef362 (Cleo dead)',
@@ -251,3 +261,23 @@ const SPEED_SCENES = fs
   .sort((a, b) => (a.tag + a.variant).localeCompare(b.tag + b.variant));
 for (const scene of SPEED_SCENES)
   describeScene(scene, '', `${scene.tag}${scene.variant} (${scene.partyTag}), two Kobolds`);
+
+// The party's and the enemies' HP after round 1 are the recording's in all 50 runs: the Unite's damage, and the Kobolds' targets and hits, which follow the turn order's rolls, the participants' busy windows (ASK 131,
+// where the Master Pupil's two busy times were swapped and McDohl, busy in his Unite, was scanned) and the rolls the participants' Unbalanced status draws when their scripts end (ASK 132: the Wild Arrows and the Flash
+// drew none, so the Kobolds' damage rolls were 1 to 3 draws off; the Pretty Boy's damage was 16% under until Alen's Fire Sword had its element).
+describe('the party and the enemies after the Unite round, fast and mixed parties (ASK 130 part 2, ASK 131)', () => {
+  for (const scene of SPEED_SCENES) {
+    const name = `${scene.tag}${scene.variant}`;
+    it(`${name}: the HP is the recording's`, () => {
+      const { battle } = playUniteAnywhere(scene, { rounds: 1 });
+      const sidecar = JSON.parse(
+        fs.readFileSync(
+          new URL(`../fixtures/heap/${uniteStem(scene, 2)}.json`, import.meta.url),
+          'utf8',
+        ),
+      );
+      assert.equal(battle.party.combatants.map((c) => c.HP).join(), sidecar.partyHpAfter);
+      assert.equal(battle.enemies.combatants.map((c) => c.HP).join(), sidecar.enemyHpAfter);
+    });
+  }
+});

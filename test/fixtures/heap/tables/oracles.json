@@ -2021,5 +2021,48 @@
       "free": 0,
       "menu": 274
     }
+  },
+  {
+    "name": "killer_rabbit",
+    "label": "Killer Rabbit group",
+    "dir": "oracle_killer_rabbit_slow",
+    "enemies": [
+      "KILLER_RABBIT",
+      "KILLER_RABBIT",
+      "KILLER_RABBIT",
+      "BEAST_COMMANDER"
+    ],
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 82
+    }
+  },
+  {
+    "name": "killer_rabbit",
+    "label": "Killer Rabbit group, fast party",
+    "dir": "oracle_killer_rabbit_fast",
+    "enemies": [
+      "KILLER_RABBIT",
+      "KILLER_RABBIT",
+      "KILLER_RABBIT",
+      "BEAST_COMMANDER"
+    ],
+    "fast": true,
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 82
+    }
   }
 ]

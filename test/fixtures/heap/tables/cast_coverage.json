@@ -624,5 +624,15 @@
   "casts": 27,
   "unknown": 0,
   "bySpell": {}
+ },
+ "killer_rabbit": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "killer_rabbit/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

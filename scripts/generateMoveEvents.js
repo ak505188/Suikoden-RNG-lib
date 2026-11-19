@@ -83,6 +83,8 @@ const SPLIT = {
   kobold_mage: { kind: 'KOBOLD_MAGE', unowned: true },
   // (the Whip Master's only move in 36 rounds, the lib's AI chooses its Command every round: the three Hell Hounds' attacks, whose effect blocks no slot owns)
   whip_master: { kind: 'WHIP_MASTER', unowned: true, name: 'Command' },
+  // (the Beast Commander's Command, the only move of the 36 rounds: the three Killer Rabbits strike at once and their effect blocks no slot owns)
+  killer_rabbit: { kind: 'BEAST_COMMANDER', unowned: true, name: 'Command' },
   // (the Holly Spirit's own slot: the two Holly Boys are removed in round 1 and nothing else acts after; holly_spirit is the same recording under another name)
   holly_boy_2: { kind: 'HOLLY_SPIRIT', unowned: false },
 };

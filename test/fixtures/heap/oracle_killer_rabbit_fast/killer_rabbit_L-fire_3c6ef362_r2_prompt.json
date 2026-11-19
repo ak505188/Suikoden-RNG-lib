@@ -1,0 +1,28 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x80189828", "0x801880b0"],
+  "build": "v10",
+  "drawIdx": 1,
+  "fight": "killer_rabbit, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018cf38", "0x8018cec8", "0x8018cd58", "0x8018cbe8", "0x8018d010", "0x8018cb08", "0x8018cac0", "0x8018c950", "0x8018c7e0", "0x8018cb88", "0x8018c728", "0x8018c6f8", "0x8018c588", "0x8018c418", "0x8018c780", "0x8018c368", "0x8018c338", "0x8018c1c8", "0x8018c058", "0x8018c3b8", "0x8018bf88", "0x8018bf48", "0x8018bdd8", "0x8018bc68", "0x8018bff8", "0x8018bbc8", "0x8018bba0", "0x8018ba30", "0x8018b8c0", "0x8018bc08", "0x8018b838", "0x8018b820", "0x8018b6b0", "0x8018b540", "0x8018b860", "0x8018b370", "0x8018b2b0", "0x8018b140", "0x8018afd0", "0x8018b4e0", "0x8018afa0", "0x8018d070", "0x80189828", "0x801880b0"],
+  "file": "killer_rabbit_L-fire_3c6ef362_r2_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7243]],
+  "freeListRaw": [["0x80182000", 3093]],
+  "menuState": "0x8018d070",
+  "moment": "Fight prompt of round 2",
+  "name": "killer_rabbit_L-fire_3c6ef362_r2_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire",
+  "previousRoundTiming": {
+    "drawIdxEnd": 1,
+    "drawIdxStart": 1,
+    "frames": 246,
+    "lag": 0,
+    "lagAt": "-",
+    "ticks": 246
+  },
+  "round": 2,
+  "rover": "0x80182000",
+  "seed": "0x3c6ef362"
+}

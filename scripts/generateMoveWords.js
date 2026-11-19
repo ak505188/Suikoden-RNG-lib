@@ -7,23 +7,85 @@ import { deriveMoveTables } from '../lib/Game/Heap/GeneratedMoves.js';
 
 const DIR =
   process.argv[2] ?? '/home/alex/Projects/Suikoden-Bizhawk-HUD/enemy_profiles/vfx_effects';
+const ORACLE_GEN =
+  process.env.ORACLE_GEN ??
+  '/home/alex/Projects/Suikoden-Bizhawk-HUD/enemy_profiles/vfx_effects/oracle_gen';
 
 /** The words the recorded oracles contradict (scripts/calibrateMoveWords.mjs): "ENEMY.move" -> [[allocation index, byte offset], ...] */
 /** @type {Record<string, [number, number][]>} */
 const DROPS = JSON.parse(
   fs.readFileSync(new URL('./data/moveWordDrops.json', import.meta.url), 'utf8'),
 );
-/** @param {[number, [number, number][]][]} table @param {string} name */
+/** @param {[number, [number, number, number?, number?][]][]} table @param {string} name */
 const withoutDrops = (table, name) =>
   table
     .map(
       ([index, words]) =>
-        /** @type {[number, [number, number][]]} */ ([
+        /** @type {[number, [number, number, number?][]]} */ ([
           index,
           words.filter(([offset]) => !DROPS[name]?.some(([i, o]) => i === index && o === offset)),
         ]),
     )
     .filter(([, words]) => words.length > 0);
+
+/**
+ * The addresses the allocations of a sample round had (the `a` lines of the agent's rounds file: frame, size, address, return address), by the order they were made in.
+ * @param {{ rounds: [string, number][] }} type @returns {{ size: number, addr: number, ra: string }[] | undefined}
+ */
+function sampleAllocations(type) {
+  const [stem, round] = type.rounds?.[0] ?? [];
+  if (!stem) return undefined;
+  const file = `${ORACLE_GEN}/${stem}_rounds.txt`;
+  if (!fs.existsSync(file)) return undefined;
+  /** @type {{ size: number, addr: number, ra: string }[]} */
+  const out = [];
+  let inRound = false;
+  for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
+    const header = line.match(/^ROUND (\d+) /);
+    if (header) inRound = Number(header[1]) === round;
+    else if (inRound) {
+      const m = line.match(/^ {2}F\d+ a (\d+) ([0-9a-f]{8}) ([0-9a-f]{8})$/);
+      if (m) out.push({ size: Number(m[1]), addr: parseInt(m[2], 16) >>> 0, ra: m[3] });
+    }
+  }
+  return out;
+}
+
+/**
+ * A move table's pointers into the move's own allocations (the loader's relocated offsets: the 16384-byte block of a Special holds addresses of itself and of the blocks allocated next to it) as offsets from the
+ * allocation they point into, flagged 3 (4 for a link of the ordering table, whose size byte is on top) with that allocation's index (omitted for the word's own): they hold the recorded value only where the blocks lie at the recorded addresses, and follow the blocks
+ * elsewhere (the Strong Arm group's Kobold Mage: its blocks 160 bytes lower than the Kobold Mage group's).
+ * @param {[number, [number, number, number?, number?][]][]} table @param {{ rounds: [string, number][], allocs?: { size: number, ra: string }[] }} type
+ * @returns {[number, [number, number, number?, number?][]][]}
+ */
+function pointersRelative(table, type) {
+  const allocs = sampleAllocations(type);
+  const own = type.allocs?.length ?? 0;
+  if (!allocs) return table;
+  // (the sample round's first allocations are the move's: the table's own, same sizes and return addresses)
+  const ok = (type.allocs ?? []).every(
+    (a, i) => allocs[i]?.size === a.size && allocs[i]?.ra === a.ra,
+  );
+  if (!ok) return table;
+  return table.map(([index, words]) => [
+    index,
+    words.map(([offset, word, partial]) => {
+      if (partial)
+        return /** @type {[number, number, number?, number?]} */ ([offset, word, partial]);
+      const into = (/** @type {number} */ address) =>
+        allocs.slice(0, own).findIndex((a) => address >= a.addr && address < a.addr + a.size);
+      // (a link in the packets' ordering table: the size byte on top and the address, the arena's, in the low 24 bits: flag 4, the offset taken from the block's low 24 bits)
+      const tagged = word >>> 24 !== 0x80 && word >>> 24 < 0x20;
+      const j = into(tagged ? (0x80000000 | (word & 0xffffff)) >>> 0 : word);
+      if (j < 0) return /** @type {[number, number, number?, number?]} */ ([offset, word]);
+      const base = tagged ? allocs[j].addr & 0xffffff : allocs[j].addr;
+      const flag = tagged ? 4 : 3;
+      return j === index
+        ? /** @type {[number, number, number?, number?]} */ ([offset, word - base, flag])
+        : /** @type {[number, number, number?, number?]} */ ([offset, word - base, flag, j]);
+    }),
+  ]);
+}
 
 /** The move types by enemy file and allocation count: [enemy key, move name] (the simulator's ENEMY_MOVE_EVENTS names) */
 /** @type {Record<string, Record<number, [string, string]>>} */
@@ -52,7 +114,7 @@ function keepWord(w, alloc, enemy) {
   return !(enemy === 'WYVERN' && w[0] === 12 && alloc.size === 40 && alloc.ra === '800e2084');
 }
 
-/** @type {Record<string, Record<string, [number, [number, number][]][]>>} */
+/** @type {Record<string, Record<string, [number, [number, number, number?, number?][]][]>>} */
 const out = {};
 for (const [file, moves] of Object.entries(MOVES)) {
   const types = JSON.parse(fs.readFileSync(`${DIR}/ask45_${file}_words_v10.json`, 'utf8'));
@@ -60,7 +122,7 @@ for (const [file, moves] of Object.entries(MOVES)) {
     const move = moves[/** @type {keyof typeof moves} */ (type.signature_len)];
     if (!move) continue;
     const [enemy, name] = move;
-    /** @type {[number, [number, number][]][]} */
+    /** @type {[number, [number, number, number?, number?][]][]} */
     const table = [];
     for (const alloc of type.allocs) {
       const words = alloc.words
@@ -68,7 +130,7 @@ for (const [file, moves] of Object.entries(MOVES)) {
         .map((/** @type {[number, string, string]} */ w) => [w[0], parseInt(w[2], 16) >>> 0]);
       if (words.length) table.push([alloc.index, words]);
     }
-    (out[enemy] ??= {})[name] = table;
+    (out[enemy] ??= {})[name] = pointersRelative(table, type);
   }
 }
 
@@ -196,7 +258,7 @@ for (const [file, moves] of Object.entries(MOVES)) {
               b.samples - a.samples,
           )[0];
       if (!type) continue;
-      /** @type {[number, [number, number][]][]} */
+      /** @type {[number, [number, number, number?, number?][]][]} */
       const table = [];
       for (const alloc of type.allocs) {
         const words = alloc.words
@@ -207,7 +269,7 @@ for (const [file, moves] of Object.entries(MOVES)) {
       // (a missed Attack's table states a wrong word in the Death Boar, Death Machine, Kobold, Ninja, Earth Golem and Rock Buster oracles, and the Ninja's Special: events only there)
       if (name === 'Special' && key.startsWith('NINJA')) continue;
       if (table.length && !SKIP.has(`${key}.${name}`)) {
-        (out[key] ??= {})[name === 'Attack' ? 'AttackMiss' : name] = table;
+        (out[key] ??= {})[name === 'Attack' ? 'AttackMiss' : name] = pointersRelative(table, type);
       }
     }
   }
@@ -222,8 +284,8 @@ fs.writeFileSync(
   `/**
  * The words an enemy move leaves in the blocks it allocated, per allocation (ASK 45; Suikoden-Bizhawk-HUD enemy_profiles/vfx_effects/ask45_moves.py over the recorded
  * oracles): only the words the move wrote with one value in every recorded sample (position independent). Generated by scripts/generateMoveWords.js.
- * enemy key -> move -> [allocation index of the move, [[byte offset, word]]]
- * @type {Record<string, Record<string, [number, [number, number][]][]>>}
+ * enemy key -> move -> [allocation index of the move, [[byte offset, word, flag?, allocation?]]] (flag 3: the word is an offset from an allocation of the move, the word's own or the one at the fourth element: a pointer into it)
+ * @type {Record<string, Record<string, [number, [number, number, number?, number?][]][]>>}
  */
 export const ENEMY_MOVE_WORDS = ${body};
 `,

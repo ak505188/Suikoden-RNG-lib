@@ -12,10 +12,11 @@ import {
 
 // ASK 125 items 2, 3, 5 and 6: the character Unites on a Clay Doll, a Wyvern, three Rock Busters and six weak monsters (Holly Boys), and the Talisman and the Fisherman in rounds 1, 2 and 3 (all Defend before them),
 // the slow parties, the monsters' HP rigged to 30000. The Unite's own events do not depend on the monster or the round: the round has the recorded length (the scene's own offset: 0 on the Wyvern, 1 elsewhere), the next
-// prompt's layout and free memory are the recording's, nothing is flagged, and the five casts after it have no known word wrong and the recorded RNG counts. Open: the Fight menu's words after the Wyvern's and the
-// Rock Busters' rounds, which the menu model (the monsters' name rows, the Wyvern's Wind objects) does not reproduce: the counts are pinned; the Beat'em Up's Thor after them reads one of those words.
+// prompt's layout and free memory are the recording's, nothing is flagged, and the five casts after it have no known word wrong and the recorded RNG counts. The Fight menu's words after the Wyvern's and the
+// Rock Busters' rounds are the monster's file loader's bytes where the build writes nothing (ASK 134): unknown, not the move table's (`underMoveBlock`), so nothing is known wrong; the Beat'em Up's Thor after
+// them still has one known word wrong (a word that is not the menu object's: open).
 // Also here: the other 25 Unites in the fast and mixed parties (ASK 130 part 2: all exact in layout, free memory and casts; the Martial Arts' menu words are the slow party's 745, the Wild Arrow with Rubi
-// is 1 tick too long; the Master Pupil in the mixed party was 9 until ASK 131: its participants' busy times were swapped, so a Kobold's target scan took McDohl); the Talisman in the fast, mixed and slow Talisman parties (item 3); a Unite after a participant died in an earlier round (item 5a: the Kobolds' attacks killed Cleo in 5 of 7 seeds, the Unite then falls back to
+// was 1 tick too long until ASK 132 (the Unbalanced status roll), and the Master Pupil in the mixed party 9 until ASK 131: its participants' busy times were swapped, so a Kobold's target scan took McDohl); the Talisman in the fast, mixed and slow Talisman parties (item 3); a Unite after a participant died in an earlier round (item 5a: the Kobolds' attacks killed Cleo in 5 of 7 seeds, the Unite then falls back to
 // Defend, and a party member's death allocates nothing: the arenas after both rounds are exact with nothing flagged, and round 2 has the recorded length: the survivors' Unite attempt, which the recorder forced and the menu would not offer (`forceUnite`), waits until every
 // busy byte is clear and then fails to Defend, so the order rolls come late; ASK 131 traced it, and the 6 to 30 ticks the Defend round was short were the harness turning those Unite commands into Defends); and the Talisman whose target McDohl's Attack kills first (item 5b: it hits the other Kobold).
 const TAGS = /** @type {[string, string][]} */ ([
@@ -33,21 +34,6 @@ const TICKS_EXTRA = /** @type {Record<string, number>} */ ({});
 /** @type {Record<string, number>} the wrong words of the Fight menu at the next prompt */
 const MENU_WRONG = {
   'kobold2/U29_Eikei_Pahn': 745,
-  'wyvern/U00Talisman': 65,
-  'wyvern/U01Fisherman': 436,
-  'wyvern/U02WildArrowSylvina': 336,
-  'wyvern/U13Fatal': 69,
-  'wyvern/U27BeatEmUp': 59,
-  'rb3/U01Fisherman': 479,
-  'rb3/U01Fisherman_native': 479,
-  'rb3/U01Fisherman_kill1': 250,
-  'rb3/U02WildArrowSylvina_native': 375,
-  'rb3/U02WildArrowSylvina_kill1': 39,
-  'rb3/U13Fatal_native': 42,
-  'rb3/U13Fatal_kill1': 42,
-  'rb3/U02WildArrowSylvina': 375,
-  'rb3/U13Fatal': 42,
-  'rb3/U27BeatEmUp': 20,
 };
 /** @type {Record<string, number>} the known words wrong in a cast (one of the menu's) */
 const CAST_WRONG = { 'wyvern/U27BeatEmUp/Thor': 1, 'rb3/U27BeatEmUp/Thor': 1 };

@@ -1,6 +1,5 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import { VfxHeap, readHeapDump } from '../../heap.js';
 import { menuBuildWrites, menuParamsFromArena } from '../../lib/Game/Heap/MenuBuild.js';
 

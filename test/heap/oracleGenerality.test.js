@@ -1,26 +1,12 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert';
-import fs from 'node:fs';
-import RNG from '../../lib/rng.js';
-import VfxHeap from '../../lib/Game/Heap/VfxHeap.js';
 import { diffArena } from '../../lib/Game/Heap/ArenaDiff.js';
-import Enemy from '../../lib/Game/Battle/Enemy.js';
-import { EnemyParty, PlayerParty } from '../../lib/Game/Battle/Party.js';
-import Battle from '../../lib/Game/Battle/Battle.js';
-import { STATUS } from '../../lib/Game/Constants.js';
-import { RUNES } from '../../lib/Game/Magic/Runes.js';
-import { CASTS, defend } from '../helpers/heapScenarios.js';
+import { defend } from '../helpers/heapScenarios.js';
 import { liveList, liveWords } from '../helpers/heapAfterMoves.js';
 import { ORACLES } from '../helpers/oracleManifest.js';
 import { startOracle, castOracle, PARTY_TAGS } from '../helpers/oracleStart.js';
-import Rounds from '../fixtures/enemies/crystal_core_lv60_hp5000_rounds.json' with { type: 'json' };
 
 const start = startOracle;
-
-const setRune = (/** @type {Battle} */ battle, /** @type {number} */ i, /** @type {number} */ id) =>
-  battle.party.combatants[i].setRune(
-    /** @type {any} */ (Object.values(RUNES).find((x) => x.id === id)),
-  );
 
 for (const oracle of ORACLES) {
   for (const seed of oracle.seeds ?? ['9e3779b1', '3c6ef362', 'daa66d13']) {

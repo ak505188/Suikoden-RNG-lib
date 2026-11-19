@@ -1,6 +1,5 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert';
-import VfxHeap from '../../lib/Game/Heap/VfxHeap.js';
 import { slowHeap } from '../helpers/heapFixtures.js';
 
 // ASK 98 (Kobold, Banshee, Wyvern, Clay Doll; Viktor's Attack, one round each): a monster other than Neclord that the Attack misses has no VFX heap events at the attack (Banshee,
@@ -10,7 +9,7 @@ const newHeap = () => {
   heap.roundStart();
   return heap;
 };
-const blocks = (/** @type {VfxHeap} */ heap) =>
+const blocks = (/** @type {import('../../lib/Game/Heap/VfxHeap.js').default} */ heap) =>
   JSON.stringify(heap.state.heap.freeList().sort((a, b) => a[0] - b[0]));
 
 describe('a party Attack that a monster other than Neclord dodges or counters (ASK 98)', () => {

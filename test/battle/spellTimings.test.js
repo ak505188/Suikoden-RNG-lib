@@ -13,10 +13,8 @@ import { SPELLS } from '../../lib/Game/Magic/Spells.js';
 import { parseCsv } from '../../scripts/generateSpellLag.js';
 import Rounds from '../fixtures/enemies/crystal_core_lv60_hp5000_rounds.json' with { type: 'json' };
 
-// Every party spell's round length in battle ticks (ASK 128: McDohl casts it in round 2 of the party L-fire-slow, the enemies' HP at 30000, round 1 all Defend; the magic Unites are McDohl and Luc on their
-// Lv4 slots), replayed without a heap against the recorded rounds of the Banshee (two seeds), two Kobolds (two seeds), a Clay Doll and a Wyvern. The simulator's round-complete tick (last tick + 23) is one over the
-// recording's ticks on the Banshee and the Wyvern, two over on the Kobolds and the Clay Doll (the scenes' own offsets, the same for every spell). Open: Water Dragon on the Kobolds (31 / 27 ticks long) and the
-// Clay Doll (171 short), where the order of its two casters against the enemies' turns is not the Banshee's.
+// Every party spell's round length in battle ticks (ASK 128: McDohl casts it in round 2 of the party L-fire-slow, the enemies' HP at 30000, round 1 all Defend; the magic Unites are two members on their Lv4 slots: McDohl and Luc, Viktor and Luc for Water Dragon), replayed without a heap against the recorded rounds of the Banshee (two seeds), two Kobolds (two seeds), a Clay Doll and a Wyvern. The simulator's round-complete tick (last tick + 23) is one over the
+// recording's ticks on the Banshee and the Wyvern, two over on the Kobolds and the Clay Doll (the scenes' own offsets, the same for every spell).
 const run = /** @type {any} */ (Rounds).runs.find(
   (/** @type {any} */ r) => r.scenario === 'kill_spell',
 );
@@ -35,16 +33,29 @@ const ENEMIES = {
 };
 /** the simulator's tick over the recorded ticks, per scene */
 const OFFSET = { banshee: 1, kobold2: 2, claydoll: 2, wyvern: 1, crystalcore: 2, neclord: 2 };
-/** the rune ids of a magic Unite's two casters (McDohl, Luc), both on their Lv4 slot */
+/** a magic Unite's two casters: [member, rune id] each, both on their Lv4 slot (McDohl 0, Viktor 1, Luc 3; Water Dragon is Viktor's Wind rune and Luc's Water rune, as in ASK 124) */
 const UNITE = {
-  'Scorched Earth': [2, 6],
-  'Storm Fang': [4, 6],
-  'Blazing Camp': [2, 5],
-  Thor: [5, 3],
-  'Water Dragon': [4, 3],
+  'Scorched Earth': [
+    [0, 2],
+    [3, 6],
+  ],
+  'Storm Fang': [
+    [0, 4],
+    [3, 6],
+  ],
+  'Blazing Camp': [
+    [0, 2],
+    [3, 5],
+  ],
+  Thor: [
+    [0, 5],
+    [3, 3],
+  ],
+  'Water Dragon': [
+    [1, 4],
+    [3, 3],
+  ],
 };
-/** Open: Water Dragon's two casters act at other points of the round than on the Banshee */
-const OPEN = new Set(['Water Dragon/kobold2', 'Water Dragon/claydoll']);
 const norm = (/** @type {string} */ s) => s.toLowerCase().replace(/[^a-z]/g, '');
 const runes = Object.values(RUNES);
 
@@ -67,7 +78,6 @@ describe('the spells, in battle ticks, on every recorded scene', () => {
     const key = `${spell.name}/${r.scene}/${r.seed}`;
     if (seen.has(key)) continue; // (the same spell cast from a second rune's slot is the same round)
     seen.add(key);
-    if (OPEN.has(`${spell.name}/${r.scene}`)) continue;
     it(`${spell.name} on ${r.scene} (${r.seed}): ${r.ticks} ticks`, () => {
       const characters = structuredClone(run.characters);
       characters[0].stats.SPD = 1;
@@ -98,10 +108,9 @@ describe('the spells, in battle ticks, on every recorded scene', () => {
         c.MP = [9, 9, 9, 9];
         actions[member] = { type: ACTION_TYPES.RUNE, slot, target: 0 };
       };
-      const pair = /** @type {Record<string, number[]>} */ (UNITE)[spell.name];
+      const pair = /** @type {Record<string, number[][]>} */ (UNITE)[spell.name];
       if (pair) {
-        cast(0, pair[0], 3);
-        cast(3, pair[1], 3);
+        for (const [member, id] of pair) cast(member, id, 3);
       } else {
         const found = /** @type {{ id: number, slot: number }} */ (runeOf(spell));
         cast(0, found.id, found.slot);

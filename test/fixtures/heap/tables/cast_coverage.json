@@ -806,5 +806,15 @@
   "casts": 45,
   "unknown": 0,
   "bySpell": {}
+ },
+ "black_wild_boar": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "black_wild_boar/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

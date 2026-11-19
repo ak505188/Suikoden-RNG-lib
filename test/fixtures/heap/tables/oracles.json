@@ -2429,5 +2429,44 @@
       "free": 0,
       "menu": 110
     }
+  },
+  {
+    "name": "bandit_red",
+    "label": "Bandit red group",
+    "dir": "oracle_bandit_red_slow",
+    "enemies": [
+      "BANDIT_RED",
+      "BANDIT_RED"
+    ],
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 886
+    }
+  },
+  {
+    "name": "bandit_red",
+    "label": "Bandit red group, fast party",
+    "dir": "oracle_bandit_red_fast",
+    "enemies": [
+      "BANDIT_RED",
+      "BANDIT_RED"
+    ],
+    "fast": true,
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 885
+    }
   }
 ]

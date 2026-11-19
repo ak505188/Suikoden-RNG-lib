@@ -736,5 +736,19 @@
   "casts": 45,
   "unknown": 0,
   "bySpell": {}
+ },
+ "bandit_red": {
+  "casts": 45,
+  "unknown": 7,
+  "bySpell": {
+   "Explosion": 7
+  }
+ },
+ "bandit_red/fast": {
+  "casts": 45,
+  "unknown": 5,
+  "bySpell": {
+   "Explosion": 5
+  }
  }
 }

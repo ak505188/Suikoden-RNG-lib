@@ -1902,5 +1902,46 @@
       "3c6ef362",
       "daa66d13"
     ]
+  },
+  {
+    "name": "veteran_soldier_spear",
+    "label": "three Veteran Soldiers, spear",
+    "dir": "oracle_veteran_soldier_spear_slow",
+    "enemies": [
+      "VETERAN_SOLDIER_SPEAR",
+      "VETERAN_SOLDIER_SPEAR",
+      "VETERAN_SOLDIER_SPEAR"
+    ],
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 169
+    }
+  },
+  {
+    "name": "veteran_soldier_spear",
+    "label": "three Veteran Soldiers, spear, fast party",
+    "dir": "oracle_veteran_soldier_spear_fast",
+    "enemies": [
+      "VETERAN_SOLDIER_SPEAR",
+      "VETERAN_SOLDIER_SPEAR",
+      "VETERAN_SOLDIER_SPEAR"
+    ],
+    "fast": true,
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 159
+    }
   }
 ]

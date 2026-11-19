@@ -594,5 +594,15 @@
   "bySpell": {
    "Explosion": 3
   }
+ },
+ "veteran_soldier_spear": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "veteran_soldier_spear/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

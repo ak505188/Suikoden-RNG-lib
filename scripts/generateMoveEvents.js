@@ -80,6 +80,8 @@ const SPLIT = {
   kobold_mage: { kind: 'KOBOLD_MAGE', unowned: true },
   // (the Whip Master's only move in 36 rounds, the lib's AI chooses its Command every round: the three Hell Hounds' attacks, whose effect blocks no slot owns)
   whip_master: { kind: 'WHIP_MASTER', unowned: true, name: 'Command' },
+  // (the Holly Spirit's own slot: the two Holly Boys are removed in round 1 and nothing else acts after; holly_spirit is the same recording under another name)
+  holly_boy_2: { kind: 'HOLLY_SPIRIT', unowned: false },
 };
 
 /**
@@ -132,7 +134,7 @@ function splitKind(types, rounds, keys, split) {
 const out = {};
 // packages whose oracle does not replay yet (their tables would feed the derived ones): the Holly Boys' flee (ASK 140: the effect differs by whether other Holly Boys remain; the lib's AI makes two flee in round 1 where the recording has hit sets, and the fights end early), the others are open (COVERAGE_PLAN.md)
 // (and the N party's packages of ASK 52: oracles only, their moves are the L party's tables')
-const EXCLUDE = new Set(['holly_boy_1', 'holly_boy_2', 'banshee_n', 'devil_armor_n']);
+const EXCLUDE = new Set(['holly_boy_1', 'holly_spirit', 'banshee_n', 'devil_armor_n']);
 for (const file of fs.readdirSync(DIR).filter((f) => /^ask47_.*\.json$/.test(f))) {
   const name = file.slice(6, -5);
   if (EXCLUDE.has(name)) continue;

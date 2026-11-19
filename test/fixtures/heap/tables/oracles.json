@@ -1857,5 +1857,50 @@
       "free": 0,
       "menu": 56
     }
+  },
+  {
+    "name": "holly_boy_2",
+    "label": "a Holly Spirit and two Holly Boys",
+    "dir": "oracle_holly_boy_2_slow",
+    "enemies": [
+      "HOLLY_SPIRIT",
+      "HOLLY_BOY_2",
+      "HOLLY_BOY_2"
+    ],
+    "index": 0,
+    "casts": [
+      1
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 938
+    },
+    "seeds": [
+      "3c6ef362",
+      "daa66d13"
+    ]
+  },
+  {
+    "name": "holly_boy_2",
+    "label": "a Holly Spirit and two Holly Boys, fast party",
+    "dir": "oracle_holly_boy_2_fast",
+    "enemies": [
+      "HOLLY_SPIRIT",
+      "HOLLY_BOY_2",
+      "HOLLY_BOY_2"
+    ],
+    "fast": true,
+    "index": 0,
+    "casts": [
+      1
+    ],
+    "gap": {
+      "free": 54,
+      "menu": 1206
+    },
+    "seeds": [
+      "3c6ef362",
+      "daa66d13"
+    ]
   }
 ]

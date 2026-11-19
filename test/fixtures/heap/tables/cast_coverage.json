@@ -690,5 +690,15 @@
   "casts": 45,
   "unknown": 0,
   "bySpell": {}
+ },
+ "black_elemental": {
+  "casts": 23,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "black_elemental/fast": {
+  "casts": 27,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

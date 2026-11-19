@@ -2000,7 +2000,7 @@
     ],
     "gap": {
       "free": 0,
-      "menu": 273
+      "menu": 295
     }
   },
   {
@@ -2019,7 +2019,7 @@
     ],
     "gap": {
       "free": 0,
-      "menu": 274
+      "menu": 296
     }
   },
   {
@@ -2256,6 +2256,49 @@
     "gap": {
       "free": 0,
       "menu": 745
+    }
+  },
+  {
+    "name": "black_elemental",
+    "label": "Black Elemental group",
+    "dir": "oracle_black_elemental_slow",
+    "enemies": [
+      "BLACK_ELEMENTAL",
+      "BLACK_ELEMENTAL",
+      "BLACK_ELEMENTAL",
+      "SUNSHINE_KING"
+    ],
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 311
+    }
+  },
+  {
+    "name": "black_elemental",
+    "label": "Black Elemental group, fast party",
+    "dir": "oracle_black_elemental_fast",
+    "enemies": [
+      "BLACK_ELEMENTAL",
+      "BLACK_ELEMENTAL",
+      "BLACK_ELEMENTAL",
+      "SUNSHINE_KING"
+    ],
+    "fast": true,
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 311
     }
   }
 ]

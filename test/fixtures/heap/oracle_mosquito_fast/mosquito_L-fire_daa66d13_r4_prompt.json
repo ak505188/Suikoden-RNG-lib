@@ -1,0 +1,28 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x80188960", "0x801871e8"],
+  "build": "v10",
+  "drawIdx": 1,
+  "fight": "mosquito, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018c048", "0x8018bfd8", "0x8018be68", "0x8018bcf8", "0x8018c120", "0x8018bc30", "0x8018bbf8", "0x8018ba88", "0x8018b918", "0x8018bc98", "0x8018b860", "0x8018b830", "0x8018b6c0", "0x8018b550", "0x8018b8b8", "0x8018b4a0", "0x8018b470", "0x8018b300", "0x8018b190", "0x8018b4f0", "0x8018b0c0", "0x8018b080", "0x8018af10", "0x8018ada0", "0x8018b130", "0x8018ad00", "0x8018acd8", "0x8018ab68", "0x8018a9f8", "0x8018ad40", "0x8018a970", "0x8018a958", "0x8018a7e8", "0x8018a678", "0x8018a998", "0x8018a4a8", "0x8018a3e8", "0x8018a278", "0x8018a108", "0x8018a618", "0x8018a0d8", "0x8018c180", "0x80188960", "0x801871e8"],
+  "file": "mosquito_L-fire_daa66d13_r4_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 6765], ["0x8018f408", 60], ["0x8018f688", 90]],
+  "freeListRaw": [["0x8018f688", 90], ["0x80182000", 2620], ["0x8018f408", 60]],
+  "menuState": "0x8018c180",
+  "moment": "Fight prompt of round 4",
+  "name": "mosquito_L-fire_daa66d13_r4_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire",
+  "previousRoundTiming": {
+    "drawIdxEnd": 1,
+    "drawIdxStart": 0,
+    "frames": 207,
+    "lag": 0,
+    "lagAt": "-",
+    "ticks": 207
+  },
+  "round": 4,
+  "rover": "0x8018f688",
+  "seed": "0xdaa66d13"
+}

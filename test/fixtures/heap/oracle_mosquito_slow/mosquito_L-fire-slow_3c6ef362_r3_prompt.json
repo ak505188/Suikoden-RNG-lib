@@ -1,0 +1,28 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x801889d8", "0x80187260"],
+  "build": "v10",
+  "drawIdx": 1,
+  "fight": "mosquito, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018c0e8", "0x8018c078", "0x8018bf08", "0x8018bd98", "0x8018c1c0", "0x8018bcb8", "0x8018bc70", "0x8018bb00", "0x8018b990", "0x8018bd38", "0x8018b8d8", "0x8018b8a8", "0x8018b738", "0x8018b5c8", "0x8018b930", "0x8018b518", "0x8018b4e8", "0x8018b378", "0x8018b208", "0x8018b568", "0x8018b138", "0x8018b0f8", "0x8018af88", "0x8018ae18", "0x8018b1a8", "0x8018ad78", "0x8018ad50", "0x8018abe0", "0x8018aa70", "0x8018adb8", "0x8018a9e8", "0x8018a9d0", "0x8018a860", "0x8018a6f0", "0x8018aa10", "0x8018a520", "0x8018a460", "0x8018a2f0", "0x8018a180", "0x8018a690", "0x8018a150", "0x8018c220", "0x801889d8", "0x80187260"],
+  "file": "mosquito_L-fire-slow_3c6ef362_r3_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 6785], ["0x8018f4a8", 150]],
+  "freeListRaw": [["0x8018f4a8", 150], ["0x80182000", 2635]],
+  "menuState": "0x8018c220",
+  "moment": "Fight prompt of round 3",
+  "name": "mosquito_L-fire-slow_3c6ef362_r3_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire-slow",
+  "previousRoundTiming": {
+    "drawIdxEnd": 1,
+    "drawIdxStart": 1,
+    "frames": 332,
+    "lag": 0,
+    "lagAt": "-",
+    "ticks": 332
+  },
+  "round": 3,
+  "rover": "0x8018f4a8",
+  "seed": "0x3c6ef362"
+}

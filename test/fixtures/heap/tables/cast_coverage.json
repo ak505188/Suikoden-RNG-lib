@@ -710,5 +710,21 @@
   "casts": 45,
   "unknown": 0,
   "bySpell": {}
+ },
+ "mosquito": {
+  "casts": 45,
+  "unknown": 11,
+  "bySpell": {
+   "Explosion": 8,
+   "Thor": 3
+  }
+ },
+ "mosquito/fast": {
+  "casts": 45,
+  "unknown": 10,
+  "bySpell": {
+   "Explosion": 6,
+   "Thor": 4
+  }
  }
 }

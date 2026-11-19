@@ -128,5 +128,12 @@
   "CROW.AttackMiss": [
     [1, 0],
     [1, 24]
+  ],
+  "RED_SOLDIER_ANT.Double Strike": [
+    [2, 0],
+    [2, 12],
+    [2, 20],
+    [2, 40],
+    [2, 52]
   ]
 }

@@ -2339,5 +2339,56 @@
       "free": 0,
       "menu": 124
     }
+  },
+  {
+    "name": "mosquito",
+    "label": "Mosquito group",
+    "dir": "oracle_mosquito_slow",
+    "enemies": [
+      "MOSQUITO",
+      "MOSQUITO",
+      "MOSQUITO",
+      "RED_SOLDIER_ANT"
+    ],
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 50,
+      "menu": 1254
+    },
+    "seeds": [
+      "9e3779b1",
+      "daa66d13"
+    ]
+  },
+  {
+    "name": "mosquito",
+    "label": "Mosquito group, fast party",
+    "dir": "oracle_mosquito_fast",
+    "enemies": [
+      "MOSQUITO",
+      "MOSQUITO",
+      "MOSQUITO",
+      "RED_SOLDIER_ANT"
+    ],
+    "fast": true,
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 266,
+      "menu": 1134
+    },
+    "seeds": [
+      "9e3779b1",
+      "3c6ef362"
+    ]
   }
 ]

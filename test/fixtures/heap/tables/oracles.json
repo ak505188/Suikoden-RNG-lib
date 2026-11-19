@@ -1943,5 +1943,46 @@
       "free": 0,
       "menu": 159
     }
+  },
+  {
+    "name": "veteran_soldier_bow",
+    "label": "Veteran Soldier bow",
+    "dir": "oracle_veteran_soldier_bow_slow",
+    "enemies": [
+      "VETERAN_SOLDIER_BOW",
+      "VETERAN_SOLDIER_BOW",
+      "VETERAN_SOLDIER_BOW"
+    ],
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 288
+    }
+  },
+  {
+    "name": "veteran_soldier_bow",
+    "label": "Veteran Soldier bow, fast party",
+    "dir": "oracle_veteran_soldier_bow_fast",
+    "enemies": [
+      "VETERAN_SOLDIER_BOW",
+      "VETERAN_SOLDIER_BOW",
+      "VETERAN_SOLDIER_BOW"
+    ],
+    "fast": true,
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 257
+    }
   }
 ]

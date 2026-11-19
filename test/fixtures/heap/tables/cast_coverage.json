@@ -604,5 +604,15 @@
   "casts": 45,
   "unknown": 0,
   "bySpell": {}
+ },
+ "veteran_soldier_bow": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "veteran_soldier_bow/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

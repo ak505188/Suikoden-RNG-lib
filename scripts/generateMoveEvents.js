@@ -137,7 +137,14 @@ function splitKind(types, rounds, keys, split) {
 const out = {};
 // packages whose oracle does not replay yet (their tables would feed the derived ones): the Holly Boys' flee (ASK 140: the effect differs by whether other Holly Boys remain; the lib's AI makes two flee in round 1 where the recording has hit sets, and the fights end early), the others are open (COVERAGE_PLAN.md)
 // (and the N party's packages of ASK 52: oracles only, their moves are the L party's tables')
-const EXCLUDE = new Set(['holly_boy_1', 'holly_spirit', 'banshee_n', 'devil_armor_n']);
+// (and the Veteran Soldiers' bow, whose three overlapping shots the extractor's types hold together: its shot is hand-written in EnemyMoveEvents.js, its words are built per shot by generateMoveWords.js)
+const EXCLUDE = new Set([
+  'holly_boy_1',
+  'holly_spirit',
+  'banshee_n',
+  'devil_armor_n',
+  'veteran_soldier_bow',
+]);
 for (const file of fs.readdirSync(DIR).filter((f) => /^ask47_.*\.json$/.test(f))) {
   const name = file.slice(6, -5);
   if (EXCLUDE.has(name)) continue;

@@ -109,6 +109,53 @@ for (const [file, moves] of Object.entries(MOVES)) {
     );
   }
 }
+// The Veteran Soldiers' bow (ASK 140): the extractor's types hold the round's three shots together (a shot's 6-block set 52, 40, 40, 24, 40, 40; a hit's spark 52, 80, 80). A word is a shot's when it
+// is constant in every set of its kind in every type (the sets sit at different positions of the types: the shooters' slots and the hits differ); a hit's table is the set's and the spark's
+{
+  const file = `${DIR}/ask45_veteran_soldier_bow_words_v10.json`;
+  if (fs.existsSync(file)) {
+    const types = JSON.parse(fs.readFileSync(file, 'utf8'));
+    /** @type {Map<string, Map<string, number | null>>} set kind -> "block of the set:offset" -> the one value or null when sets disagree */
+    const seen = new Map();
+    for (const type of types) {
+      /** @type {{ size: number, words: [number, string, string | null][] }[]} */
+      const allocs = type.allocs;
+      for (let p = 0; p < allocs.length;) {
+        const spark = allocs[p].size === 52 && allocs[p + 1]?.size === 80;
+        const kind = spark ? 'spark' : 'set';
+        const length = spark ? 3 : 6;
+        const words = seen.get(kind) ?? new Map();
+        seen.set(kind, words);
+        for (let j = 0; j < length; j++)
+          for (const w of allocs[p + j].words) {
+            const key = `${j}:${w[0]}`;
+            const value = keepWord(w, { size: allocs[p + j].size, ra: '' }, '')
+              ? parseInt(/** @type {string} */ (w[2]), 16) >>> 0
+              : null;
+            words.set(key, !words.has(key) || words.get(key) === value ? value : null);
+          }
+        p += length;
+      }
+    }
+    /** @param {string} kind @param {number} base @returns {[number, [number, number][]][]} */
+    const table = (kind, base) => {
+      /** @type {Map<number, [number, number][]>} */
+      const byBlock = new Map();
+      for (const [key, value] of seen.get(kind) ?? []) {
+        if (value === null) continue;
+        const [j, offset] = key.split(':').map(Number);
+        byBlock.set(base + j, [...(byBlock.get(base + j) ?? []), [offset, value]]);
+      }
+      return [...byBlock]
+        .sort((a, b) => a[0] - b[0])
+        .map(([i, words]) => [i, words.sort((a, b) => a[0] - b[0])]);
+    };
+    out.VETERAN_SOLDIER_BOW = {
+      AttackMiss: table('set', 0),
+      AttackHit: [...table('set', 0), ...table('spark', 6)],
+    };
+  }
+}
 // every other package with a one-kind extractor entry: the table of the allocation count that the derived move's events have (the move name from the labelled types)
 {
   // (moves whose table states a wrong word in an oracle: left to the events only; SKIP env for experiments)

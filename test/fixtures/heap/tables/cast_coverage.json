@@ -750,5 +750,21 @@
   "bySpell": {
    "Explosion": 5
   }
+ },
+ "demon_hound": {
+  "casts": 45,
+  "unknown": 16,
+  "bySpell": {
+   "BlackShadow": 8,
+   "Hell": 8
+  }
+ },
+ "demon_hound/fast": {
+  "casts": 45,
+  "unknown": 18,
+  "bySpell": {
+   "BlackShadow": 9,
+   "Hell": 9
+  }
  }
 }

@@ -2468,5 +2468,42 @@
       "free": 0,
       "menu": 885
     }
+  },
+  {
+    "name": "demon_hound",
+    "label": "Demon Hound",
+    "dir": "oracle_demon_hound_slow",
+    "enemies": [
+      "DEMON_HOUND"
+    ],
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 55,
+      "menu": 22
+    }
+  },
+  {
+    "name": "demon_hound",
+    "label": "Demon Hound, fast party",
+    "dir": "oracle_demon_hound_fast",
+    "enemies": [
+      "DEMON_HOUND"
+    ],
+    "fast": true,
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 55,
+      "menu": 22
+    }
   }
 ]

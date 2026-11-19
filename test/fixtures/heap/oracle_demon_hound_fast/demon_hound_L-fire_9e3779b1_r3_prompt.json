@@ -1,0 +1,28 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x80188918", "0x801871a0"],
+  "build": "v10",
+  "drawIdx": 1,
+  "fight": "demon_hound, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018bfa0", "0x8018bf30", "0x8018bdc0", "0x8018bc50", "0x8018c078", "0x8018bbc8", "0x8018bbb0", "0x8018ba40", "0x8018b8d0", "0x8018bbf0", "0x8018b818", "0x8018b7e8", "0x8018b678", "0x8018b508", "0x8018b870", "0x8018b458", "0x8018b428", "0x8018b2b8", "0x8018b148", "0x8018b4a8", "0x8018b078", "0x8018b038", "0x8018aec8", "0x8018ad58", "0x8018b0e8", "0x8018acb8", "0x8018ac90", "0x8018ab20", "0x8018a9b0", "0x8018acf8", "0x8018a928", "0x8018a910", "0x8018a7a0", "0x8018a630", "0x8018a950", "0x8018a460", "0x8018a3a0", "0x8018a230", "0x8018a0c0", "0x8018a5d0", "0x8018a090", "0x8018c0d8", "0x80188918", "0x801871a0"],
+  "file": "demon_hound_L-fire_9e3779b1_r3_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 6744], ["0x8018f3b0", 673]],
+  "freeListRaw": [["0x8018f3b0", 673], ["0x80182000", 2611]],
+  "menuState": "0x8018c0d8",
+  "moment": "Fight prompt of round 3",
+  "name": "demon_hound_L-fire_9e3779b1_r3_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire",
+  "previousRoundTiming": {
+    "drawIdxEnd": 1,
+    "drawIdxStart": 0,
+    "frames": 139,
+    "lag": 0,
+    "lagAt": "-",
+    "ticks": 139
+  },
+  "round": 3,
+  "rover": "0x8018f3b0",
+  "seed": "0x9e3779b1"
+}

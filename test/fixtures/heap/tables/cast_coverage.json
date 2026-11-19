@@ -660,5 +660,15 @@
   "casts": 45,
   "unknown": 0,
   "bySpell": {}
+ },
+ "wild_boar": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "wild_boar/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

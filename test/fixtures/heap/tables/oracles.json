@@ -2140,5 +2140,42 @@
       "free": 0,
       "menu": 95
     }
+  },
+  {
+    "name": "wild_boar",
+    "label": "Wild Boar",
+    "dir": "oracle_wild_boar_slow",
+    "enemies": [
+      "WILD_BOAR"
+    ],
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 351
+    }
+  },
+  {
+    "name": "wild_boar",
+    "label": "Wild Boar, fast party",
+    "dir": "oracle_wild_boar_fast",
+    "enemies": [
+      "WILD_BOAR"
+    ],
+    "fast": true,
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 352
+    }
   }
 ]

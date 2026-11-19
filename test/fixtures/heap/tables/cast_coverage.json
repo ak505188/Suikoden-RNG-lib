@@ -670,5 +670,15 @@
   "casts": 45,
   "unknown": 0,
   "bySpell": {}
+ },
+ "roc": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "roc/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

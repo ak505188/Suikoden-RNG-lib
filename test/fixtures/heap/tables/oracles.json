@@ -2177,5 +2177,42 @@
       "free": 0,
       "menu": 352
     }
+  },
+  {
+    "name": "roc",
+    "label": "Roc",
+    "dir": "oracle_roc_slow",
+    "enemies": [
+      "ROC"
+    ],
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 57
+    }
+  },
+  {
+    "name": "roc",
+    "label": "Roc, fast party",
+    "dir": "oracle_roc_fast",
+    "enemies": [
+      "ROC"
+    ],
+    "fast": true,
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 56
+    }
   }
 ]

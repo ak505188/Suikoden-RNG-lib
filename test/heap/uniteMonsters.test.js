@@ -15,7 +15,7 @@ import {
 // prompt's layout and free memory are the recording's, nothing is flagged, and the five casts after it have no known word wrong and the recorded RNG counts. The Fight menu's words after the Wyvern's and the
 // Rock Busters' rounds are the monster's file loader's bytes where the build writes nothing (ASK 134): unknown, not the move table's (`underMoveBlock`), so nothing is known wrong; the Beat'em Up's Thor after
 // them still has one known word wrong (not the menu object's: the Wyvern's is a move-table word, the Rock Busters' an arena word nothing models: open).
-// Also here: the other 25 Unites in the fast and mixed parties (ASK 130 part 2: all exact in layout, free memory and casts; the Martial Arts' menu words are the slow party's 745, the Wild Arrow with Rubi
+// Also here: the other 25 Unites in the fast and mixed parties (ASK 130 part 2: all exact in layout, free memory and casts; the Martial Arts' menu words were the slow party's 745 until its list had frames, ASK 136; the Wild Arrow with Rubi
 // was 1 tick too long until ASK 132 (the Unbalanced status roll), and the Master Pupil in the mixed party 9 until ASK 131: its participants' busy times were swapped, so a Kobold's target scan took McDohl); the Talisman in the fast, mixed and slow Talisman parties (item 3); a Unite after a participant died in an earlier round (item 5a: the Kobolds' attacks killed Cleo in 5 of 7 seeds, the Unite then falls back to
 // Defend, and a party member's death allocates nothing: the arenas after both rounds are exact with nothing flagged, and round 2 has the recorded length: the survivors' Unite attempt, which the recorder forced and the menu would not offer (`forceUnite`), waits until every
 // busy byte is clear and then fails to Defend, so the order rolls come late; ASK 131 traced it, and the 6 to 30 ticks the Defend round was short were the harness turning those Unite commands into Defends); and the Talisman whose target McDohl's Attack kills first (item 5b: it hits the other Kobold).
@@ -31,8 +31,6 @@ const TAGS = /** @type {[string, string][]} */ ([
 const OFFSET = { claydoll: 1, wyvern: 0, rb3: 1, six: 1, kobold2: 1 };
 /** The rounds the simulator still gets ticks wrong (none now: the Wild Arrow with Rubi was 1 long until ASK 132, see the Unbalanced roll in PartyActions.js) */
 const TICKS_EXTRA = /** @type {Record<string, number>} */ ({});
-/** @type {Record<string, number>} the wrong words of the Fight menu at the next prompt */
-const MENU_WRONG = /** @type {Record<string, number>} */ ({});
 /** @type {Record<string, number>} the known words wrong in a cast (one of the menu's) */
 const CAST_WRONG = { 'wyvern/U27BeatEmUp/Thor': 1, 'rb3/U27BeatEmUp/Thor': 1 };
 
@@ -52,10 +50,7 @@ function describeScene(s, liveSuffix, name, checkRound = true) {
         );
       assert.equal(report.layoutDiffers, 0);
       assert.equal(report.byKind.free.wrong, 0);
-      assert.equal(
-        report.byKind.menu.wrong,
-        MENU_WRONG[`${s.scene}/${s.tag}${s.native ? s.variant : ''}`] ?? 0,
-      );
+      assert.equal(report.byKind.menu.wrong, 0);
       assert.equal(heap.tainted.size, 0);
     });
     /** @type {ReturnType<typeof liveWords>} */

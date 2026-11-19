@@ -15,12 +15,6 @@ import {
 // counts. Tags ending in x: round 2 all Defend, the arena and the casts of round 3 (the icons are freed at that round's end, 40 / 40 / 52 after the menu's rebuild).
 const SEED = '9e3779b1';
 
-// (the Fight menu's object overlaps the Unite's freed blocks in the Dragon Knight's scene (Milia first), where the model claims words the Unite's sprite data overwrote; the casts are not affected. The
-// Martial Arts had 745 such words in every party until it had a timed list (ASK 136): its effect sets, 52 / 80 / 80 packet blocks rewritten every frame whose last words stay when they are freed, now lie
-// where the game has them, and the words under them are unknown)
-/** @type {Record<string, number>} */
-const MENU_WRONG = { U12DragonKnightMiliaFirst: 48 };
-
 for (const [plain, withIcons, recorded, off] of UNITE_SCENES) {
   for (const tag of /** @type {string[]} */ (withIcons ? [plain, `${plain}x`] : [plain])) {
     describe(`${tag} (${sceneParty(tag)}), two Kobolds`, () => {
@@ -34,7 +28,8 @@ for (const [plain, withIcons, recorded, off] of UNITE_SCENES) {
         const report = uniteSceneArena(tag, SEED);
         assert.equal(report.layoutDiffers, 0);
         assert.equal(report.byKind.free.wrong, 0);
-        assert.equal(report.byKind.menu.wrong, MENU_WRONG[plain] ?? 0);
+        // (no wrong word in the Fight menu's object: the Martial Arts' 745 and the Dragon Knight's 48 went when their lists had frames, ASK 136 and 137)
+        assert.equal(report.byKind.menu.wrong, 0);
       });
       const live = liveWords(
         /** @type {any} */ (`kobold2-${tag}`),

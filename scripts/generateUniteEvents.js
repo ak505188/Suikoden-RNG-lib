@@ -6,6 +6,33 @@ import fs from 'node:fs';
 import { UNITES } from '../lib/Game/Unites.js';
 
 const SOURCE = '../Suikoden-Bizhawk-HUD/enemy_profiles/vfx_effects/unite_event_lists_v1.json';
+/** The RE agent's per-Unite own-events files (ASK 136, 137) */
+const AGENT = '../Suikoden-Bizhawk-HUD/enemy_profiles/vfx_effects/ask135';
+/** The caller of a dying monster's 4-byte death block (0x800f1270): the battle's, not a Unite's */
+const DEATH_BLOCK = 0x800f1270;
+
+/**
+ * A timed list from an agent file's events (`t` the frame from the first, `op`, `size`, `alloc_id`, `caller`): allocations as their size, frees as minus the number of their allocation, the blocks of
+ * `skipCaller` and their frees left out (the allocations are renumbered).
+ * @param {{ t: number, op: string, size: number, alloc_id: number, caller: string }[]} rows @param {string[]} runs @param {number} [skipCaller]
+ * @returns {{ runs: string[], events: number[], ticks: number[] }}
+ */
+function timedList(rows, runs, skipCaller) {
+  const skipped = new Set(
+    rows
+      .filter((e) => e.op === 'alloc' && parseInt(e.caller, 16) === skipCaller)
+      .map((e) => e.alloc_id),
+  );
+  const kept = rows.filter((e) => !skipped.has(e.alloc_id));
+  /** @type {Map<number, number>} */
+  const number = new Map();
+  for (const e of kept) if (e.op === 'alloc') number.set(e.alloc_id, number.size + 1);
+  return {
+    runs,
+    events: kept.map((e) => (e.op === 'alloc' ? e.size : -(number.get(e.alloc_id) ?? 0))),
+    ticks: kept.map((e) => e.t),
+  };
+}
 const runs = JSON.parse(fs.readFileSync(SOURCE, 'utf8'));
 const keys = Object.entries(UNITES)
   .sort(([, a], [, b]) => a.slot - b.slot)
@@ -93,7 +120,7 @@ function traceOwn(file) {
 const events = {};
 /** @type {Record<string, { lists: number, runs: string[][] }>} */
 const variants = {};
-/** every list of a Unite recorded with more than one, most common first, with the runs that gave it @type {Record<string, { runs: string[], events: number[], ticks?: number[] }[]>} */
+/** every list of a Unite recorded with more than one, most common first, with the runs that gave it @type {Record<string, { runs: string[], events: number[], ticks?: number[], initiator?: string }[]>} */
 const alternatives = {};
 for (const [i, key] of keys.entries()) {
   /** @type {Map<string, string[]>} */
@@ -141,22 +168,32 @@ for (const [i, key] of keys.entries()) {
   // the Martial Arts' own events with their frames from the first (ASK 136, from the traces of ASK 135: the 88-byte context block, the 40-byte sets of its start and 34 effect sets of 52 / 80 / 80; the Kobolds'
   // hit sets taken out; the same list, frame for frame, in the slow, mixed and fast parties). ASK 107's list for it (152 allocations, no frames) is a different, shorter one: its effect sets lay at other addresses.
   if (key === 'MARTIAL_ARTS') {
-    const own = JSON.parse(
-      fs.readFileSync(
-        '../Suikoden-Bizhawk-HUD/enemy_profiles/vfx_effects/ask135/martial_arts_own.json',
-        'utf8',
-      ),
-    ).events;
-    const list = {
-      runs: ['u29_slow_ask136', 'u29_mix_ask136', 'u29_fast_ask136'],
-      events: /** @type {{ op: string, size: number, alloc_id: number }[]} */ (own).map((e) =>
-        e.op === 'alloc' ? e.size : -(e.alloc_id + 1),
-      ),
-      ticks: /** @type {{ t: number }[]} */ (own).map((e) => e.t),
-    };
+    const list = timedList(
+      JSON.parse(fs.readFileSync(`${AGENT}/martial_arts_own.json`, 'utf8')).events,
+      ['u29_slow_ask136', 'u29_mix_ask136', 'u29_fast_ask136'],
+    );
     alternatives[key] = [list];
     variants[key] = { lists: 1, runs: [list.runs] };
     events[key] = list.events;
+  }
+  // the Dragon Knight's own events with their frames (ASK 137): one list per initiator, which differ only by the spark and the frees around it (Milia first: the spark's blocks are allocated before the second batch of
+  // frees; Futch first: after the first two), the same in the slow, mixed and fast parties. The 4-byte block at 0x800f1270 is the death block of the Kobold the Unite kills at its native HP: the battle's own
+  // enemyDeath makes it, so it is not in the list.
+  if (key === 'DRAGON_KNIGHT') {
+    const file = JSON.parse(fs.readFileSync(`${AGENT}/dragon_knight_own.json`, 'utf8')).lists;
+    const lists = [
+      {
+        ...timedList(file.milia_first.events, ['u12_milia_first_ask137'], DEATH_BLOCK),
+        initiator: 'MILIA',
+      },
+      {
+        ...timedList(file.futch_first.events, ['u12_futch_first_ask137'], DEATH_BLOCK),
+        initiator: 'FUTCH',
+      },
+    ];
+    alternatives[key] = lists;
+    variants[key] = { lists: 2, runs: lists.map((l) => l.runs) };
+    events[key] = lists[0].events;
   }
   // (every allocation is freed: the Unite leaves the free memory as it found it)
   const allocs = events[key].filter((e) => e > 0).length;
@@ -186,8 +223,8 @@ export const UNITE_EVENT_VARIANTS = ${JSON.stringify(variants)};
 /**
  * Every list of those Unites, the most common first (UNITE_EVENTS' is the first), with the runs that gave it: the Beauty Unites' lists follow the party's speed (the slow party's is the longer one, 402
  * events, which two Kobolds in a slow party recorded too: ASK 121), the Dragon Knight's its initiator (Milia's impact fires the damage on S + 90, Futch's on S + 96: the spark comes before the effect's
- * frees or after them); the Martial Arts' is a single timed one (ASK 136: its effect sets lie where the game has them while the Unite runs).
- * @type {Record<string, { runs: string[], events: number[], ticks?: number[] }[]>}
+ * frees or after them; both with the frames of their events, ASK 137, with an 'initiator' of MILIA or FUTCH); the Martial Arts' is a single timed one (ASK 136: its effect sets lie where the game has them while the Unite runs).
+ * @type {Record<string, { runs: string[], events: number[], ticks?: number[], initiator?: string }[]>}
  */
 export const UNITE_EVENT_LISTS = ${JSON.stringify(alternatives)};
 `,

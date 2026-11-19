@@ -273,6 +273,8 @@ for (const [file, moves] of Object.entries(MOVES)) {
     }
   }
 }
+// (the Bandit (yellow)'s Attack is the Bandit (red)'s: its words)
+if (out.BANDIT_RED) out.BANDIT_YELLOW = out.BANDIT_RED;
 // (the words the recorded oracles contradict, from every section above)
 for (const [key, moves] of Object.entries(out))
   for (const [name, table] of Object.entries(moves))

@@ -2883,5 +2883,46 @@
     "seeds": [
       "daa66d13"
     ]
+  },
+  {
+    "name": "bandit_yellow",
+    "label": "Bandit yellow group",
+    "dir": "oracle_bandit_yellow_slow",
+    "enemies": [
+      "BANDIT_RED",
+      "BANDIT_YELLOW",
+      "BANDIT_RED"
+    ],
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 951
+    }
+  },
+  {
+    "name": "bandit_yellow",
+    "label": "Bandit yellow group, fast party",
+    "dir": "oracle_bandit_yellow_fast",
+    "enemies": [
+      "BANDIT_RED",
+      "BANDIT_YELLOW",
+      "BANDIT_RED"
+    ],
+    "fast": true,
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 1045
+    }
   }
 ]

@@ -1,0 +1,28 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x8018a720", "0x80188fa8"],
+  "build": "v10",
+  "drawIdx": 0,
+  "fight": "bandit_yellow, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018ddd8", "0x8018dd68", "0x8018dbf8", "0x8018da88", "0x8018deb0", "0x8018d9e0", "0x8018d9b8", "0x8018d848", "0x8018d6d8", "0x8018da28", "0x8018d620", "0x8018d5f0", "0x8018d480", "0x8018d310", "0x8018d678", "0x8018d260", "0x8018d230", "0x8018d0c0", "0x8018cf50", "0x8018d2b0", "0x8018ce80", "0x8018ce40", "0x8018ccd0", "0x8018cb60", "0x8018cef0", "0x8018cac0", "0x8018ca98", "0x8018c928", "0x8018c7b8", "0x8018cb00", "0x8018c730", "0x8018c718", "0x8018c5a8", "0x8018c438", "0x8018c758", "0x8018c268", "0x8018c1a8", "0x8018c038", "0x8018bec8", "0x8018c3d8", "0x8018be98", "0x8018df10", "0x8018a720", "0x80188fa8"],
+  "file": "bandit_yellow_L-fire-slow_daa66d13_r4_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7711]],
+  "freeListRaw": [["0x80182000", 3572]],
+  "menuState": "0x8018df10",
+  "moment": "Fight prompt of round 4",
+  "name": "bandit_yellow_L-fire-slow_daa66d13_r4_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire-slow",
+  "previousRoundTiming": {
+    "drawIdxEnd": 0,
+    "drawIdxStart": 0,
+    "frames": 462,
+    "lag": 0,
+    "lagAt": "-",
+    "ticks": 462
+  },
+  "round": 4,
+  "rover": "0x80182000",
+  "seed": "0xdaa66d13"
+}

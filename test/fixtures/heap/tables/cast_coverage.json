@@ -884,5 +884,19 @@
   "bySpell": {
    "Explosion": 3
   }
+ },
+ "bandit_yellow": {
+  "casts": 45,
+  "unknown": 4,
+  "bySpell": {
+   "Explosion": 4
+  }
+ },
+ "bandit_yellow/fast": {
+  "casts": 45,
+  "unknown": 5,
+  "bySpell": {
+   "Explosion": 5
+  }
  }
 }

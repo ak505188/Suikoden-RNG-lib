@@ -130,7 +130,7 @@ function splitKind(types, rounds, keys, split) {
 
 /** @type {Record<string, { enemyKeys: string[], rounds: { party: string, round: number, start_offset: number | null, first_idx: number, ticks: number, frames: number, move_type: number, variant: number }[], types: { id: number, name: string, slot: number | null, samples: number, signature: number[], variants: Variant[] }[] }>} */
 const out = {};
-// packages whose oracle does not replay yet (their tables would feed the derived ones): Holly Boys end their fights early, the others are open (COVERAGE_PLAN.md)
+// packages whose oracle does not replay yet (their tables would feed the derived ones): the Holly Boys' flee (ASK 140: the effect differs by whether other Holly Boys remain; the lib's AI makes two flee in round 1 where the recording has hit sets, and the fights end early), the others are open (COVERAGE_PLAN.md)
 // (and the N party's packages of ASK 52: oracles only, their moves are the L party's tables')
 const EXCLUDE = new Set(['holly_boy_1', 'holly_boy_2', 'banshee_n', 'devil_armor_n']);
 for (const file of fs.readdirSync(DIR).filter((f) => /^ask47_.*\.json$/.test(f))) {
@@ -155,26 +155,39 @@ for (const file of fs.readdirSync(DIR).filter((f) => /^ask47_.*\.json$/.test(f))
       move_type: r.move_type,
       variant: r.variant,
     })),
-    types: data.move_types.map(
-      (
-        /** @type {{ id: number, name: string, slot: number | null, samples: number, signature: [number, string][], variants: { events: AgentEvent[], late_frees?: AgentEvent[], parties: string[], count: number }[] }} */ t,
-      ) => ({
-        id: t.id,
-        name: t.name,
-        slot: t.slot,
-        samples: t.samples,
-        signature: t.signature.map((s) => s[0]),
-        variants: t.variants.map((v) => {
-          const late = v.late_frees ?? [];
-          return {
-            ...pack([...v.events, ...late]),
-            late: late.length,
-            parties: v.parties,
-            count: v.count,
-          };
+    // (the extractor pads the Holly Boys' flee effect, which ends the fight, with 150 empty events after its 38 real ones: the padding is cut; a variant that still has an empty event in it is left out)
+    types: data.move_types
+      .map((/** @type {any} */ t) => ({
+        ...t,
+        variants: t.variants
+          .map((/** @type {{ events: AgentEvent[] }} */ v) => {
+            let end = v.events.length;
+            while (end > 0 && v.events[end - 1][1] === 0) end--;
+            return { ...v, events: v.events.slice(0, end) };
+          })
+          .filter((/** @type {{ events: AgentEvent[] }} */ v) => v.events.every((e) => e[1] !== 0)),
+      }))
+      .filter((/** @type {{ variants: unknown[] }} */ t) => t.variants.length > 0)
+      .map(
+        (
+          /** @type {{ id: number, name: string, slot: number | null, samples: number, signature: [number, string][], variants: { events: AgentEvent[], late_frees?: AgentEvent[], parties: string[], count: number }[] }} */ t,
+        ) => ({
+          id: t.id,
+          name: t.name,
+          slot: t.slot,
+          samples: t.samples,
+          signature: t.signature.map((s) => s[0]),
+          variants: t.variants.map((v) => {
+            const late = v.late_frees ?? [];
+            return {
+              ...pack([...v.events, ...late]),
+              late: late.length,
+              parties: v.parties,
+              count: v.count,
+            };
+          }),
         }),
-      }),
-    ),
+      ),
   };
 }
 fs.writeFileSync(

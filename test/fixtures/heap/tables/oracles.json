@@ -2390,5 +2390,44 @@
       "9e3779b1",
       "3c6ef362"
     ]
+  },
+  {
+    "name": "imperial_guards_sword",
+    "label": "Imperial Guards group",
+    "dir": "oracle_imperial_guards_sword_slow",
+    "enemies": [
+      "IMPERIAL_GUARDS_SWORD",
+      "IMPERIAL_GUARDS_SWORD"
+    ],
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 110
+    }
+  },
+  {
+    "name": "imperial_guards_sword",
+    "label": "Imperial Guards group, fast party",
+    "dir": "oracle_imperial_guards_sword_fast",
+    "enemies": [
+      "IMPERIAL_GUARDS_SWORD",
+      "IMPERIAL_GUARDS_SWORD"
+    ],
+    "fast": true,
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 110
+    }
   }
 ]

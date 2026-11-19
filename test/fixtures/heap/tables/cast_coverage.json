@@ -726,5 +726,15 @@
    "Explosion": 6,
    "Thor": 4
   }
+ },
+ "imperial_guards_sword": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "imperial_guards_sword/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

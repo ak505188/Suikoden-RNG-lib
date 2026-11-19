@@ -342,8 +342,12 @@
  },
  "grave_master": {
   "casts": 45,
-  "unknown": 0,
-  "bySpell": {}
+  "unknown": 27,
+  "bySpell": {
+   "Thor": 9,
+   "BlackShadow": 9,
+   "Hell": 9
+  }
  },
  "grave_master/fast": {
   "casts": 45,
@@ -505,10 +509,8 @@
  },
  "devil_shield": {
   "casts": 45,
-  "unknown": 1,
-  "bySpell": {
-   "Explosion": 1
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "devil_shield/fast": {
   "casts": 45,
@@ -517,16 +519,17 @@
  },
  "devil_armor_n": {
   "casts": 9,
-  "unknown": 9,
-  "bySpell": {
-   "FlamingArrow": 9
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "devil_armor_n/fast": {
   "casts": 9,
-  "unknown": 9,
-  "bySpell": {
-   "FlamingArrow": 9
-  }
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "banshee_n": {
+  "casts": 9,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

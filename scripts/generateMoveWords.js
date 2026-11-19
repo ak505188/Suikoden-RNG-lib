@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import { GENERATED_MOVE_EVENTS } from '../lib/Game/Heap/GeneratedMoveEvents.js';
 import { deriveMoveTables } from '../lib/Game/Heap/GeneratedMoves.js';
+import { WORD_FLAG } from '../lib/Game/Heap/MoveWordFlags.js';
 import { HUD } from './hud.js';
 
 const DIR = process.argv[2] ?? `${HUD}/enemy_profiles/vfx_effects`;
@@ -53,7 +54,7 @@ function sampleAllocations(type) {
 
 /**
  * A move table's pointers into the move's own allocations (the loader's relocated offsets: the 16384-byte block of a Special holds addresses of itself and of the blocks allocated next to it) as offsets from the
- * allocation they point into, flagged 3 (4 for a link of the ordering table, whose size byte is on top) with that allocation's index (omitted for the word's own): they hold the recorded value only where the blocks lie at the recorded addresses, and follow the blocks
+ * allocation they point into, flagged RELATIVE (LINK for a link of the ordering table, whose size byte is on top; MoveWordFlags.js) with that allocation's index (omitted for the word's own): they hold the recorded value only where the blocks lie at the recorded addresses, and follow the blocks
  * elsewhere (the Strong Arm group's Kobold Mage: its blocks 160 bytes lower than the Kobold Mage group's).
  * @param {[number, [number, number, number?, number?][]][]} table @param {{ rounds: [string, number][], allocs?: { size: number, ra: string }[] }} type
  * @returns {[number, [number, number, number?, number?][]][]}
@@ -79,7 +80,7 @@ function pointersRelative(table, type) {
       const j = into(tagged ? (KSEG0 | (word & 0xffffff)) >>> 0 : word);
       if (j < 0) return /** @type {[number, number, number?, number?]} */ ([offset, word]);
       const base = tagged ? allocs[j].addr & 0xffffff : allocs[j].addr;
-      const flag = tagged ? 4 : 3;
+      const flag = tagged ? WORD_FLAG.LINK : WORD_FLAG.RELATIVE;
       return j === index
         ? /** @type {[number, number, number?, number?]} */ ([offset, word - base, flag])
         : /** @type {[number, number, number?, number?]} */ ([offset, word - base, flag, j]);

@@ -16,12 +16,12 @@ import Rounds from '../fixtures/enemies/crystal_core_lv60_hp5000_rounds.json' wi
 // Every party spell's round length in battle ticks (ASK 128: McDohl casts it in round 2 of the party L-fire-slow, the enemies' HP at 30000, round 1 all Defend; the magic Unites are McDohl and Luc on their
 // Lv4 slots), replayed without a heap against the recorded rounds of the Banshee (two seeds), two Kobolds (two seeds), a Clay Doll and a Wyvern. The simulator's round-complete tick (last tick + 23) is one over the
 // recording's ticks on the Banshee and the Wyvern, two over on the Kobolds and the Clay Doll (the scenes' own offsets, the same for every spell). Open: Water Dragon on the Kobolds (31 / 27 ticks long) and the
-// Clay Doll (171 short), where the order of its two casters against the enemies' turns is not the Banshee's; Hell, which never completes a round.
+// Clay Doll (171 short), where the order of its two casters against the enemies' turns is not the Banshee's.
 const run = /** @type {any} */ (Rounds).runs.find(
   (/** @type {any} */ r) => r.scenario === 'kill_spell',
 );
-const rows = parseCsv(
-  fs.readFileSync(new URL('../fixtures/spells/spell_durations.csv', import.meta.url), 'utf8'),
+const rows = ['spell_durations.csv', 'spell_durations_ask129.csv'].flatMap((name) =>
+  parseCsv(fs.readFileSync(new URL(`../fixtures/spells/${name}`, import.meta.url), 'utf8')),
 );
 /** @type {Record<string, string[]>} */
 const ENEMIES = {
@@ -29,9 +29,12 @@ const ENEMIES = {
   kobold2: ['KOBOLD_BOW', 'KOBOLD_BOW'],
   claydoll: ['CLAY_DOLL'],
   wyvern: ['WYVERN'],
+  // (ASK 129: Hell and Deadly Fingertips against bosses immune to instant death)
+  crystalcore: ['CRYSTAL_CORE'],
+  neclord: ['NECLORD'],
 };
 /** the simulator's tick over the recorded ticks, per scene */
-const OFFSET = { banshee: 1, kobold2: 2, claydoll: 2, wyvern: 1 };
+const OFFSET = { banshee: 1, kobold2: 2, claydoll: 2, wyvern: 1, crystalcore: 2, neclord: 2 };
 /** the rune ids of a magic Unite's two casters (McDohl, Luc), both on their Lv4 slot */
 const UNITE = {
   'Scorched Earth': [2, 6],

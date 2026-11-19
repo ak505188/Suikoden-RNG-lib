@@ -3,11 +3,11 @@ import assert from 'node:assert';
 import fs from 'node:fs';
 import { SPELLS } from '../../lib/Game/Magic/Spells.js';
 import { MIN_LAG, SPELL_LAG, spellLag } from '../../lib/Game/Magic/SpellLag.js';
-import { buildLag, parseCsv, MANUAL } from '../../scripts/generateSpellLag.js';
+import { buildLag, parseCsv } from '../../scripts/generateSpellLag.js';
 
 // SpellLag.js is generated from the ASK 128 recordings' CSV (the copy in the fixtures): the table is in step with it, only the spells with lag are in it, and every name is a spell of the lib.
-const rows = parseCsv(
-  fs.readFileSync(new URL('../fixtures/spells/spell_durations.csv', import.meta.url), 'utf8'),
+const rows = ['spell_durations.csv', 'spell_durations_ask129.csv'].flatMap((name) =>
+  parseCsv(fs.readFileSync(new URL(`../fixtures/spells/${name}`, import.meta.url), 'utf8')),
 );
 
 describe('the spells lag table', () => {
@@ -33,6 +33,6 @@ describe('the spells lag table', () => {
     assert.ok(spellLag(SPELLS.WATER_DRAGON) > 250);
     assert.strictEqual(spellLag(SPELLS.DROPS_OF_KINDNESS), 0);
     assert.strictEqual(spellLag(SPELLS.FLAMING_ARROWS), 0);
-    assert.ok('Hell' in MANUAL && SPELL_LAG.Hell === MANUAL.Hell.lag);
+    assert.ok(spellLag(SPELLS.HELL) > 400);
   });
 });

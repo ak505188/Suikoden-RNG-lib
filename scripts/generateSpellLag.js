@@ -8,14 +8,18 @@ import { fileURLToPath } from 'node:url';
 import { MIN_LAG } from '../lib/Game/Magic/SpellLag.js';
 import { SPELLS } from '../lib/Game/Magic/Spells.js';
 
-const SOURCE = process.argv[2]
-  ? path.resolve(process.argv[2])
-  : fileURLToPath(
-      new URL(
-        '../../Suikoden-Bizhawk-HUD/enemy_profiles/vfx_effects/ask128/spell_durations.csv',
-        import.meta.url,
-      ),
-    );
+/** The CSVs of the recordings (ASK 128: every spell; ASK 129: Hell and Deadly Fingertips against bosses immune to instant death), or the ones named on the command line */
+const SOURCES =
+  process.argv.length > 2
+    ? process.argv.slice(2).map((f) => path.resolve(f))
+    : ['ask128', 'ask129'].map((d) =>
+        fileURLToPath(
+          new URL(
+            `../../Suikoden-Bizhawk-HUD/enemy_profiles/vfx_effects/${d}/spell_durations.csv`,
+            import.meta.url,
+          ),
+        ),
+      );
 
 /** @param {string} text @returns {Record<string, string>[]} */
 export function parseCsv(text) {
@@ -40,16 +44,10 @@ const libName = (csvName) =>
   );
 
 /**
- * Spells ASK 128 could not measure (the round never returns a Fight prompt), with the earlier recording they come from.
+ * Spells no recording measured, with the earlier recording they come from (none now: ASK 129 measured Hell against bosses immune to instant death).
  * @type {Record<string, { lag: number, source: string }>}
  */
-export const MANUAL = {
-  Hell: {
-    lag: 444,
-    source:
-      'ASK 128: 444 lag frames between the cast start and the first round-end allocation (the round never completes: Hell kills every enemy, whatever its HP, and the battle ends); ASK 63 had 441 to the death flag',
-  },
-};
+export const MANUAL = {};
 
 /** @param {number[]} values @returns {number} */
 const median = (values) => {
@@ -100,7 +98,7 @@ export function buildLag(rows) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const { lag, report } = buildLag(parseCsv(fs.readFileSync(SOURCE, 'utf8')));
+  const { lag, report } = buildLag(SOURCES.flatMap((f) => parseCsv(fs.readFileSync(f, 'utf8'))));
   for (const r of report)
     console.log(
       r.spell.padEnd(20),

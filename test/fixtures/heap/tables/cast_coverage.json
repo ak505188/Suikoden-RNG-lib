@@ -870,5 +870,19 @@
    "BlackShadow": 9,
    "Hell": 9
   }
+ },
+ "robot_soldier_sword": {
+  "casts": 45,
+  "unknown": 1,
+  "bySpell": {
+   "Explosion": 1
+  }
+ },
+ "robot_soldier_sword/fast": {
+  "casts": 45,
+  "unknown": 3,
+  "bySpell": {
+   "Explosion": 3
+  }
  }
 }

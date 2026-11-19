@@ -1,0 +1,28 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x8018a210", "0x80188a98"],
+  "build": "v10",
+  "drawIdx": 0,
+  "fight": "robot_soldier_sword, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018d898", "0x8018d828", "0x8018d6b8", "0x8018d548", "0x8018d970", "0x8018d4c0", "0x8018d4a8", "0x8018d338", "0x8018d1c8", "0x8018d4e8", "0x8018d110", "0x8018d0e0", "0x8018cf70", "0x8018ce00", "0x8018d168", "0x8018cd50", "0x8018cd20", "0x8018cbb0", "0x8018ca40", "0x8018cda0", "0x8018c970", "0x8018c930", "0x8018c7c0", "0x8018c650", "0x8018c9e0", "0x8018c5b0", "0x8018c588", "0x8018c418", "0x8018c2a8", "0x8018c5f0", "0x8018c220", "0x8018c208", "0x8018c098", "0x8018bf28", "0x8018c248", "0x8018bd58", "0x8018bc98", "0x8018bb28", "0x8018b9b8", "0x8018bec8", "0x8018b988", "0x8018d9d0", "0x8018a210", "0x80188a98"],
+  "file": "robot_soldier_sword_L-fire_3c6ef362_r4_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7543]],
+  "freeListRaw": [["0x80182000", 3410]],
+  "menuState": "0x8018d9d0",
+  "moment": "Fight prompt of round 4",
+  "name": "robot_soldier_sword_L-fire_3c6ef362_r4_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire",
+  "previousRoundTiming": {
+    "drawIdxEnd": 0,
+    "drawIdxStart": 0,
+    "frames": 386,
+    "lag": 0,
+    "lagAt": "-",
+    "ticks": 386
+  },
+  "round": 4,
+  "rover": "0x80182000",
+  "seed": "0x3c6ef362"
+}

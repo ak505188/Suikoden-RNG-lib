@@ -2835,5 +2835,53 @@
       "free": 55,
       "menu": 21
     }
+  },
+  {
+    "name": "robot_soldier_sword",
+    "label": "Robot Soldier group",
+    "dir": "oracle_robot_soldier_sword_slow",
+    "enemies": [
+      "ROBOT_SOLDIER_SPEAR",
+      "ROBOT_SOLDIER_SWORD",
+      "ROBOT_SOLDIER_SWORD"
+    ],
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 1649
+    },
+    "seeds": [
+      "9e3779b1",
+      "3c6ef362"
+    ]
+  },
+  {
+    "name": "robot_soldier_sword",
+    "label": "Robot Soldier group, fast party",
+    "dir": "oracle_robot_soldier_sword_fast",
+    "enemies": [
+      "ROBOT_SOLDIER_SPEAR",
+      "ROBOT_SOLDIER_SWORD",
+      "ROBOT_SOLDIER_SWORD"
+    ],
+    "fast": true,
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 962
+    },
+    "seeds": [
+      "daa66d13"
+    ]
   }
 ]

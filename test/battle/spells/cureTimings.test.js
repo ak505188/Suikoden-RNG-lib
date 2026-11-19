@@ -6,6 +6,7 @@ import { EnemyParty, PlayerParty } from '../../../lib/Game/Battle/Party.js';
 import Battle from '../../../lib/Game/Battle/Battle.js';
 import { ACTION_TYPES } from '../../../lib/Game/Battle/Actions.js';
 import { ENEMY_KEYS } from '../../../lib/Game/Keys.js';
+import { STATUS } from '../../../lib/Game/Constants.js';
 import { RUNES } from '../../../lib/Game/Magic/Runes.js';
 import Rounds from '../../fixtures/enemies/crystal_core_lv60_hp5000_rounds.json' with { type: 'json' };
 
@@ -74,7 +75,7 @@ describe('the party heals, in battle ticks, on a Banshee', () => {
             const c = battle.party.combatants[Number(i)];
             c.setRune(/** @type {any} */ (Object.values(RUNES).find((r) => r.id === id)));
             c.MP = [9, 9, 9, 9];
-            c.status.SILENCE = false;
+            c.status[STATUS.SILENCE] = false;
           }
           for (const [i, a] of Object.entries(acts)) actions[Number(i)] = a;
         }

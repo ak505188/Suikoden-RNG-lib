@@ -1,0 +1,19 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x80189948", "0x801881d0"],
+  "build": "v10",
+  "fight": "kobold_mage, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018d058", "0x8018cfe8", "0x8018ce78", "0x8018cd08", "0x8018d130", "0x8018cc28", "0x8018cbe0", "0x8018ca70", "0x8018c900", "0x8018cca8", "0x8018c848", "0x8018c818", "0x8018c6a8", "0x8018c538", "0x8018c8a0", "0x8018c488", "0x8018c458", "0x8018c2e8", "0x8018c178", "0x8018c4d8", "0x8018c0a8", "0x8018c068", "0x8018bef8", "0x8018bd88", "0x8018c118", "0x8018bce8", "0x8018bcc0", "0x8018bb50", "0x8018b9e0", "0x8018bd28", "0x8018b958", "0x8018b940", "0x8018b7d0", "0x8018b660", "0x8018b980", "0x8018b490", "0x8018b3d0", "0x8018b260", "0x8018b0f0", "0x8018b600", "0x8018b0c0", "0x8018d190", "0x80189948", "0x801881d0"],
+  "file": "kobold_mage_L-fire_3c6ef362_r1_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7279]],
+  "freeListRaw": [["0x80182000", 3129]],
+  "menuState": "0x8018d190",
+  "moment": "Fight prompt of round 1",
+  "name": "kobold_mage_L-fire_3c6ef362_r1_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire",
+  "round": 1,
+  "rover": "0x80182000",
+  "seed": "0x3c6ef362"
+}

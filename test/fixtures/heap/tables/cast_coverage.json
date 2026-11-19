@@ -531,5 +531,19 @@
   "casts": 9,
   "unknown": 0,
   "bySpell": {}
+ },
+ "kobold_mage": {
+  "casts": 45,
+  "unknown": 2,
+  "bySpell": {
+   "Explosion": 2
+  }
+ },
+ "kobold_mage/fast": {
+  "casts": 45,
+  "unknown": 6,
+  "bySpell": {
+   "Explosion": 6
+  }
  }
 }

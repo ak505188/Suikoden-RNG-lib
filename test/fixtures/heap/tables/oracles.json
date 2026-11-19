@@ -1676,5 +1676,48 @@
       "free": 1,
       "menu": 2200
     }
+  },
+  {
+    "name": "kobold_mage",
+    "label": "three Kobolds (sword) and a Kobold Mage",
+    "dir": "oracle_kobold_mage_slow",
+    "enemies": [
+      "KOBOLD_SWORD",
+      "KOBOLD_SWORD",
+      "KOBOLD_SWORD",
+      "KOBOLD_MAGE"
+    ],
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 1372
+    }
+  },
+  {
+    "name": "kobold_mage",
+    "label": "three Kobolds (sword) and a Kobold Mage, fast party",
+    "dir": "oracle_kobold_mage_fast",
+    "enemies": [
+      "KOBOLD_SWORD",
+      "KOBOLD_SWORD",
+      "KOBOLD_SWORD",
+      "KOBOLD_MAGE"
+    ],
+    "fast": true,
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 1382
+    }
   }
 ]

@@ -70,16 +70,75 @@ function relabel(name, data) {
   return { types, rounds };
 }
 
+/**
+ * The packages that mix several monster kinds in one group (ASK 49: three Kobolds and a Kobold Mage): the kind to split out and whether the events no slot owns (the Special's own effect objects) are its.
+ * The split keeps the events of the kind's slots (the enemies' slots in ascending order are the package's `enemy_keys` in order), renumbers the frees, and drops the types in which the kind did nothing; the other
+ * kinds' moves are in their own packages (the Kobold's Attack: kobold_sword).
+ * @type {Record<string, { kind: string, unowned: boolean }>}
+ */
+const SPLIT = { kobold_mage: { kind: 'KOBOLD_MAGE', unowned: true } };
+
+/**
+ * The extractor's types reduced to one kind's own events.
+ * @param {any[]} types @param {any[]} rounds @param {string[]} keys @param {{ kind: string, unowned: boolean }} split
+ */
+function splitKind(types, rounds, keys, split) {
+  const slotSets = rounds.map((/** @type {{ slots: number[] }} */ r) =>
+    [...r.slots].sort((a, b) => a - b),
+  );
+  const slots = slotSets[0].filter((_, i) => keys[i] === split.kind);
+  /** @param {[number, number, string][]} events @param {(number | null)[]} owner */
+  const mine = (events, owner) => {
+    /** @type {Map<number, number>} */
+    const renumber = new Map();
+    /** @type {[number, number, string][]} */
+    const out = [];
+    let n = 0;
+    let global = 0;
+    events.forEach(([tick, value, ra], i) => {
+      const slot = owner[i];
+      const own = slot === null ? split.unowned : slots.includes(slot);
+      if (value > 0) {
+        global++;
+        if (!own) return;
+        renumber.set(global, renumber.size + 1);
+        out.push([tick, value, ra]);
+        n++;
+      } else if (own && renumber.has(-value)) {
+        out.push([tick, -(renumber.get(-value) ?? 0), ra]);
+      }
+    });
+    return n > 0 ? out : [];
+  };
+  return types
+    .map((/** @type {any} */ t) => {
+      const variants = t.variants
+        .map((/** @type {any} */ v) => ({
+          ...v,
+          events: mine(v.events, v.event_slots),
+          late_frees: [],
+        }))
+        .filter((/** @type {{ events: unknown[] }} */ v) => v.events.length > 0);
+      return { ...t, variants, signature: [] };
+    })
+    .filter((/** @type {{ variants: unknown[] }} */ t) => t.variants.length > 0);
+}
+
 /** @type {Record<string, { enemyKeys: string[], rounds: { party: string, round: number, start_offset: number | null, first_idx: number, ticks: number, frames: number, move_type: number, variant: number }[], types: { id: number, name: string, slot: number | null, samples: number, signature: number[], variants: Variant[] }[] }>} */
 const out = {};
 // packages whose oracle does not replay yet (their tables would feed the derived ones): Holly Boys end their fights early, the others are open (COVERAGE_PLAN.md)
-const EXCLUDE = new Set(['holly_boy_1', 'holly_boy_2']);
+// (and the N party's packages of ASK 52: oracles only, their moves are the L party's tables')
+const EXCLUDE = new Set(['holly_boy_1', 'holly_boy_2', 'banshee_n', 'devil_armor_n']);
 for (const file of fs.readdirSync(DIR).filter((f) => /^ask47_.*\.json$/.test(f))) {
   const name = file.slice(6, -5);
   if (EXCLUDE.has(name)) continue;
   const raw = JSON.parse(fs.readFileSync(`${DIR}/${file}`, 'utf8'));
   const data = { ...raw, ...relabel(name, raw) };
   data.move_types = data.types;
+  if (SPLIT[name]) {
+    data.move_types = splitKind(data.move_types, data.rounds, data.enemy_keys, SPLIT[name]);
+    data.enemy_keys = [SPLIT[name].kind];
+  }
   out[name] = {
     enemyKeys: data.enemy_keys,
     rounds: data.rounds.map((/** @type {Record<string, number | string | null>} */ r) => ({

@@ -8,6 +8,23 @@ import { deriveMoveTables } from '../lib/Game/Heap/GeneratedMoves.js';
 const DIR =
   process.argv[2] ?? '/home/alex/Projects/Suikoden-Bizhawk-HUD/enemy_profiles/vfx_effects';
 
+/** The words the recorded oracles contradict (scripts/calibrateMoveWords.mjs): "ENEMY.move" -> [[allocation index, byte offset], ...] */
+/** @type {Record<string, [number, number][]>} */
+const DROPS = JSON.parse(
+  fs.readFileSync(new URL('./data/moveWordDrops.json', import.meta.url), 'utf8'),
+);
+/** @param {[number, [number, number][]][]} table @param {string} name */
+const withoutDrops = (table, name) =>
+  table
+    .map(
+      ([index, words]) =>
+        /** @type {[number, [number, number][]]} */ ([
+          index,
+          words.filter(([offset]) => !DROPS[name]?.some(([i, o]) => i === index && o === offset)),
+        ]),
+    )
+    .filter(([, words]) => words.length > 0);
+
 /** The move types by enemy file and allocation count: [enemy key, move name] (the simulator's ENEMY_MOVE_EVENTS names) */
 /** @type {Record<string, Record<number, [string, string]>>} */
 const MOVES = {
@@ -118,9 +135,19 @@ for (const [file, moves] of Object.entries(MOVES)) {
     const types = JSON.parse(fs.readFileSync(`${DIR}/${file}`, 'utf8'));
     for (const [name, events] of Object.entries(derived.events[key] ?? {})) {
       const allocs = events.filter((e) => e > 0).length;
-      const type = types.find(
-        (/** @type {{ signature_len: number }} */ t) => t.signature_len === allocs,
-      );
+      const sizes = events.filter((e) => e > 0);
+      // (a move split out of a group of several kinds, ASK 140: its allocations are the first of the round's type, the other kinds' come after: the type whose first sizes are the move's, the one with most samples)
+      const type =
+        types.find((/** @type {{ signature_len: number }} */ t) => t.signature_len === allocs) ??
+        types
+          .filter(
+            (/** @type {{ allocs: { size: number }[] }} */ t) =>
+              t.allocs.length > allocs && sizes.every((size, i) => t.allocs[i].size === size),
+          )
+          .sort(
+            (/** @type {{ samples: number }} */ a, /** @type {{ samples: number }} */ b) =>
+              b.samples - a.samples,
+          )[0];
       if (!type) continue;
       /** @type {[number, [number, number][]][]} */
       const table = [];
@@ -132,8 +159,10 @@ for (const [file, moves] of Object.entries(MOVES)) {
       }
       // (a missed Attack's table states a wrong word in the Death Boar, Death Machine, Kobold, Ninja, Earth Golem and Rock Buster oracles, and the Ninja's Special: events only there)
       if (name === 'Special' && key.startsWith('NINJA')) continue;
-      if (table.length && !SKIP.has(`${key}.${name}`))
-        (out[key] ??= {})[name === 'Attack' ? 'AttackMiss' : name] = table;
+      if (table.length && !SKIP.has(`${key}.${name}`)) {
+        const final = name === 'Attack' ? 'AttackMiss' : name;
+        (out[key] ??= {})[final] = withoutDrops(table, `${key}.${final}`);
+      }
     }
   }
 }

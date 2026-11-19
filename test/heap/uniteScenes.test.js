@@ -16,7 +16,8 @@ import {
 const SEED = '9e3779b1';
 
 // (the Fight menu's object overlaps the Unite's freed blocks in two scenes, where the model claims words the Unite's sprite data overwrote: the Martial Arts' party has Pahn first, the Dragon Knight's Milia first;
-// the casts are not affected: not investigated)
+// the casts are not affected. ASK 135: the Martial Arts' effect sets, 52 / 80 / 80 packet blocks rewritten every frame whose last words stay when they are freed, lie at other addresses than the model's, which applies
+// the list as one block at S; the party's speed does not matter (the same 745 words in the slow, mixed and fast parties). A timed list, as the Beauty Unites have, would fix it: ASK 136)
 /** @type {Record<string, number>} */
 const MENU_WRONG = { U29MartialArts: 745, U12DragonKnightMiliaFirst: 48 };
 

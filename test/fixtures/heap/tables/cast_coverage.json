@@ -680,5 +680,15 @@
   "casts": 45,
   "unknown": 0,
   "bySpell": {}
+ },
+ "strong_arm": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "strong_arm/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

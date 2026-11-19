@@ -1695,7 +1695,7 @@
     ],
     "gap": {
       "free": 0,
-      "menu": 1372
+      "menu": 1378
     }
   },
   {
@@ -1717,7 +1717,7 @@
     ],
     "gap": {
       "free": 0,
-      "menu": 1382
+      "menu": 1388
     }
   },
   {
@@ -2213,6 +2213,49 @@
     "gap": {
       "free": 0,
       "menu": 56
+    }
+  },
+  {
+    "name": "strong_arm",
+    "label": "Strong Arm group",
+    "dir": "oracle_strong_arm_slow",
+    "enemies": [
+      "KOBOLD_BOW",
+      "STRONG_ARM",
+      "KOBOLD_BOW",
+      "KOBOLD_MAGE"
+    ],
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 750
+    }
+  },
+  {
+    "name": "strong_arm",
+    "label": "Strong Arm group, fast party",
+    "dir": "oracle_strong_arm_fast",
+    "enemies": [
+      "KOBOLD_BOW",
+      "STRONG_ARM",
+      "KOBOLD_BOW",
+      "KOBOLD_MAGE"
+    ],
+    "fast": true,
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 745
     }
   }
 ]

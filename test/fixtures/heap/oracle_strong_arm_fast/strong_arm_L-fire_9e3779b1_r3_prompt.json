@@ -1,0 +1,28 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x801898a8", "0x80188130"],
+  "build": "v10",
+  "drawIdx": 1,
+  "fight": "strong_arm, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018cfb8", "0x8018cf48", "0x8018cdd8", "0x8018cc68", "0x8018d090", "0x8018cb88", "0x8018cb40", "0x8018c9d0", "0x8018c860", "0x8018cc08", "0x8018c7a8", "0x8018c778", "0x8018c608", "0x8018c498", "0x8018c800", "0x8018c3e8", "0x8018c3b8", "0x8018c248", "0x8018c0d8", "0x8018c438", "0x8018c008", "0x8018bfc8", "0x8018be58", "0x8018bce8", "0x8018c078", "0x8018bc48", "0x8018bc20", "0x8018bab0", "0x8018b940", "0x8018bc88", "0x8018b8b8", "0x8018b8a0", "0x8018b730", "0x8018b5c0", "0x8018b8e0", "0x8018b3f0", "0x8018b330", "0x8018b1c0", "0x8018b050", "0x8018b560", "0x8018b020", "0x8018d0f0", "0x801898a8", "0x80188130"],
+  "file": "strong_arm_L-fire_9e3779b1_r3_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7259]],
+  "freeListRaw": [["0x80182000", 3109]],
+  "menuState": "0x8018d0f0",
+  "moment": "Fight prompt of round 3",
+  "name": "strong_arm_L-fire_9e3779b1_r3_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire",
+  "previousRoundTiming": {
+    "drawIdxEnd": 1,
+    "drawIdxStart": 1,
+    "frames": 549,
+    "lag": 1,
+    "lagAt": "107",
+    "ticks": 548
+  },
+  "round": 3,
+  "rover": "0x80182000",
+  "seed": "0x9e3779b1"
+}

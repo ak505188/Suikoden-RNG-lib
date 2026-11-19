@@ -1,0 +1,28 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x80189460", "0x80187ce8"],
+  "build": "v10",
+  "drawIdx": 1,
+  "fight": "slot_man, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018cae8", "0x8018ca78", "0x8018c908", "0x8018c798", "0x8018cbc0", "0x8018c710", "0x8018c6f8", "0x8018c588", "0x8018c418", "0x8018c738", "0x8018c360", "0x8018c330", "0x8018c1c0", "0x8018c050", "0x8018c3b8", "0x8018bfa0", "0x8018bf70", "0x8018be00", "0x8018bc90", "0x8018bff0", "0x8018bbc0", "0x8018bb80", "0x8018ba10", "0x8018b8a0", "0x8018bc30", "0x8018b800", "0x8018b7d8", "0x8018b668", "0x8018b4f8", "0x8018b840", "0x8018b470", "0x8018b458", "0x8018b2e8", "0x8018b178", "0x8018b498", "0x8018afa8", "0x8018aee8", "0x8018ad78", "0x8018ac08", "0x8018b118", "0x8018abd8", "0x8018cc20", "0x80189460", "0x80187ce8"],
+  "file": "slot_man_L-fire-slow_3c6ef362_r2_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7105], ["0x8018ff48", 450]],
+  "freeListRaw": [["0x8018ff48", 450], ["0x80182000", 2972]],
+  "menuState": "0x8018cc20",
+  "moment": "Fight prompt of round 2",
+  "name": "slot_man_L-fire-slow_3c6ef362_r2_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire-slow",
+  "previousRoundTiming": {
+    "drawIdxEnd": 1,
+    "drawIdxStart": 1,
+    "frames": 536,
+    "lag": 2,
+    "lagAt": "144,146",
+    "ticks": 534
+  },
+  "round": 2,
+  "rover": "0x8018ff48",
+  "seed": "0x3c6ef362"
+}

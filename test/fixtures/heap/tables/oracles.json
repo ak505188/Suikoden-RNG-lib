@@ -2505,5 +2505,40 @@
       "free": 55,
       "menu": 22
     }
+  },
+  {
+    "name": "slot_man",
+    "label": "Slot Man",
+    "dir": "oracle_slot_man_slow",
+    "enemies": [
+      "SLOT_MAN"
+    ],
+    "index": 0,
+    "casts": [
+      1,
+      2
+    ],
+    "gap": {
+      "free": 393,
+      "menu": 2513
+    }
+  },
+  {
+    "name": "slot_man",
+    "label": "Slot Man, fast party",
+    "dir": "oracle_slot_man_fast",
+    "enemies": [
+      "SLOT_MAN"
+    ],
+    "fast": true,
+    "index": 0,
+    "casts": [
+      1,
+      2
+    ],
+    "gap": {
+      "free": 229,
+      "menu": 2115
+    }
   }
 ]

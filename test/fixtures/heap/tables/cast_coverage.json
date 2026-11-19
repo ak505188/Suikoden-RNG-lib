@@ -766,5 +766,25 @@
    "BlackShadow": 9,
    "Hell": 9
   }
+ },
+ "slot_man": {
+  "casts": 30,
+  "unknown": 8,
+  "bySpell": {
+   "Explosion": 2,
+   "Thor": 2,
+   "BlackShadow": 2,
+   "Hell": 2
+  }
+ },
+ "slot_man/fast": {
+  "casts": 30,
+  "unknown": 8,
+  "bySpell": {
+   "Explosion": 2,
+   "Thor": 2,
+   "BlackShadow": 2,
+   "Hell": 2
+  }
  }
 }

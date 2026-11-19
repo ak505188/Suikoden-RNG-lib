@@ -156,7 +156,7 @@ describe('Queen Ant script: fight end', () => {
       // Nothing dies (no revive to wait for) and nobody is still animating when the countdown ends
       if (logged(battle, LOG_TYPES.REVIVE).length || busy > flag + 30) continue;
       checked++;
-      assert.strictEqual(battle.frames, flag + 62 + 1 + FIGHT_EXIT_DELAY, `seed ${seed}`);
+      assert.strictEqual(battle.ticks, flag + 62 + 1 + FIGHT_EXIT_DELAY, `seed ${seed}`);
     }
     assert.ok(checked >= 3, `only ${checked} clean seeds`);
   });
@@ -166,7 +166,7 @@ describe('Queen Ant script: fight end', () => {
     battle.playTurn([attack(0), attack(1), attack(2)]);
     const revive = logged(battle, LOG_TYPES.REVIVE).at(-1);
     assert.strictEqual(battle.status, BATTLE_STATUS.SCRIPTED_END);
-    assert.ok(battle.frames > revive.tick + SPAWN_BUSY);
+    assert.ok(battle.ticks > revive.tick + SPAWN_BUSY);
   });
 
   it('flags a latency it never measured', () => {

@@ -417,7 +417,7 @@ describe("why Viktor's Attack changes the heap in some seeds only (heap_trace_ac
     if (attack) actions[1] = { type: ACTION_TYPES.ATTACK, target: 0 };
     rng.raw = (parseInt(seed, 16) + 1) >>> 0;
     battle.playTurn(actions);
-    return battle.frames;
+    return battle.ticks;
   }
   it("the Battle's own added ticks of Viktor's Attack have the recorded parity in all 4 seeds (48 / 47 / 47 / 81 against 46 / 45 / 45 / 81)", () => {
     for (const [seed, ticks] of Object.entries(recorded)) {

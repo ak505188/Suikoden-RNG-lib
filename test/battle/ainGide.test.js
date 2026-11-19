@@ -173,7 +173,7 @@ describe('Ain Gide in a battle', () => {
     for (const seed of [0x0627a76d, 0x12df7e47, 0xf32cdd26]) {
       const battle = begin(seed);
       battle.playRound();
-      assert.ok(battle.frames > 0, `seed ${seed.toString(16)}`);
+      assert.ok(battle.ticks > 0, `seed ${seed.toString(16)}`);
     }
   });
 

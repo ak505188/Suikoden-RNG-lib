@@ -23,6 +23,18 @@ const MOVES = {
 /** The classes whose word the move wrote with one value in every sample (a `stale` word is the earlier owner's, `varies` / `by_*` depend on the fight, `shadowed` / `rebuild` are later blocks') */
 const KEEP = /^const\|(written|partly)$/;
 
+/**
+ * Whether a recorded word is one the move wrote with a constant value. Not the word at +12 of the Wyvern's hit-effect objects (a 40-byte block of caller 0x800e2084 in its breath sets): the effect
+ * animates its low byte every 4 frames while it lives (0x80, 0xa0, 0xc0, 0xe0 and then it stops, ASK 138: the block at 0x80190c50 in the Beat'em Up's cast round reads 0x6dfb40e0 at its free, 97 frames
+ * after its allocation), so the samples' `0x6d000000` (the top byte the move wrote, the rest what the memory held) is not the word at the free of another life. Only one lifetime was recorded: the word
+ * is left unknown instead of modelled. (The other monsters' hit objects have the same code; their samples match in their own fights and no other life was recorded.)
+ * @param {[number, string, string | null]} w @param {{ size: number, ra: string }} alloc @param {string} enemy
+ */
+function keepWord(w, alloc, enemy) {
+  if (!KEEP.test(w[1]) || w[2] === null) return false;
+  return !(enemy === 'WYVERN' && w[0] === 12 && alloc.size === 40 && alloc.ra === '800e2084');
+}
+
 /** @type {Record<string, Record<string, [number, [number, number][]][]>>} */
 const out = {};
 for (const [file, moves] of Object.entries(MOVES)) {
@@ -35,9 +47,7 @@ for (const [file, moves] of Object.entries(MOVES)) {
     const table = [];
     for (const alloc of type.allocs) {
       const words = alloc.words
-        .filter(
-          (/** @type {[number, string, string | null]} */ w) => KEEP.test(w[1]) && w[2] !== null,
-        )
+        .filter((/** @type {[number, string, string | null]} */ w) => keepWord(w, alloc, enemy))
         .map((/** @type {[number, string, string]} */ w) => [w[0], parseInt(w[2], 16) >>> 0]);
       if (words.length) table.push([alloc.index, words]);
     }
@@ -72,9 +82,7 @@ for (const [file, moves] of Object.entries(MOVES)) {
                 ? [1, i - 16]
                 : [0, i - 49 + 16];
       const words = alloc.words
-        .filter(
-          (/** @type {[number, string, string | null]} */ w) => KEEP.test(w[1]) && w[2] !== null,
-        )
+        .filter((/** @type {[number, string, string | null]} */ w) => keepWord(w, alloc, ''))
         .map((/** @type {[number, string, string]} */ w) => [w[0], parseInt(w[2], 16) >>> 0]);
       if (words.length) (where[0] ? delf : viperman).push([where[1], words]);
     }
@@ -118,9 +126,7 @@ for (const [file, moves] of Object.entries(MOVES)) {
       const table = [];
       for (const alloc of type.allocs) {
         const words = alloc.words
-          .filter(
-            (/** @type {[number, string, string | null]} */ w) => KEEP.test(w[1]) && w[2] !== null,
-          )
+          .filter((/** @type {[number, string, string | null]} */ w) => keepWord(w, alloc, ''))
           .map((/** @type {[number, string, string]} */ w) => [w[0], parseInt(w[2], 16) >>> 0]);
         if (words.length) table.push([alloc.index, words]);
       }

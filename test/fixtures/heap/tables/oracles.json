@@ -2751,5 +2751,52 @@
       "free": 0,
       "menu": 1049
     }
+  },
+  {
+    "name": "slasher_rabbit",
+    "label": "Slasher Rabbit group",
+    "dir": "oracle_slasher_rabbit_slow",
+    "enemies": [
+      "SLASHER_RABBIT",
+      "SLASHER_RABBIT",
+      "SLASHER_RABBIT",
+      "SLASHER_RABBIT",
+      "SLASHER_RABBIT",
+      "SLASHER_RABBIT"
+    ],
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 541
+    }
+  },
+  {
+    "name": "slasher_rabbit",
+    "label": "Slasher Rabbit group, fast party",
+    "dir": "oracle_slasher_rabbit_fast",
+    "enemies": [
+      "SLASHER_RABBIT",
+      "SLASHER_RABBIT",
+      "SLASHER_RABBIT",
+      "SLASHER_RABBIT",
+      "SLASHER_RABBIT",
+      "SLASHER_RABBIT"
+    ],
+    "fast": true,
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 508
+    }
   }
 ]

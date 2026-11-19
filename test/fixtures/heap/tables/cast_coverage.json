@@ -844,5 +844,15 @@
   "bySpell": {
    "Explosion": 5
   }
+ },
+ "slasher_rabbit": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "slasher_rabbit/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

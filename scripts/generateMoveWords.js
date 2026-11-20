@@ -276,10 +276,14 @@ for (const [file, moves] of Object.entries(MOVES)) {
 // (the Bandit (yellow)'s Attack is the Bandit (red)'s: its words, a copy of its own: the drops below edit a key's tables in place)
 if (out.BANDIT_RED) out.BANDIT_YELLOW = structuredClone(out.BANDIT_RED);
 else console.warn('no BANDIT_RED words: the Bandit (yellow) has none either');
-// (the words the recorded oracles contradict, from every section above)
+// (the words the recorded oracles contradict, from every section above; a move's words that only hold alone, in the fight of its own kind, are kept as `<move>@<group key>`: the Magic Shield's Special has
+// ordering-table links of the other draw buffer among three Black Elementals, ASK 143 item 1)
+const SOLO = new Set(['MAGIC_SHIELD.Special']);
 for (const [key, moves] of Object.entries(out))
-  for (const [name, table] of Object.entries(moves))
+  for (const [name, table] of Object.entries(moves)) {
+    if (SOLO.has(`${key}.${name}`)) moves[`${name}@${key}`] = table;
     moves[name] = withoutDrops(table, `${key}.${name}`);
+  }
 const body = JSON.stringify(out);
 fs.writeFileSync(
   new URL('../lib/Game/Heap/EnemyMoveWords.js', import.meta.url),

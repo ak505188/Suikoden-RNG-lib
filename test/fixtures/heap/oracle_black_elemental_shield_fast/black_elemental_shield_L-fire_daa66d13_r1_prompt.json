@@ -1,0 +1,28 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x8018a458", "0x80188ce0"],
+  "build": "v10",
+  "drawIdx": 0,
+  "fight": "black_elemental_shield, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018db98", "0x8018db28", "0x8018d9b8", "0x8018d848", "0x8018dc70", "0x8018d748", "0x8018d6f0", "0x8018d580", "0x8018d410", "0x8018d7e8", "0x8018d358", "0x8018d328", "0x8018d1b8", "0x8018d048", "0x8018d3b0", "0x8018cf98", "0x8018cf68", "0x8018cdf8", "0x8018cc88", "0x8018cfe8", "0x8018cbb8", "0x8018cb78", "0x8018ca08", "0x8018c898", "0x8018cc28", "0x8018c7f8", "0x8018c7d0", "0x8018c660", "0x8018c4f0", "0x8018c838", "0x8018c468", "0x8018c450", "0x8018c2e0", "0x8018c170", "0x8018c490", "0x8018bfa0", "0x8018bee0", "0x8018bd70", "0x8018bc00", "0x8018c110", "0x8018bbd0", "0x8018dcd0", "0x8018a458", "0x80188ce0"],
+  "file": "black_elemental_shield_L-fire_daa66d13_r1_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7639]],
+  "freeListRaw": [["0x80182000", 3483]],
+  "menuState": "0x8018dcd0",
+  "moment": "Fight prompt of round 1",
+  "name": "black_elemental_shield_L-fire_daa66d13_r1_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire",
+  "previousRoundTiming": {
+    "drawIdxEnd": 1,
+    "drawIdxStart": 1,
+    "frames": 244,
+    "lag": 0,
+    "lagAt": "-",
+    "ticks": 244
+  },
+  "round": 1,
+  "rover": "0x80182000",
+  "seed": "0xdaa66d13"
+}

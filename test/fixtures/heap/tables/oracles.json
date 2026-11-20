@@ -1471,7 +1471,7 @@
     ],
     "gap": {
       "free": 0,
-      "menu": 868
+      "menu": 931
     }
   },
   {
@@ -1491,7 +1491,7 @@
     ],
     "gap": {
       "free": 0,
-      "menu": 871
+      "menu": 935
     }
   },
   {
@@ -2961,5 +2961,59 @@
       "free": 0,
       "menu": 57
     }
+  },
+  {
+    "name": "black_elemental_shield",
+    "label": "three Black Elementals and two Magic Shields",
+    "dir": "oracle_black_elemental_shield_slow",
+    "enemies": [
+      "BLACK_ELEMENTAL",
+      "BLACK_ELEMENTAL",
+      "BLACK_ELEMENTAL",
+      "MAGIC_SHIELD",
+      "MAGIC_SHIELD"
+    ],
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 929
+    },
+    "seeds": [
+      "9e3779b1",
+      "daa66d13"
+    ]
+  },
+  {
+    "name": "black_elemental_shield",
+    "label": "three Black Elementals and two Magic Shields, fast party",
+    "dir": "oracle_black_elemental_shield_fast",
+    "enemies": [
+      "BLACK_ELEMENTAL",
+      "BLACK_ELEMENTAL",
+      "BLACK_ELEMENTAL",
+      "MAGIC_SHIELD",
+      "MAGIC_SHIELD"
+    ],
+    "fast": true,
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 912
+    },
+    "seeds": [
+      "9e3779b1",
+      "daa66d13"
+    ],
+    "rounds": 1
   }
 ]

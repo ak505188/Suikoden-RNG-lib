@@ -94,6 +94,29 @@ describe('moveRoundOffset: the order of the tables', () => {
     assert.equal(offset('DEVIL_ARMOR', 'Attack').offset, 24);
   });
 
+  it("a Special that has an offset only in a group decides the round there, a group's Attack-only offset covers both rounds of a party", () => {
+    const group = 'BLACK_ELEMENTAL,BLACK_ELEMENTAL,BLACK_ELEMENTAL,-,MAGIC_SHIELD,MAGIC_SHIELD';
+    assert.deepEqual(offset('MAGIC_SHIELD', 'Special', { formationKey: group }), {
+      offset: 22,
+      assumed: false,
+      decides: true,
+    });
+    // (alone the Shield's Special is its own 23 and decides nothing)
+    assert.deepEqual(offset('MAGIC_SHIELD', 'Special'), {
+      offset: 23,
+      assumed: false,
+      decides: false,
+    });
+    // (the Elementals' 22 and the Shields' 23 would leave the index unknown in a round of Attacks: the group's 23, both parties, first round or not)
+    for (const fastParty of [false, true])
+      for (const firstRound of [false, true])
+        assert.equal(
+          offset('BLACK_ELEMENTAL', 'Attack', { formationKey: group, fastParty, firstRound })
+            .offset,
+          23,
+        );
+  });
+
   it("a monster's Special without an offset of its own does not decide the round", () => {
     assert.deepEqual(offset('SORCERER', 'Special'), { offset: 20, assumed: false, decides: true });
     assert.deepEqual(offset('SORCERER', 'Attack'), { offset: 23, assumed: false, decides: false });

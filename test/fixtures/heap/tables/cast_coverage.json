@@ -908,5 +908,15 @@
   "casts": 45,
   "unknown": 0,
   "bySpell": {}
+ },
+ "black_elemental_shield": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "black_elemental_shield/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

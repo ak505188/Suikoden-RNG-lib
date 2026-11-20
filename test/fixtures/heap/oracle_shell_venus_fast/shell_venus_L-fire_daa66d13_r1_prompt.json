@@ -1,0 +1,28 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x8018a110", "0x80188998"],
+  "build": "v10",
+  "drawIdx": 1,
+  "fight": "shell_venus, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018d798", "0x8018d728", "0x8018d5b8", "0x8018d448", "0x8018d870", "0x8018d3c0", "0x8018d3a8", "0x8018d238", "0x8018d0c8", "0x8018d3e8", "0x8018d010", "0x8018cfe0", "0x8018ce70", "0x8018cd00", "0x8018d068", "0x8018cc50", "0x8018cc20", "0x8018cab0", "0x8018c940", "0x8018cca0", "0x8018c870", "0x8018c830", "0x8018c6c0", "0x8018c550", "0x8018c8e0", "0x8018c4b0", "0x8018c488", "0x8018c318", "0x8018c1a8", "0x8018c4f0", "0x8018c120", "0x8018c108", "0x8018bf98", "0x8018be28", "0x8018c148", "0x8018bc58", "0x8018bb98", "0x8018ba28", "0x8018b8b8", "0x8018bdc8", "0x8018b888", "0x8018d8d0", "0x8018a110", "0x80188998"],
+  "file": "shell_venus_L-fire_daa66d13_r1_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7511]],
+  "freeListRaw": [["0x80182000", 3378]],
+  "menuState": "0x8018d8d0",
+  "moment": "Fight prompt of round 1",
+  "name": "shell_venus_L-fire_daa66d13_r1_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire",
+  "previousRoundTiming": {
+    "drawIdxEnd": 1,
+    "drawIdxStart": 0,
+    "frames": 372,
+    "lag": 1,
+    "lagAt": "86",
+    "ticks": 371
+  },
+  "round": 1,
+  "rover": "0x80182000",
+  "seed": "0xdaa66d13"
+}

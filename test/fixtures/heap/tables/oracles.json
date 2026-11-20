@@ -3123,5 +3123,42 @@
       "free": 0,
       "menu": 867
     }
+  },
+  {
+    "name": "shell_venus",
+    "label": "a Shell Venus",
+    "dir": "oracle_shell_venus_slow",
+    "enemies": [
+      "SHELL_VENUS"
+    ],
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 828
+    }
+  },
+  {
+    "name": "shell_venus",
+    "label": "a Shell Venus, fast party",
+    "dir": "oracle_shell_venus_fast",
+    "enemies": [
+      "SHELL_VENUS"
+    ],
+    "fast": true,
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 828
+    }
   }
 ]

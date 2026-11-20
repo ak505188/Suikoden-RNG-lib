@@ -1,0 +1,28 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x80189c90", "0x80188518"],
+  "build": "v10",
+  "drawIdx": 0,
+  "fight": "dragon, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018d318", "0x8018d2a8", "0x8018d138", "0x8018cfc8", "0x8018d3f0", "0x8018cf40", "0x8018cf28", "0x8018cdb8", "0x8018cc48", "0x8018cf68", "0x8018cb90", "0x8018cb60", "0x8018c9f0", "0x8018c880", "0x8018cbe8", "0x8018c7d0", "0x8018c7a0", "0x8018c630", "0x8018c4c0", "0x8018c820", "0x8018c3f0", "0x8018c3b0", "0x8018c240", "0x8018c0d0", "0x8018c460", "0x8018c030", "0x8018c008", "0x8018be98", "0x8018bd28", "0x8018c070", "0x8018bca0", "0x8018bc88", "0x8018bb18", "0x8018b9a8", "0x8018bcc8", "0x8018b7d8", "0x8018b718", "0x8018b5a8", "0x8018b438", "0x8018b948", "0x8018b408", "0x8018d450", "0x80189c90", "0x80188518"],
+  "file": "dragon_L-fire-slow_daa66d13_r4_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7367]],
+  "freeListRaw": [["0x80182000", 3234]],
+  "menuState": "0x8018d450",
+  "moment": "Fight prompt of round 4",
+  "name": "dragon_L-fire-slow_daa66d13_r4_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire-slow",
+  "previousRoundTiming": {
+    "drawIdxEnd": 0,
+    "drawIdxStart": 1,
+    "frames": 459,
+    "lag": 0,
+    "lagAt": "-",
+    "ticks": 459
+  },
+  "round": 4,
+  "rover": "0x80182000",
+  "seed": "0xdaa66d13"
+}

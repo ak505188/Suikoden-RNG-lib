@@ -947,5 +947,15 @@
   "casts": 45,
   "unknown": 0,
   "bySpell": {}
+ },
+ "shell_venus": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "shell_venus/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

@@ -1,0 +1,28 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x80187290", "0x80185b18"],
+  "build": "v10",
+  "drawIdx": 0,
+  "fight": "golem, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018a918", "0x8018a8a8", "0x8018a738", "0x8018a5c8", "0x8018a9f0", "0x8018a540", "0x8018a528", "0x8018a3b8", "0x8018a248", "0x8018a568", "0x8018a190", "0x8018a160", "0x80189ff0", "0x80189e80", "0x8018a1e8", "0x80189dd0", "0x80189da0", "0x80189c30", "0x80189ac0", "0x80189e20", "0x801899f0", "0x801899b0", "0x80189840", "0x801896d0", "0x80189a60", "0x80189630", "0x80189608", "0x80189498", "0x80189328", "0x80189670", "0x801892a0", "0x80189288", "0x80189118", "0x80188fa8", "0x801892c8", "0x80188dd8", "0x80188d18", "0x80188ba8", "0x80188a38", "0x80188f48", "0x80188a08", "0x8018aa50", "0x80187290", "0x80185b18"],
+  "file": "golem_L-fire_3c6ef362_r1_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 6023]],
+  "freeListRaw": [["0x80182000", 1890]],
+  "menuState": "0x8018aa50",
+  "moment": "Fight prompt of round 1",
+  "name": "golem_L-fire_3c6ef362_r1_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire",
+  "previousRoundTiming": {
+    "drawIdxEnd": 1,
+    "drawIdxStart": 0,
+    "frames": 189,
+    "lag": 0,
+    "lagAt": "-",
+    "ticks": 189
+  },
+  "round": 1,
+  "rover": "0x80182000",
+  "seed": "0x3c6ef362"
+}

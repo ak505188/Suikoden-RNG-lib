@@ -1,0 +1,28 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x80189cd0", "0x80188558"],
+  "build": "v10",
+  "drawIdx": 1,
+  "fight": "empire_soldier_lv13, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018d358", "0x8018d2e8", "0x8018d178", "0x8018d008", "0x8018d430", "0x8018cf80", "0x8018cf68", "0x8018cdf8", "0x8018cc88", "0x8018cfa8", "0x8018cbd0", "0x8018cba0", "0x8018ca30", "0x8018c8c0", "0x8018cc28", "0x8018c810", "0x8018c7e0", "0x8018c670", "0x8018c500", "0x8018c860", "0x8018c430", "0x8018c3f0", "0x8018c280", "0x8018c110", "0x8018c4a0", "0x8018c070", "0x8018c048", "0x8018bed8", "0x8018bd68", "0x8018c0b0", "0x8018bce0", "0x8018bcc8", "0x8018bb58", "0x8018b9e8", "0x8018bd08", "0x8018b818", "0x8018b758", "0x8018b5e8", "0x8018b478", "0x8018b988", "0x8018b448", "0x8018d490", "0x80189cd0", "0x80188558"],
+  "file": "empire_soldier_lv13_L-fire-slow_daa66d13_r4_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7375]],
+  "freeListRaw": [["0x80182000", 3242]],
+  "menuState": "0x8018d490",
+  "moment": "Fight prompt of round 4",
+  "name": "empire_soldier_lv13_L-fire-slow_daa66d13_r4_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire-slow",
+  "previousRoundTiming": {
+    "drawIdxEnd": 1,
+    "drawIdxStart": 1,
+    "frames": 220,
+    "lag": 0,
+    "lagAt": "-",
+    "ticks": 220
+  },
+  "round": 4,
+  "rover": "0x80182000",
+  "seed": "0xdaa66d13"
+}

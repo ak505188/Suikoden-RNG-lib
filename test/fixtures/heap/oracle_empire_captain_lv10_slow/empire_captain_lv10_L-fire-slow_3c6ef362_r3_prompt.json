@@ -1,0 +1,28 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x80189b80", "0x80188408"],
+  "build": "v10",
+  "drawIdx": 0,
+  "fight": "empire_captain_lv10, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018d238", "0x8018d1c8", "0x8018d058", "0x8018cee8", "0x8018d310", "0x8018ce40", "0x8018ce18", "0x8018cca8", "0x8018cb38", "0x8018ce88", "0x8018ca80", "0x8018ca50", "0x8018c8e0", "0x8018c770", "0x8018cad8", "0x8018c6c0", "0x8018c690", "0x8018c520", "0x8018c3b0", "0x8018c710", "0x8018c2e0", "0x8018c2a0", "0x8018c130", "0x8018bfc0", "0x8018c350", "0x8018bf20", "0x8018bef8", "0x8018bd88", "0x8018bc18", "0x8018bf60", "0x8018bb90", "0x8018bb78", "0x8018ba08", "0x8018b898", "0x8018bbb8", "0x8018b6c8", "0x8018b608", "0x8018b498", "0x8018b328", "0x8018b838", "0x8018b2f8", "0x8018d370", "0x80189b80", "0x80188408"],
+  "file": "empire_captain_lv10_L-fire-slow_3c6ef362_r3_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7339]],
+  "freeListRaw": [["0x80182000", 3200]],
+  "menuState": "0x8018d370",
+  "moment": "Fight prompt of round 3",
+  "name": "empire_captain_lv10_L-fire-slow_3c6ef362_r3_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire-slow",
+  "previousRoundTiming": {
+    "drawIdxEnd": 0,
+    "drawIdxStart": 0,
+    "frames": 326,
+    "lag": 0,
+    "lagAt": "-",
+    "ticks": 326
+  },
+  "round": 3,
+  "rover": "0x80182000",
+  "seed": "0x3c6ef362"
+}

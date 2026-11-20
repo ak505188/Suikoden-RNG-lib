@@ -1,0 +1,28 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x80189bd0", "0x80188458"],
+  "build": "v10",
+  "drawIdx": 0,
+  "fight": "anji_kanak_leonardo, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018d2b8", "0x8018d248", "0x8018d0d8", "0x8018cf68", "0x8018d390", "0x8018cea0", "0x8018ce68", "0x8018ccf8", "0x8018cb88", "0x8018cf08", "0x8018cad0", "0x8018caa0", "0x8018c930", "0x8018c7c0", "0x8018cb28", "0x8018c710", "0x8018c6e0", "0x8018c570", "0x8018c400", "0x8018c760", "0x8018c330", "0x8018c2f0", "0x8018c180", "0x8018c010", "0x8018c3a0", "0x8018bf70", "0x8018bf48", "0x8018bdd8", "0x8018bc68", "0x8018bfb0", "0x8018bbe0", "0x8018bbc8", "0x8018ba58", "0x8018b8e8", "0x8018bc08", "0x8018b718", "0x8018b658", "0x8018b4e8", "0x8018b378", "0x8018b888", "0x8018b348", "0x8018d3f0", "0x80189bd0", "0x80188458"],
+  "file": "anji_kanak_leonardo_L-fire_3c6ef362_r4_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7355]],
+  "freeListRaw": [["0x80182000", 3210]],
+  "menuState": "0x8018d3f0",
+  "moment": "Fight prompt of round 4",
+  "name": "anji_kanak_leonardo_L-fire_3c6ef362_r4_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire",
+  "previousRoundTiming": {
+    "drawIdxEnd": 0,
+    "drawIdxStart": 1,
+    "frames": 293,
+    "lag": 0,
+    "lagAt": "-",
+    "ticks": 293
+  },
+  "round": 4,
+  "rover": "0x80182000",
+  "seed": "0x3c6ef362"
+}

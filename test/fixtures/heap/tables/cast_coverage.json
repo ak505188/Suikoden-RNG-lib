@@ -753,10 +753,10 @@
  },
  "demon_hound": {
   "casts": 45,
-  "unknown": 16,
+  "unknown": 18,
   "bySpell": {
-   "BlackShadow": 8,
-   "Hell": 8
+   "BlackShadow": 9,
+   "Hell": 9
   }
  },
  "demon_hound/fast": {

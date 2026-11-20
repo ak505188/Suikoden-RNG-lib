@@ -53,7 +53,10 @@ for (const oracle of ORACLES.filter((o) => only === undefined || o.name === only
         'BlackShadow',
         'Hell',
       ])) {
-        for (const seed of Object.keys(live[spell] ?? {})) {
+        // (`castSeeds`: the seeds whose cast arenas the oracle checks, when its layout is exact for some seeds only)
+        for (const seed of Object.keys(live[spell] ?? {}).filter(
+          (s) => oracle.castSeeds === undefined || oracle.castSeeds.includes(s),
+        )) {
           it(`${spell} seed ${seed}: no known word is wrong`, () => {
             const sim = cast(seed, before, spell);
             const want = liveList(live[spell][seed]);

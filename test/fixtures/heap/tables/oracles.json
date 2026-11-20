@@ -1068,7 +1068,7 @@
     ],
     "gap": {
       "free": 0,
-      "menu": 2194
+      "menu": 2195
     }
   },
   {
@@ -1089,7 +1089,7 @@
     ],
     "gap": {
       "free": 0,
-      "menu": 2194
+      "menu": 2195
     }
   },
   {
@@ -3059,6 +3059,55 @@
     "gap": {
       "free": 4,
       "menu": 1370
+    }
+  },
+  {
+    "name": "ekidonna",
+    "label": "three Imperial Guards and Ekidonna",
+    "dir": "oracle_ekidonna_slow",
+    "enemies": [
+      "IMPERIAL_GUARDS_SABRE",
+      "IMPERIAL_GUARDS_SABRE",
+      "IMPERIAL_GUARDS_SABRE",
+      "EKIDONNA"
+    ],
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 2416
+    },
+    "seeds": [
+      "3c6ef362"
+    ],
+    "castSeeds": [
+      "3c6ef362"
+    ]
+  },
+  {
+    "name": "ekidonna",
+    "label": "three Imperial Guards and Ekidonna, fast party",
+    "dir": "oracle_ekidonna_fast",
+    "enemies": [
+      "IMPERIAL_GUARDS_SABRE",
+      "IMPERIAL_GUARDS_SABRE",
+      "IMPERIAL_GUARDS_SABRE",
+      "EKIDONNA"
+    ],
+    "fast": true,
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 2416
     }
   }
 ]

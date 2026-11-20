@@ -932,5 +932,15 @@
   "bySpell": {
    "Explosion": 1
   }
+ },
+ "ekidonna": {
+  "casts": 33,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "ekidonna/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

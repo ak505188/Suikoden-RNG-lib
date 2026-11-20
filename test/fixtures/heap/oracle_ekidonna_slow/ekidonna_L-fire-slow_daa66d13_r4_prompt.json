@@ -1,0 +1,28 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x80189998", "0x80188220"],
+  "build": "v10",
+  "drawIdx": 0,
+  "fight": "ekidonna, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018d0a8", "0x8018d038", "0x8018cec8", "0x8018cd58", "0x8018d180", "0x8018cc78", "0x8018cc30", "0x8018cac0", "0x8018c950", "0x8018ccf8", "0x8018c898", "0x8018c868", "0x8018c6f8", "0x8018c588", "0x8018c8f0", "0x8018c4d8", "0x8018c4a8", "0x8018c338", "0x8018c1c8", "0x8018c528", "0x8018c0f8", "0x8018c0b8", "0x8018bf48", "0x8018bdd8", "0x8018c168", "0x8018bd38", "0x8018bd10", "0x8018bba0", "0x8018ba30", "0x8018bd78", "0x8018b9a8", "0x8018b990", "0x8018b820", "0x8018b6b0", "0x8018b9d0", "0x8018b4e0", "0x8018b420", "0x8018b2b0", "0x8018b140", "0x8018b650", "0x8018b110", "0x8018d1e0", "0x80189998", "0x80188220"],
+  "file": "ekidonna_L-fire-slow_daa66d13_r4_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7289], ["0x80190468", 30]],
+  "freeListRaw": [["0x80190468", 30], ["0x80182000", 3139]],
+  "menuState": "0x8018d1e0",
+  "moment": "Fight prompt of round 4",
+  "name": "ekidonna_L-fire-slow_daa66d13_r4_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire-slow",
+  "previousRoundTiming": {
+    "drawIdxEnd": 0,
+    "drawIdxStart": 1,
+    "frames": 367,
+    "lag": 0,
+    "lagAt": "-",
+    "ticks": 367
+  },
+  "round": 4,
+  "rover": "0x80190468",
+  "seed": "0xdaa66d13"
+}

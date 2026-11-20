@@ -918,5 +918,19 @@
   "casts": 45,
   "unknown": 0,
   "bySpell": {}
+ },
+ "kobold_group5": {
+  "casts": 45,
+  "unknown": 1,
+  "bySpell": {
+   "Explosion": 1
+  }
+ },
+ "kobold_group5/fast": {
+  "casts": 45,
+  "unknown": 1,
+  "bySpell": {
+   "Explosion": 1
+  }
  }
 }

@@ -3015,5 +3015,50 @@
       "daa66d13"
     ],
     "rounds": 1
+  },
+  {
+    "name": "kobold_group5",
+    "label": "two Kobold Swords, a Strong Arm and two Kobold Mages",
+    "dir": "oracle_kobold_group5_slow",
+    "enemies": [
+      "KOBOLD_SWORD",
+      "STRONG_ARM",
+      "KOBOLD_SWORD",
+      "KOBOLD_MAGE",
+      "KOBOLD_MAGE"
+    ],
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 4,
+      "menu": 1382
+    }
+  },
+  {
+    "name": "kobold_group5",
+    "label": "two Kobold Swords, a Strong Arm and two Kobold Mages, fast party",
+    "dir": "oracle_kobold_group5_fast",
+    "enemies": [
+      "KOBOLD_SWORD",
+      "STRONG_ARM",
+      "KOBOLD_SWORD",
+      "KOBOLD_MAGE",
+      "KOBOLD_MAGE"
+    ],
+    "fast": true,
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 4,
+      "menu": 1370
+    }
   }
 ]

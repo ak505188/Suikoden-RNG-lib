@@ -1,63 +1,87 @@
 #!/usr/bin/env python3
-"""Writes lib/Game/Heap/SceneMasks.js: for every fight the agent traced frame by frame (Suikoden-Bizhawk-HUD enemy_profiles/vfx_effects/ask145/blk, ASK 145), the words of the scene window
-0x80190000.. that its action-phase frames rewrote and the closing menu's last three frames did not: at the prompt they hold the animation's phase (sprites' vertex words, effect packets), which
-the simulator does not draw, so it holds them unknown after a round in which a monster acted. The mask of a fight is the union over its traced parties, seeds and rounds, less every word the
-closing stream rewrote in any of them. Keys are the fight's group key (RoundOffsets.groupKey: the enemies' keys in formation order).
+"""Writes lib/Game/Heap/SceneMasks.js: for every fight the agent traced frame by frame (Suikoden-Bizhawk-HUD enemy_profiles/vfx_effects/ask145/blk and ask146/blk, ASK 145 / 146), the words of the scene
+window 0x80190000.. that its action-phase frames rewrote and the closing menu's last three frames did not: at the prompt they hold the animation's phase (sprites' vertex words, effect packets),
+which the simulator does not draw, so it holds them unknown after a round in which a monster acted. The mask of a fight is the union over its traced parties, seeds and rounds (the heap applies it before the
+closing stream is written, which then makes its own words known again). Only rounds that ask146/validity.csv marks OK are used (a fight that ended inside a round leaves the recorder's battle pointer junk). Keys are the fight's group
+key (RoundOffsets.groupKey: the enemies' keys in formation order).
 usage: python3 scripts/generateSceneMasks.py [<HUD>]   then: npx prettier --write lib/Game/Heap/SceneMasks.js"""
 import sys, os, json, glob, collections
 from multiprocessing import Pool
-HUD = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../Suikoden-Bizhawk-HUD')
-D = os.path.join(HUD, 'enemy_profiles/vfx_effects/ask145')
-sys.path.insert(0, D)
+HERE = os.path.dirname(os.path.abspath(__file__))
+HUD = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '../../Suikoden-Bizhawk-HUD')
+E = os.path.join(HUD, 'enemy_profiles/vfx_effects')
+sys.path.insert(0, os.path.join(E, 'ask145'))
 import dec145
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+ROOT = os.path.join(HERE, '..')
 # packages the registry does not list (not yet imported): package name -> enemy keys
-EXTRA = {'golem': ['GOLEM']}
-def group_of():
+EXTRA = {
+    'golem': ['GOLEM'], 'queen_ant_boss': ['QUEEN_ANT_BOSS', 'SOLDIER_ANT', 'SOLDIER_ANT', 'SOLDIER_ANT'], 'queen_ant_lv52': ['QUEEN_ANT'],
+    'varkas_sydonia': ['VARKAS', 'SYDONIA'], 'gigantes': ['GIGANTES'], 'dragon': ['DRAGON'], 'anji_kanak_leonardo': ['ANJI', 'KANAK', 'LEONARDO'],
+    'shell_venus': ['SHELL_VENUS'], 'sonya_shulen': ['SONYA_SHULEN'], 'ain_gide': ['AIN_GIDE'],
+    'empire_captain_lv10': ['EMPIRE_SOLDIER_SWORD_1', 'EMPIRE_SOLDIER_SABER_1', 'EMPIRE_SOLDIER_SWORD_1', 'EMPIRE_CAPTAIN'],
+    'empire_soldier_lv13': ['EMPIRE_SOLDIER_SWORD_3', 'EMPIRE_SOLDIER_SWORD_3', 'EMPIRE_SOLDIER_SPEAR_3'],
+    'empire_soldier_lv8': ['EMPIRE_SOLDIER_SPEAR_1', 'EMPIRE_SOLDIER_SWORD_1', 'EMPIRE_SOLDIER_BOW_1'],
+    'neclord_hp10000': ['NECLORD_L'], 'neclord_hp7500': ['NECLORD_L'], 'holly_boy_1': ['HOLLY_BOY_1'] * 4,
+}
+def groups():
     reg = json.load(open(os.path.join(ROOT, 'test/fixtures/heap/tables/oracles.json')))
     g = {e['name']: ','.join(e['enemies']) for e in reg}
     for k, v in EXTRA.items(): g.setdefault(k, ','.join(v))
     return g
-def one(path):
-    init = {}; fin = {}; lastw = {}; maxf = {}
-    for r, fr, k, ch in dec145.frames(path):
-        if k != 1: continue
-        for i, (o, n) in ch.items():
-            if (r, i) not in init: init[(r, i)] = o if o is not None else n
-            fin[(r, i)] = n; lastw[(r, i)] = fr
-        maxf[r] = max(maxf.get(r, 0), fr)
+def valid():
+    ok = collections.defaultdict(set)
+    for line in open(os.path.join(E, 'ask146/validity.csv')).read().split('\n')[1:]:
+        f = line.split(',')
+        if len(f) >= 6 and f[5] == 'OK' and f[4].isdigit(): ok[(f[0], f[1], f[2], f[3])].add(int(f[4]))
+    return ok
+OKS = valid()
+def split(stem, names):
+    for cand in sorted(names, key=len, reverse=True):
+        if stem.startswith(cand + '_L-fire'):
+            party, seed = stem[len(cand) + 1:].rsplit('_', 1)
+            return cand, party, seed
+    return None
+def one(args):
+    path, names = args
+    d = os.path.basename(os.path.dirname(os.path.dirname(path)))
+    parts = split(os.path.basename(path)[:-4], names)
+    if parts is None: return None
+    pkg, party, seed = parts
+    allowed = OKS.get((d, pkg, party, seed))
+    if not allowed: return None
+    try:
+        init = {}; fin = {}; lastw = {}; maxf = {}
+        for r, fr, k, ch in dec145.frames(path):
+            if k != 1 or r not in allowed: continue
+            for i, (o, n) in ch.items():
+                if (r, i) not in init: init[(r, i)] = o if o is not None else n
+                fin[(r, i)] = n; lastw[(r, i)] = fr
+            maxf[r] = max(maxf.get(r, 0), fr)
+    except Exception:
+        return None
     stale = set(); stream = set()
     for (r, i), f in lastw.items():
         if f >= maxf[r] - 2: stream.add(i)
         elif fin[(r, i)] != init[(r, i)]: stale.add(i)
-    return os.path.basename(path)[:-4], stale, stream
+    return pkg, stale, stream
 def main():
-    g = group_of()
-    paths = sorted(glob.glob(os.path.join(D, 'blk/*.bin')))
+    g = groups()
+    paths = sorted(glob.glob(os.path.join(E, 'ask14[56]/blk/*.bin')))
     by = collections.defaultdict(lambda: [set(), set()])
     with Pool(8) as p:
-        for name, stale, stream in p.imap_unordered(one_safe, paths):
-            if stale is None: continue
-            pkg = None
-            for cand in sorted(g, key=len, reverse=True):
-                if name.startswith(cand + '_L-fire'): pkg = cand; break
-            if pkg is None: continue
-            by[pkg][0] |= stale; by[pkg][1] |= stream
+        for res in p.imap_unordered(one, [(x, list(g)) for x in paths]):
+            if res is None: continue
+            pkg, stale, stream = res
+            by[g[pkg]][0] |= stale; by[g[pkg]][1] |= stream
+    import base64
     out = {}
-    for pkg, (stale, stream) in sorted(by.items()):
-        words = sorted(stale - stream)
-        runs = []
-        for w in words:
-            if runs and runs[-1][0] + runs[-1][1] == w: runs[-1][1] += 1
-            else: runs.append([w, 1])
-        out[g[pkg]] = out.get(g[pkg], []) 
-        merged = sorted(set(map(tuple, out[g[pkg]])) | set(map(tuple, runs)))
-        out[g[pkg]] = [list(r) for r in merged]
+    for key, (stale, stream) in sorted(by.items()):
+        bits = bytearray(640)  # 5120 words of the scene window, one bit each
+        for w in stale:
+            if w < 5120: bits[w >> 3] |= 1 << (w & 7)
+        out[key] = base64.b64encode(bytes(bits)).decode()
     body = json.dumps(out, separators=(',', ':'))
     open(os.path.join(ROOT, 'lib/Game/Heap/SceneMasks.js'), 'w').write(
-        "/**\n * Generated by scripts/generateSceneMasks.py (ASK 145 traces): by group key, the scene window's words (word index from 0x80190000, run length) that the monsters' action frames rewrite and the closing menu\n * does not: the animation's phase at the prompt, unknown to the simulator.\n * @type {Record<string, [number, number][]>}\n */\nexport const SCENE_MASKS = %s;\n" % body)
-    print(len(out), 'fights', sum(len(v) for v in out.values()), 'runs')
-def one_safe(path):
-    try: return one(path)
-    except Exception as e: return os.path.basename(path), None, None
+        "/**\n * Generated by scripts/generateSceneMasks.py (ASK 145 / 146 traces): by group key, a base64 bitmap of the scene window's 5120 words (bit w of byte w >> 3: the word at 0x80190000 + 4 w) that the\n * monsters' action frames rewrite: the animation's phase at the prompt, unknown to the simulator.\n * @type {Record<string, string>}\n */\nexport const SCENE_MASKS = %s;\n\n/**\n * @param {string} key - a group key\n * @returns {Uint8Array | undefined} the fight's bitmap\n */\nexport function sceneMask(key) {\n  const text = SCENE_MASKS[key];\n  if (text === undefined) return undefined;\n  return Uint8Array.from(atob(text), (c) => c.charCodeAt(0));\n}\n" % body)
+    print(len(out), 'fights')
 if __name__ == '__main__': main()

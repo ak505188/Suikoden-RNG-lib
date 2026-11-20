@@ -20,27 +20,43 @@ const indices = JSON.parse(
 /** @type {Record<string, 'wrong' | 'unknown'>} */
 const baseline = fs.existsSync(BASELINE) ? JSON.parse(fs.readFileSync(BASELINE, 'utf8')) : {};
 
+/** The runs that have no rounds file (their prompts were recorded by hand, before the rounds files existed), so no `F1 idx` to check: every other run must have one. */
+const UNRECORDED = new Set([
+  'clay_doll|L-fire-slow|9e3779b1',
+  'clay_doll|L-fire-slow|3c6ef362',
+  'clay_doll|L-fire-slow|daa66d13',
+]);
+
 /** @type {Record<string, 'wrong' | 'unknown'>} */
 const found = {};
 let checked = 0;
+/** What the loop must check: the first frame of every recorded round of every run that has a rounds file (the oracles replay fewer, the extra rounds are more data for the offsets). */
+let wanted = 0;
+/** @type {string[]} */
+const missing = [];
 for (const oracle of ORACLES) {
   const tag = PARTY_TAGS[oracle.party ?? 'L'][oracle.fast ? 'fast' : 'slow'];
   for (const seed of oracle.seeds ?? ['9e3779b1', '3c6ef362', 'daa66d13']) {
-    const { heap, battle, rng, load, round } = startOracle(oracle, seed);
-    const recorded = indices[`${oracle.name}|${tag}|${seed}`];
-    /** @param {number} r the recorded index of round r's first frame (the heap's `index` has its parity); undefined when the run has none */
-    const expected = (r) => (recorded?.[r - 1] === undefined ? undefined : recorded[r - 1] % 2);
-    const key = (/** @type {number} */ r) => `${oracle.name}|${tag}|${seed}|r${r}`;
+    const run = `${oracle.name}|${tag}|${seed}`;
+    if (UNRECORDED.has(run)) continue;
+    const recorded = indices[run];
+    // (the generality test replays `rounds` rounds and compares the next prompt: the starts of rounds 1 to rounds + 1 are the least a run must have recorded)
+    if ((recorded?.length ?? 0) < (oracle.rounds ?? 3) + 1) {
+      missing.push(run);
+      continue;
+    }
+    wanted += recorded.length;
+    const { heap, battle, rng, round } = startOracle(oracle, seed);
+    const key = (/** @type {number} */ r) => `${run}|r${r}`;
     const note = (/** @type {number} */ r) => {
-      const want = expected(r);
-      if (want === undefined) return;
       checked++;
+      const want = recorded[r - 1] % 2;
       const index = heap.index;
       if (index === undefined || Number.isNaN(index)) found[key(r)] = 'unknown';
       else if ((index & 1) !== want) found[key(r)] = 'wrong';
     };
     note(1);
-    for (let r = 1; r < (oracle.rounds ?? 3); r++) {
+    for (let r = 1; r < recorded.length; r++) {
       round.n = r;
       for (const c of battle.party.combatants.slice(0, 6)) if (c.HP > 0) c.HP = c.stats.HP - 1;
       rng.raw = (parseInt(seed, 16) + r) >>> 0;
@@ -55,11 +71,14 @@ if (process.env.UPDATE_DRAW_INDEX_BASELINE) {
 }
 
 describe('the draw index at the start of every oracle round', () => {
-  it('checks the recorded rounds', () => {
-    assert.ok(checked > 800, `${checked} rounds checked`);
+  it('has the recorded draw indices of every run that has a rounds file (run scripts/exportDrawIndices.js after importing a package)', () => {
+    assert.deepStrictEqual(missing, []);
   });
-  it('is known and right in every round that is not in the baseline', () => {
-    const fresh = Object.entries(found).filter(([k]) => !(k in baseline));
+  it('checks the start of every recorded round', () => {
+    assert.strictEqual(checked, wanted);
+  });
+  it('is known and right in every round that is not in the baseline (and unchanged where it is)', () => {
+    const fresh = Object.entries(found).filter(([k, v]) => baseline[k] !== v);
     assert.deepStrictEqual(fresh, []);
   });
   it('is still unknown or wrong in every round the baseline lists (a fixed round leaves the baseline)', () => {

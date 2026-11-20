@@ -26,10 +26,15 @@ for (const oracle of ORACLES) {
     if (!file) continue;
     /** @type {number[]} */
     const idx = [];
+    let roundLines = 0;
     for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
+      if (line.startsWith('ROUND ')) roundLines++;
       const m = /^ {2}F1 idx (\d+)/.exec(line);
       if (m) idx.push(Number(m[1]));
     }
+    // (every round must have its own F1 line, or the index list would shift against the rounds)
+    if (idx.length !== roundLines)
+      throw new Error(`${file}: ${roundLines} ROUND lines but ${idx.length} F1 idx lines`);
     table[`${oracle.name}|${tag}|${seed}`] = idx;
     written++;
   }

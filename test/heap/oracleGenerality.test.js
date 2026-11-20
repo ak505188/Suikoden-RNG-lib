@@ -8,7 +8,11 @@ import { startOracle, castOracle, PARTY_TAGS } from '../helpers/oracleStart.js';
 
 const start = startOracle;
 
-for (const oracle of ORACLES) {
+// (ORACLE_NAME=<name> runs one package's oracles: scripts/importPackage.sh, which fails when none ran)
+const only = process.env.ORACLE_NAME;
+if (only !== undefined && !ORACLES.some((o) => o.name === only))
+  throw new Error(`ORACLE_NAME=${only} matches no registered oracle`);
+for (const oracle of ORACLES.filter((o) => only === undefined || o.name === only)) {
   for (const seed of oracle.seeds ?? ['9e3779b1', '3c6ef362', 'daa66d13']) {
     describe(`${oracle.label}, seed ${seed}`, () => {
       it('the recorded layout and HP, no wrong word in free memory or the menu', () => {

@@ -9,21 +9,14 @@ import { PARTY_TAGS } from '../test/helpers/oracleStart.js';
 const OUT = new URL('../test/fixtures/heap/tables/drawIndices.json', import.meta.url);
 /** @type {Record<string, number[]>} */
 const table = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {};
-const dirs = [
-  `${HUD}/enemy_profiles/vfx_effects/oracle_gen`,
-  ...fs
-    .readdirSync(`${HUD}/enemy_profiles/vfx_effects`)
-    .filter((d) => /^ask\d+$/.test(d))
-    .map((d) => `${HUD}/enemy_profiles/vfx_effects/${d}/oracle_gen`),
-];
+// (the rounds files are all in the root oracle_gen: importPackage.sh's importOracle reads them from there; the batches' ask<N> directories hold the agent's other files)
+const DIR = `${HUD}/enemy_profiles/vfx_effects/oracle_gen`;
 let written = 0;
 for (const oracle of ORACLES) {
   const tag = PARTY_TAGS[oracle.party ?? 'L'][oracle.fast ? 'fast' : 'slow'];
   for (const seed of oracle.seeds ?? ['9e3779b1', '3c6ef362', 'daa66d13']) {
-    const file = dirs
-      .map((d) => `${d}/${oracle.name}_${tag}_${seed}_rounds.txt`)
-      .find((f) => fs.existsSync(f));
-    if (!file) continue;
+    const file = `${DIR}/${oracle.name}_${tag}_${seed}_rounds.txt`;
+    if (!fs.existsSync(file)) continue;
     /** @type {number[]} */
     const idx = [];
     let roundLines = 0;

@@ -854,7 +854,7 @@
   },
   {
     "name": "imperial_guards_sabre",
-    "label": "imperial_guards_sabre",
+    "label": "two Imperial Guards (sabre)",
     "dir": "oracle_imperial_guards_sabre_slow",
     "enemies": [
       "IMPERIAL_GUARDS_SABRE",
@@ -874,7 +874,7 @@
   },
   {
     "name": "imperial_guards_sabre",
-    "label": "imperial_guards_sabre, fast party",
+    "label": "two Imperial Guards (sabre), fast party",
     "dir": "oracle_imperial_guards_sabre_fast",
     "enemies": [
       "IMPERIAL_GUARDS_SABRE",
@@ -895,7 +895,7 @@
   },
   {
     "name": "veteran_soldier_sabre",
-    "label": "veteran_soldier_sabre",
+    "label": "two Veteran Soldiers (sabre)",
     "dir": "oracle_veteran_soldier_sabre_slow",
     "enemies": [
       "VETERAN_SOLDIER_SABRE",
@@ -915,7 +915,7 @@
   },
   {
     "name": "veteran_soldier_sabre",
-    "label": "veteran_soldier_sabre, fast party",
+    "label": "two Veteran Soldiers (sabre), fast party",
     "dir": "oracle_veteran_soldier_sabre_fast",
     "enemies": [
       "VETERAN_SOLDIER_SABRE",
@@ -936,7 +936,7 @@
   },
   {
     "name": "giant_snail",
-    "label": "giant_snail",
+    "label": "a Giant Snail",
     "dir": "oracle_giant_snail_slow",
     "enemies": [
       "GIANT_SNAIL"
@@ -955,7 +955,7 @@
   },
   {
     "name": "giant_snail",
-    "label": "giant_snail, fast party",
+    "label": "a Giant Snail, fast party",
     "dir": "oracle_giant_snail_fast",
     "enemies": [
       "GIANT_SNAIL"
@@ -975,7 +975,7 @@
   },
   {
     "name": "grave_master",
-    "label": "grave_master",
+    "label": "a Grave Master",
     "dir": "oracle_grave_master_slow",
     "enemies": [
       "GRAVE_MASTER"
@@ -994,7 +994,7 @@
   },
   {
     "name": "grave_master",
-    "label": "grave_master, fast party",
+    "label": "a Grave Master, fast party",
     "dir": "oracle_grave_master_fast",
     "enemies": [
       "GRAVE_MASTER"
@@ -1014,7 +1014,7 @@
   },
   {
     "name": "colossus",
-    "label": "colossus",
+    "label": "a Colossus",
     "dir": "oracle_colossus_slow",
     "enemies": [
       "COLOSSUS"
@@ -1033,7 +1033,7 @@
   },
   {
     "name": "colossus",
-    "label": "colossus, fast party",
+    "label": "a Colossus, fast party",
     "dir": "oracle_colossus_fast",
     "enemies": [
       "COLOSSUS"
@@ -1053,7 +1053,7 @@
   },
   {
     "name": "giant_slug",
-    "label": "giant_slug",
+    "label": "two Giant Slugs",
     "dir": "oracle_giant_slug_slow",
     "enemies": [
       "GIANT_SLUG",
@@ -1073,7 +1073,7 @@
   },
   {
     "name": "giant_slug",
-    "label": "giant_slug, fast party",
+    "label": "two Giant Slugs, fast party",
     "dir": "oracle_giant_slug_fast",
     "enemies": [
       "GIANT_SLUG",
@@ -1094,7 +1094,7 @@
   },
   {
     "name": "hell_hound_2",
-    "label": "hell_hound_2",
+    "label": "three Hell Hounds and two Ninjas",
     "dir": "oracle_hell_hound_2_slow",
     "enemies": [
       "HELL_HOUND_2",
@@ -1117,7 +1117,7 @@
   },
   {
     "name": "hell_hound_2",
-    "label": "hell_hound_2, fast party",
+    "label": "three Hell Hounds and two Ninjas, fast party",
     "dir": "oracle_hell_hound_2_fast",
     "enemies": [
       "HELL_HOUND_2",
@@ -1141,7 +1141,7 @@
   },
   {
     "name": "sorcerer",
-    "label": "sorcerer",
+    "label": "a Sorcerer",
     "dir": "oracle_sorcerer_slow",
     "enemies": [
       "SORCERER"
@@ -1160,7 +1160,7 @@
   },
   {
     "name": "sorcerer",
-    "label": "sorcerer, fast party",
+    "label": "a Sorcerer, fast party",
     "dir": "oracle_sorcerer_fast",
     "enemies": [
       "SORCERER"
@@ -1180,7 +1180,7 @@
   },
   {
     "name": "mirage_wm5",
-    "label": "mirage_wm5",
+    "label": "two Mirages (wm5)",
     "dir": "oracle_mirage_wm5_slow",
     "enemies": [
       "MIRAGE",
@@ -1200,7 +1200,7 @@
   },
   {
     "name": "mirage_wm5",
-    "label": "mirage_wm5, fast party",
+    "label": "two Mirages (wm5), fast party",
     "dir": "oracle_mirage_wm5_fast",
     "enemies": [
       "MIRAGE",
@@ -1221,7 +1221,7 @@
   },
   {
     "name": "shadow_man",
-    "label": "shadow_man",
+    "label": "a Shadow Man",
     "dir": "oracle_shadow_man_slow",
     "enemies": [
       "SHADOW_MAN"
@@ -1240,7 +1240,7 @@
   },
   {
     "name": "shadow_man",
-    "label": "shadow_man, fast party",
+    "label": "a Shadow Man, fast party",
     "dir": "oracle_shadow_man_fast",
     "enemies": [
       "SHADOW_MAN"
@@ -1260,7 +1260,7 @@
   },
   {
     "name": "nightmare",
-    "label": "nightmare",
+    "label": "a Nightmare",
     "dir": "oracle_nightmare_slow",
     "enemies": [
       "NIGHTMARE"
@@ -1279,7 +1279,7 @@
   },
   {
     "name": "nightmare",
-    "label": "nightmare, fast party",
+    "label": "a Nightmare, fast party",
     "dir": "oracle_nightmare_fast",
     "enemies": [
       "NIGHTMARE"
@@ -1299,7 +1299,7 @@
   },
   {
     "name": "red_soldier_ant",
-    "label": "red_soldier_ant",
+    "label": "a Red Soldier Ant",
     "dir": "oracle_red_soldier_ant_slow",
     "enemies": [
       "RED_SOLDIER_ANT"
@@ -1318,7 +1318,7 @@
   },
   {
     "name": "red_soldier_ant",
-    "label": "red_soldier_ant, fast party",
+    "label": "a Red Soldier Ant, fast party",
     "dir": "oracle_red_soldier_ant_fast",
     "enemies": [
       "RED_SOLDIER_ANT"
@@ -1338,7 +1338,7 @@
   },
   {
     "name": "demon_sorcerer",
-    "label": "demon_sorcerer",
+    "label": "a Demon Sorcerer",
     "dir": "oracle_demon_sorcerer_slow",
     "enemies": [
       "DEMON_SORCERER"
@@ -1357,7 +1357,7 @@
   },
   {
     "name": "demon_sorcerer",
-    "label": "demon_sorcerer, fast party",
+    "label": "a Demon Sorcerer, fast party",
     "dir": "oracle_demon_sorcerer_fast",
     "enemies": [
       "DEMON_SORCERER"
@@ -1377,7 +1377,7 @@
   },
   {
     "name": "shadow",
-    "label": "shadow",
+    "label": "two Shadows",
     "dir": "oracle_shadow_slow",
     "enemies": [
       "SHADOW",
@@ -1397,7 +1397,7 @@
   },
   {
     "name": "shadow",
-    "label": "shadow, fast party",
+    "label": "two Shadows, fast party",
     "dir": "oracle_shadow_fast",
     "enemies": [
       "SHADOW",
@@ -1418,7 +1418,7 @@
   },
   {
     "name": "hell_unicorn",
-    "label": "hell_unicorn",
+    "label": "a Hell Unicorn",
     "dir": "oracle_hell_unicorn_slow",
     "enemies": [
       "HELL_UNICORN"
@@ -1437,7 +1437,7 @@
   },
   {
     "name": "hell_unicorn",
-    "label": "hell_unicorn, fast party",
+    "label": "a Hell Unicorn, fast party",
     "dir": "oracle_hell_unicorn_fast",
     "enemies": [
       "HELL_UNICORN"
@@ -1457,7 +1457,7 @@
   },
   {
     "name": "magic_shield",
-    "label": "magic_shield",
+    "label": "a Magic Shield",
     "dir": "oracle_magic_shield_slow",
     "enemies": [
       "MAGIC_SHIELD"
@@ -1476,7 +1476,7 @@
   },
   {
     "name": "magic_shield",
-    "label": "magic_shield, fast party",
+    "label": "a Magic Shield, fast party",
     "dir": "oracle_magic_shield_fast",
     "enemies": [
       "MAGIC_SHIELD"
@@ -1496,7 +1496,7 @@
   },
   {
     "name": "flying_squirrel",
-    "label": "flying_squirrel",
+    "label": "two Flying Squirrels",
     "dir": "oracle_flying_squirrel_slow",
     "enemies": [
       "FLYING_SQUIRREL",
@@ -1516,7 +1516,7 @@
   },
   {
     "name": "flying_squirrel",
-    "label": "flying_squirrel, fast party",
+    "label": "two Flying Squirrels, fast party",
     "dir": "oracle_flying_squirrel_fast",
     "enemies": [
       "FLYING_SQUIRREL",
@@ -1537,7 +1537,7 @@
   },
   {
     "name": "oannes",
-    "label": "oannes",
+    "label": "two Oannes",
     "dir": "oracle_oannes_slow",
     "enemies": [
       "OANNES",
@@ -1557,7 +1557,7 @@
   },
   {
     "name": "oannes",
-    "label": "oannes, fast party",
+    "label": "two Oannes, fast party",
     "dir": "oracle_oannes_fast",
     "enemies": [
       "OANNES",
@@ -1578,7 +1578,7 @@
   },
   {
     "name": "devil_shield",
-    "label": "devil_shield",
+    "label": "two Devil Shields",
     "dir": "oracle_devil_shield_slow",
     "enemies": [
       "DEVIL_SHIELD",
@@ -1598,7 +1598,7 @@
   },
   {
     "name": "devil_shield",
-    "label": "devil_shield, fast party",
+    "label": "two Devil Shields, fast party",
     "dir": "oracle_devil_shield_fast",
     "enemies": [
       "DEVIL_SHIELD",
@@ -1633,8 +1633,8 @@
       3
     ],
     "gap": {
-      "free": 100,
-      "menu": 6000
+      "free": 22,
+      "menu": 1027
     }
   },
   {
@@ -1654,8 +1654,8 @@
       3
     ],
     "gap": {
-      "free": 100,
-      "menu": 6000
+      "free": 22,
+      "menu": 1027
     }
   },
   {

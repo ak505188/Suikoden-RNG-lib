@@ -156,6 +156,8 @@ const EXCLUDE = new Set([
   'veteran_soldier_bow',
   'slasher_rabbit',
 ]);
+/** @type {string[]} */
+const skipped = [];
 for (const file of fs.readdirSync(DIR).filter((f) => /^ask47_.*\.json$/.test(f))) {
   const name = file.slice(6, -5);
   if (EXCLUDE.has(name)) continue;
@@ -168,6 +170,11 @@ for (const file of fs.readdirSync(DIR).filter((f) => /^ask47_.*\.json$/.test(f))
   if (SPLIT[name]) {
     data.move_types = splitKind(data.move_types, data.rounds, data.enemy_keys, SPLIT[name]);
     data.enemy_keys = [SPLIT[name].kind];
+  }
+  // (a package of several kinds that SPLIT does not split is of no use: deriveMoveTables and generateMoveWords skip it, a group of different kinds needs the extractor's slot split, and it is a third of the file)
+  if (new Set(data.enemy_keys).size !== 1) {
+    skipped.push(name);
+    continue;
   }
   out[name] = {
     enemyKeys: data.enemy_keys,
@@ -225,4 +232,7 @@ fs.writeFileSync(
  */
 export const GENERATED_MOVE_EVENTS = ${JSON.stringify(out)};
 `,
+);
+console.log(
+  `${Object.keys(out).length} packages written; skipped (several kinds, no SPLIT): ${skipped.join(', ') || 'none'}`,
 );

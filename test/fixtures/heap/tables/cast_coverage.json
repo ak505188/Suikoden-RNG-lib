@@ -942,5 +942,10 @@
   "casts": 45,
   "unknown": 0,
   "bySpell": {}
+ },
+ "red_elemental/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

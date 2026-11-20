@@ -1781,7 +1781,7 @@
     ],
     "gap": {
       "free": 0,
-      "menu": 722
+      "menu": 699
     }
   },
   {
@@ -3109,5 +3109,30 @@
       "free": 0,
       "menu": 2416
     }
+  },
+  {
+    "name": "red_elemental",
+    "label": "three Red Elementals and a Clay Doll, fast party",
+    "dir": "oracle_red_elemental_fast",
+    "enemies": [
+      "RED_ELEMENTAL",
+      "RED_ELEMENTAL",
+      "RED_ELEMENTAL",
+      "CLAY_DOLL"
+    ],
+    "fast": true,
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 719
+    },
+    "seeds": [
+      "9e3779b1"
+    ]
   }
 ]

@@ -24,7 +24,8 @@ import)
   node scripts/generateMoveWords.js "$MERGED" 2>&1 | tail -1
   npx prettier --write lib/Game/Heap/EnemyMoveWords.js >/dev/null 2>&1
   node scripts/importOracle.js --from "$R/oracle_gen" --name "$2" --enemies "$3" --index "$4" --label "$5" --casts 1,2,3 --parties slow,fast 2>&1 | tail -2
-  npx prettier --write test/fixtures/heap/tables/oracles.json >/dev/null 2>&1
+  node scripts/exportDrawIndices.js 2>&1 | tail -1
+  npx prettier --write test/fixtures/heap/tables/oracles.json test/fixtures/heap/tables/drawIndices.json >/dev/null 2>&1
   node scripts/tightenOracleGaps.mjs "$2" 2>&1
   npx prettier --write test/fixtures/heap/tables/oracles.json >/dev/null 2>&1
   node --test --test-name-pattern="$5" test/heap/oracleGenerality.test.js 2>&1 | grep -E "^ℹ (tests|pass|fail)|^\s+✖" | head -8

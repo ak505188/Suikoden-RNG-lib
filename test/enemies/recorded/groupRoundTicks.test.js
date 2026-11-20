@@ -59,6 +59,17 @@ describe('the round lengths of recorded enemy groups (frames - lag - 23)', () =>
     assert.equal(third, 223);
   });
 
+  it("three Imperial Guards and Ekidonna (ASK 141): her Special starts 104 ticks after her turn began or when the party is idle (the counters' wait), 5 recorded rounds", () => {
+    // (the slow party, seed 3c6ef362: frames - lag - 23 of rounds 1 to 5; rounds 1 and 2 have her Special, 3 to 5 only Attacks)
+    assert.deepStrictEqual(
+      roundTicks(
+        ['IMPERIAL_GUARDS_SABRE', 'IMPERIAL_GUARDS_SABRE', 'IMPERIAL_GUARDS_SABRE', 'EKIDONNA'],
+        5,
+      ),
+      [343, 345, 281, 279, 273],
+    );
+  });
+
   it('four Holly Boys: rounds 1 and 2 are the recorded ones', () => {
     const [first, second] = roundTicks(
       ['HOLLY_BOY_1', 'HOLLY_BOY_1', 'HOLLY_BOY_1', 'HOLLY_BOY_1'],

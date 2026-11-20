@@ -34,6 +34,8 @@ let checked = 0;
 let wanted = 0;
 /** @type {string[]} */
 const missing = [];
+/** The runs whose index was carried on an assumed offset (a monster with no entry in RoundOffsets.js): an oracle verifies a monster, so it must have its own @type {string[]} */
+const assumedRuns = [];
 for (const oracle of ORACLES) {
   const tag = PARTY_TAGS[oracle.party ?? 'L'][oracle.fast ? 'fast' : 'slow'];
   for (const seed of oracle.seeds ?? ['9e3779b1', '3c6ef362', 'daa66d13']) {
@@ -63,6 +65,7 @@ for (const oracle of ORACLES) {
       battle.playTurn(Array(6).fill(defend));
       note(r + 1);
     }
+    if (heap.indexAssumed) assumedRuns.push(run);
   }
 }
 
@@ -73,6 +76,9 @@ if (process.env.UPDATE_DRAW_INDEX_BASELINE) {
 describe('the draw index at the start of every oracle round', () => {
   it('has the recorded draw indices of every run that has a rounds file (run scripts/exportDrawIndices.js after importing a package)', () => {
     assert.deepStrictEqual(missing, []);
+  });
+  it('rests on no assumed offset (every monster an oracle covers has its own entry in RoundOffsets.js)', () => {
+    assert.deepStrictEqual(assumedRuns, []);
   });
   it('checks the start of every recorded round', () => {
     assert.strictEqual(checked, wanted);

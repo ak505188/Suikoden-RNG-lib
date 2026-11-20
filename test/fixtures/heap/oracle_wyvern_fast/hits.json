@@ -1,5 +1,5 @@
 {
- "_note": "wyvern fast-party oracle (ASK 36 part 3): per round the frame of the six damage rolls, from the rounds files",
+ "_note": "wyvern fast-party oracle (ASK 36 part 3): per round the frame of the six damage rolls, from the rounds files. Lag: the rounds with a lag frame before the damage rolls carry `lag` (ASK 143 item 4: 9e3779b1 round 4, lag at F125, damage F228; 3c6ef362 round 6, lag at F124, damage F227), the battle's hit tick is the damage frame - 2 - lag as in the slow party's file.",
  "rounds": {
   "9e3779b1": [
    {
@@ -20,7 +20,8 @@
    {
     "round": 4,
     "frames": 310,
-    "damageFrame": 228
+    "damageFrame": 228,
+    "lag": 1
    },
    {
     "round": 5,
@@ -62,7 +63,8 @@
    {
     "round": 6,
     "frames": 309,
-    "damageFrame": 227
+    "damageFrame": 227,
+    "lag": 1
    }
   ],
   "daa66d13": [

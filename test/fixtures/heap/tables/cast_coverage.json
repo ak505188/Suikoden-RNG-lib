@@ -957,5 +957,15 @@
   "casts": 45,
   "unknown": 0,
   "bySpell": {}
+ },
+ "golem": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "golem/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

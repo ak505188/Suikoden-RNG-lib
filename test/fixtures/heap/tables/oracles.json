@@ -3160,5 +3160,44 @@
       "free": 0,
       "menu": 828
     }
+  },
+  {
+    "name": "golem",
+    "label": "a Golem",
+    "dir": "oracle_golem_slow",
+    "enemies": [
+      "GOLEM"
+    ],
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 556
+    },
+    "escapable": false
+  },
+  {
+    "name": "golem",
+    "label": "a Golem, fast party",
+    "dir": "oracle_golem_fast",
+    "enemies": [
+      "GOLEM"
+    ],
+    "fast": true,
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 551
+    },
+    "escapable": false
   }
 ]

@@ -83,6 +83,7 @@ export function startOracle(oracle, seed) {
     enemies: new EnemyParty(oracle.enemies.map((key) => new Enemy(/** @type {any} */ (key)))),
     rng,
     freeWillGate: 10,
+    escapable: oracle.escapable ?? true,
     heap,
   });
   return { heap, battle, rng, load, round };

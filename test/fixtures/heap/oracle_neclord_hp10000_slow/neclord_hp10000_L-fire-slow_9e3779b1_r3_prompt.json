@@ -1,0 +1,28 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x80189380", "0x80187c08"],
+  "build": "v10",
+  "drawIdx": 0,
+  "fight": "neclord_hp10000, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018ca08", "0x8018c998", "0x8018c828", "0x8018c6b8", "0x8018cae0", "0x8018c630", "0x8018c618", "0x8018c4a8", "0x8018c338", "0x8018c658", "0x8018c280", "0x8018c250", "0x8018c0e0", "0x8018bf70", "0x8018c2d8", "0x8018bec0", "0x8018be90", "0x8018bd20", "0x8018bbb0", "0x8018bf10", "0x8018bae0", "0x8018baa0", "0x8018b930", "0x8018b7c0", "0x8018bb50", "0x8018b720", "0x8018b6f8", "0x8018b588", "0x8018b418", "0x8018b760", "0x8018b390", "0x8018b378", "0x8018b208", "0x8018b098", "0x8018b3b8", "0x8018aec8", "0x8018ae08", "0x8018ac98", "0x8018ab28", "0x8018b038", "0x8018aaf8", "0x8018cb40", "0x80189380", "0x80187c08"],
+  "file": "neclord_hp10000_L-fire-slow_9e3779b1_r3_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 7077], ["0x8018fdc8", 646]],
+  "freeListRaw": [["0x8018fdc8", 646], ["0x80182000", 2944]],
+  "menuState": "0x8018cb40",
+  "moment": "Fight prompt of round 3",
+  "name": "neclord_hp10000_L-fire-slow_9e3779b1_r3_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire-slow",
+  "previousRoundTiming": {
+    "drawIdxEnd": 0,
+    "drawIdxStart": 0,
+    "frames": 382,
+    "lag": 0,
+    "lagAt": "-",
+    "ticks": 382
+  },
+  "round": 3,
+  "rover": "0x8018fdc8",
+  "seed": "0x9e3779b1"
+}

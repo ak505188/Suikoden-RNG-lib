@@ -3355,5 +3355,44 @@
       "menu": 1186
     },
     "escapable": false
+  },
+  {
+    "name": "neclord_hp10000",
+    "label": "Neclord (hp 10000)",
+    "dir": "oracle_neclord_hp10000_slow",
+    "enemies": [
+      "NECLORD_L"
+    ],
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 861,
+      "menu": 2532
+    },
+    "escapable": false
+  },
+  {
+    "name": "neclord_hp10000",
+    "label": "Neclord (hp 10000), fast party",
+    "dir": "oracle_neclord_hp10000_fast",
+    "enemies": [
+      "NECLORD_L"
+    ],
+    "fast": true,
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 861,
+      "menu": 2532
+    },
+    "escapable": false
   }
 ]

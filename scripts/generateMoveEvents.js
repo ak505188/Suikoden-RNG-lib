@@ -143,6 +143,10 @@ function splitKind(types, rounds, keys, split) {
 /** @type {Record<string, string>} */
 const RENAME = { sunshine_king: 'Sunshine', ghost_armor: 'Ghost Spirits' };
 
+// the packages whose enemy the extractor names by its own table, where the simulator has two (the Warrior's Village Neclord, Lv55 hp 10000, is NECLORD_L; the castle's hp 7500 one is NECLORD)
+/** @type {Record<string, string>} */
+const ENEMY_KEY = { neclord_hp10000: 'NECLORD_L' };
+
 /** @type {Record<string, { enemyKeys: string[], rounds: { party: string, round: number, start_offset: number | null, first_idx: number, ticks: number, frames: number, move_type: number, variant: number }[], types: { id: number, name: string, slot: number | null, samples: number, signature: number[], variants: Variant[] }[] }>} */
 const out = {};
 // packages whose oracle does not replay yet (their tables would feed the derived ones): the Holly Boys' flee (ASK 140: the effect differs by whether other Holly Boys remain; the lib's AI makes two flee in round 1 where the recording has hit sets, and the fights end early), the others are open (COVERAGE_PLAN.md)
@@ -171,6 +175,7 @@ for (const file of fs.readdirSync(DIR).filter((f) => /^ask47_.*\.json$/.test(f))
     data.move_types = splitKind(data.move_types, data.rounds, data.enemy_keys, SPLIT[name]);
     data.enemy_keys = [SPLIT[name].kind];
   }
+  if (ENEMY_KEY[name]) data.enemy_keys = data.enemy_keys.map(() => ENEMY_KEY[name]);
   // (a package of several kinds that SPLIT does not split is of no use: deriveMoveTables and generateMoveWords skip it, a group of different kinds needs the extractor's slot split, and it is a third of the file)
   if (new Set(data.enemy_keys).size !== 1) {
     skipped.push(name);

@@ -997,5 +997,37 @@
   "casts": 45,
   "unknown": 0,
   "bySpell": {}
+ },
+ "ain_gide": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "ain_gide/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "neclord_hp10000": {
+  "casts": 45,
+  "unknown": 29,
+  "bySpell": {
+   "FlamingArrow": 6,
+   "Explosion": 5,
+   "Thor": 6,
+   "BlackShadow": 6,
+   "Hell": 6
+  }
+ },
+ "neclord_hp10000/fast": {
+  "casts": 45,
+  "unknown": 20,
+  "bySpell": {
+   "FlamingArrow": 4,
+   "Explosion": 4,
+   "Thor": 4,
+   "BlackShadow": 4,
+   "Hell": 4
+  }
  }
 }

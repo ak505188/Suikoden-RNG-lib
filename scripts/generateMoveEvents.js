@@ -47,10 +47,12 @@ function relabel(name, data) {
   const types = [];
   /** @type {Map<string, number>} */
   const variantIndex = new Map();
-  const rounds = data.rounds.map((/** @type {any} */ r) => {
+  const rounds = data.rounds.flatMap((/** @type {any} */ r) => {
     const t = data.move_types.find((/** @type {any} */ x) => x.id === r.move_type);
-    const label =
-      labels[`${r.party}/${String(r.file).slice(-8)}/${r.round}`] ?? /** @type {string} */ (t.name);
+    const labelled = labels[`${r.party}/${String(r.file).slice(-8)}/${r.round}`];
+    // (a round the simulator has no move for: the castle Neclord's scripted opening, Viktor's special with a Wind in one extractor type, is the hand tables' ViktorSpecial and Wind)
+    if (labelled === undefined && UNLABELLED_ROUNDS_DROPPED.has(name)) return [];
+    const label = labelled ?? /** @type {string} */ (t.name);
     let target = types.find((x) => x.origin === t.id && x.name === label);
     if (!target) {
       target = { ...t, id: types.length, name: label, samples: 0, variants: [], origin: t.id };
@@ -68,7 +70,7 @@ function relabel(name, data) {
     variant.count++;
     target.samples++;
     if (!variant.parties.includes(r.party)) variant.parties.push(r.party);
-    return { ...r, move_type: target.id, variant: vi };
+    return [{ ...r, move_type: target.id, variant: vi }];
   });
   return { types, rounds };
 }
@@ -146,6 +148,9 @@ const RENAME = { sunshine_king: 'Sunshine', ghost_armor: 'Ghost Spirits' };
 // the packages whose enemy the extractor names by its own table, where the simulator has two (the Warrior's Village Neclord, Lv55 hp 10000, is NECLORD_L; the castle's hp 7500 one is NECLORD)
 /** @type {Record<string, string>} */
 const ENEMY_KEY = { neclord_hp10000: 'NECLORD_L' };
+
+// the packages whose rounds the labels do not cover are left out of the tables rather than kept under the extractor's name (the castle Neclord's opening round)
+const UNLABELLED_ROUNDS_DROPPED = new Set(['neclord_hp7500']);
 
 /** @type {Record<string, { enemyKeys: string[], rounds: { party: string, round: number, start_offset: number | null, first_idx: number, ticks: number, frames: number, move_type: number, variant: number }[], types: { id: number, name: string, slot: number | null, samples: number, signature: number[], variants: Variant[] }[] }>} */
 const out = {};

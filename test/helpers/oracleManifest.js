@@ -12,7 +12,7 @@ import { ENEMY_KEYS } from '../../lib/Game/Keys.js';
  *  - a Clay Doll (Attack and Special rounds, the Special's recorded hit frame as timing input): the layout and free memory are exact in rounds 1-2; the Special's wrapper objects' words are not
  *    modelled yet (menu gap ceiling)
  *  - a Wyvern, the breath (Wind or Fire by the script's roll, the move's recorded hit frame as the battle's timing input): the layout, the HP, free memory and the menu are exact (the draw index follows the battle's ticks)
- * @type {{ name: string, label: string, dir: string, enemies: string[], timed?: boolean, fast?: boolean, party?: string, index: number, rounds?: number, seeds?: string[], castSeeds?: string[], escapable?: boolean, casts?: number[], gap: { free: number, menu: number }, }[]}
+ * @type {{ name: string, label: string, dir: string, enemies: string[], timed?: boolean, fast?: boolean, party?: string, index: number, rounds?: number, seeds?: string[], castSeeds?: string[], escapable?: boolean, script?: 'neclord', menuDelay?: number, casts?: number[], gap: { free: number, menu: number }, }[]}
  */
 const HAND_WRITTEN = [
   {

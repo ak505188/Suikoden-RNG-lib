@@ -13,6 +13,8 @@ import Battle, { BATTLE_STATUS } from '../lib/Game/Battle/Battle.js';
 import { defend } from '../test/helpers/heapScenarios.js';
 import Rounds from '../test/fixtures/enemies/crystal_core_lv60_hp5000_rounds.json' with { type: 'json' };
 import { HUD } from './hud.js';
+import NeclordScript from '../lib/Game/Battle/Scripts/Neclord.js';
+import { ORACLES } from '../test/helpers/oracleManifest.js';
 
 const names = (process.argv[2] ?? '').split(',').filter(Boolean);
 const DIR = process.argv[3] ?? `${HUD}/enemy_profiles/vfx_effects`;
@@ -51,7 +53,12 @@ for (const name of names) {
           menuState: Number(sidecar.menuState),
           battleBlocks: [Number(sidecar.battleBlocks[0]), Number(sidecar.battleBlocks[1])],
         },
-        { party: tag, index, menuFrames: 19 },
+        {
+          party: tag,
+          index,
+          menuFrames: 19,
+          menuDelay: ORACLES.find((o) => o.name === name)?.menuDelay,
+        },
       );
       /** @type {string[]} */
       let chosen = [];
@@ -77,6 +84,11 @@ for (const name of names) {
         ),
         rng,
         freeWillGate: 10,
+        // (the castle fight's battle script, as the oracle registry says)
+        script:
+          ORACLES.find((o) => o.name === name)?.script === 'neclord'
+            ? new NeclordScript()
+            : undefined,
         heap,
       });
       for (let r = 1; r <= 6; r++) {

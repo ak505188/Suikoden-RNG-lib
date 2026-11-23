@@ -1029,5 +1029,27 @@
    "BlackShadow": 4,
    "Hell": 4
   }
+ },
+ "neclord_hp7500": {
+  "casts": 45,
+  "unknown": 22,
+  "bySpell": {
+   "Explosion": 5,
+   "Thor": 3,
+   "BlackShadow": 6,
+   "Hell": 6,
+   "FlamingArrow": 2
+  }
+ },
+ "neclord_hp7500/fast": {
+  "casts": 45,
+  "unknown": 17,
+  "bySpell": {
+   "Explosion": 4,
+   "Thor": 4,
+   "BlackShadow": 4,
+   "Hell": 4,
+   "FlamingArrow": 1
+  }
  }
 }

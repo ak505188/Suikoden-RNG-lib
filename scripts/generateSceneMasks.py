@@ -21,7 +21,7 @@ EXTRA = {
     'empire_captain_lv10': ['EMPIRE_SOLDIER_SWORD_1', 'EMPIRE_SOLDIER_SABER_1', 'EMPIRE_SOLDIER_SWORD_1', 'EMPIRE_CAPTAIN'],
     'empire_soldier_lv13': ['EMPIRE_SOLDIER_SWORD_3', 'EMPIRE_SOLDIER_SWORD_3', 'EMPIRE_SOLDIER_SPEAR_3'],
     'empire_soldier_lv8': ['EMPIRE_SOLDIER_SPEAR_1', 'EMPIRE_SOLDIER_SWORD_1', 'EMPIRE_SOLDIER_BOW_1'],
-    'neclord_hp10000': ['NECLORD_L'], 'neclord_hp7500': ['NECLORD_L'], 'holly_boy_1': ['HOLLY_BOY_1'] * 4,
+    'neclord_hp10000': ['NECLORD_L'], 'neclord_hp7500': ['NECLORD'], 'holly_boy_1': ['HOLLY_BOY_1'] * 4,
 }
 def groups():
     reg = json.load(open(os.path.join(ROOT, 'test/fixtures/heap/tables/oracles.json')))

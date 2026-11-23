@@ -3394,5 +3394,48 @@
       "menu": 2532
     },
     "escapable": false
+  },
+  {
+    "name": "neclord_hp7500",
+    "label": "Neclord (hp 7500)",
+    "dir": "oracle_neclord_hp7500_slow",
+    "enemies": [
+      "NECLORD"
+    ],
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 141,
+      "menu": 1846
+    },
+    "script": "neclord",
+    "menuDelay": 1,
+    "escapable": false
+  },
+  {
+    "name": "neclord_hp7500",
+    "label": "Neclord (hp 7500), fast party",
+    "dir": "oracle_neclord_hp7500_fast",
+    "enemies": [
+      "NECLORD"
+    ],
+    "fast": true,
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 601,
+      "menu": 2264
+    },
+    "script": "neclord",
+    "menuDelay": 1,
+    "escapable": false
   }
 ]

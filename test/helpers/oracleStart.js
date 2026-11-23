@@ -5,6 +5,7 @@ import Enemy from '../../lib/Game/Battle/Enemy.js';
 import { EnemyParty, PlayerParty } from '../../lib/Game/Battle/Party.js';
 import Battle from '../../lib/Game/Battle/Battle.js';
 import { STATUS } from '../../lib/Game/Constants.js';
+import NeclordScript from '../../lib/Game/Battle/Scripts/Neclord.js';
 import { RUNES } from '../../lib/Game/Magic/Runes.js';
 import { CASTS, defend } from './heapScenarios.js';
 import Rounds from '../fixtures/enemies/crystal_core_lv60_hp5000_rounds.json' with { type: 'json' };
@@ -44,7 +45,7 @@ export function startOracle(oracle, seed) {
     },
     {
       ...// (the draw index at the first prompt: the recorded F1 index of round 1; the later rounds' follow from the battle's ticks, ASK 35)
-      { party: tag, index: oracle.index, menuFrames: 19 },
+      { party: tag, index: oracle.index, menuFrames: 19, menuDelay: oracle.menuDelay },
       route: 'Free Will',
     },
   );
@@ -84,6 +85,8 @@ export function startOracle(oracle, seed) {
     rng,
     freeWillGate: 10,
     escapable: oracle.escapable ?? true,
+    // (the castle fight's battle script: Viktor's first turn is the scripted special that strips Neclord)
+    script: oracle.script === 'neclord' ? new NeclordScript() : undefined,
     heap,
   });
   return { heap, battle, rng, load, round };

@@ -3316,5 +3316,44 @@
       "menu": 1441
     },
     "escapable": false
+  },
+  {
+    "name": "ain_gide",
+    "label": "Ain Gide (boss)",
+    "dir": "oracle_ain_gide_slow",
+    "enemies": [
+      "AIN_GIDE"
+    ],
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 1387
+    },
+    "escapable": false
+  },
+  {
+    "name": "ain_gide",
+    "label": "Ain Gide (boss), fast party",
+    "dir": "oracle_ain_gide_fast",
+    "enemies": [
+      "AIN_GIDE"
+    ],
+    "fast": true,
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 1186
+    },
+    "escapable": false
   }
 ]

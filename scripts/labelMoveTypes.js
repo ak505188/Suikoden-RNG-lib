@@ -27,6 +27,8 @@ for (const name of names) {
   const data = JSON.parse(fs.readFileSync(`${DIR}/ask47_${name}.json`, 'utf8'));
   /** @type {Record<string, string>} */
   const perRound = {};
+  /** The rounds in which the monster's first Special of its run was chosen */
+  const firstSpecials = new Set();
   for (const party of ['slow', 'fast']) {
     const tag = party === 'fast' ? 'L-fire' : 'L-fire-slow';
     const seeds = [
@@ -53,9 +55,13 @@ for (const name of names) {
       );
       /** @type {string[]} */
       let chosen = [];
+      let specials = 0;
+      let current = 0;
       const original = heap.enemyMove.bind(heap);
       heap.enemyMove = (key, move, options) => {
         chosen.push(move === 'Attack' ? (options?.landed ? 'AttackHit' : 'Attack') : move);
+        if (move === 'Special' && key === data.enemy_keys[0] && specials++ === 0)
+          firstSpecials.add(`${party}/${seed}/${current}`);
         return original(key, move, options);
       };
       const characters = structuredClone(run.characters);
@@ -77,6 +83,7 @@ for (const name of names) {
         for (const c of battle.party.combatants.slice(0, 6)) if (c.HP > 0) c.HP = c.stats.HP - 1;
         rng.raw = (parseInt(seed, 16) + r) >>> 0;
         chosen = [];
+        current = r;
         if (battle.status !== BATTLE_STATUS.IN_PROGRESS) break;
         battle.playTurn(Array(6).fill(defend));
         const real = data.rounds.find(
@@ -88,6 +95,23 @@ for (const name of names) {
       }
     }
   }
+  // (a Special type that only ever comes as the first Special of a run, while another type of the same name comes later: the first one's tables are `SpecialStart`, Ain Gide's has six more 8-byte allocations)
+  /** @type {Map<number, { first: number, later: number }>} */
+  const byType = new Map();
+  for (const x of data.rounds) {
+    const key = `${x.party}/${String(x.file).slice(-8)}/${x.round}`;
+    if (perRound[key] !== 'Special') continue;
+    const t = byType.get(x.move_type) ?? { first: 0, later: 0 };
+    t[firstSpecials.has(key) ? 'first' : 'later']++;
+    byType.set(x.move_type, t);
+  }
+  const startTypes = [...byType].filter(([, t]) => t.first > 0 && t.later === 0).map(([id]) => id);
+  if (startTypes.length > 0 && [...byType.values()].some((t) => t.later > 0))
+    for (const x of data.rounds) {
+      const key = `${x.party}/${String(x.file).slice(-8)}/${x.round}`;
+      if (perRound[key] === 'Special' && startTypes.includes(x.move_type))
+        perRound[key] = 'SpecialStart';
+    }
   labels[name] = perRound;
   const counts = new Map();
   for (const label of Object.values(perRound)) counts.set(label, (counts.get(label) ?? 0) + 1);

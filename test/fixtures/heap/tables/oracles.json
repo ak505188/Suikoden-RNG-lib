@@ -3277,5 +3277,44 @@
       "menu": 1182
     },
     "escapable": false
+  },
+  {
+    "name": "sonya_shulen",
+    "label": "Sonya Shulen (boss)",
+    "dir": "oracle_sonya_shulen_slow",
+    "enemies": [
+      "SONYA_SHULEN"
+    ],
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 1439
+    },
+    "escapable": false
+  },
+  {
+    "name": "sonya_shulen",
+    "label": "Sonya Shulen (boss), fast party",
+    "dir": "oracle_sonya_shulen_fast",
+    "enemies": [
+      "SONYA_SHULEN"
+    ],
+    "fast": true,
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 1441
+    },
+    "escapable": false
   }
 ]

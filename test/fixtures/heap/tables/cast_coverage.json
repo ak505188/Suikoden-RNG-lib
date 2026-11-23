@@ -987,5 +987,15 @@
   "casts": 45,
   "unknown": 0,
   "bySpell": {}
+ },
+ "sonya_shulen": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "sonya_shulen/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

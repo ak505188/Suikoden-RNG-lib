@@ -967,5 +967,15 @@
   "casts": 45,
   "unknown": 0,
   "bySpell": {}
+ },
+ "gigantes": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "gigantes/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

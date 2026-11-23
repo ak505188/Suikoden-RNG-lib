@@ -3199,5 +3199,44 @@
       "menu": 551
     },
     "escapable": false
+  },
+  {
+    "name": "gigantes",
+    "label": "Gigantes (boss)",
+    "dir": "oracle_gigantes_slow",
+    "enemies": [
+      "GIGANTES"
+    ],
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 747
+    },
+    "escapable": false
+  },
+  {
+    "name": "gigantes",
+    "label": "Gigantes (boss), fast party",
+    "dir": "oracle_gigantes_fast",
+    "enemies": [
+      "GIGANTES"
+    ],
+    "fast": true,
+    "index": 0,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 746
+    },
+    "escapable": false
   }
 ]

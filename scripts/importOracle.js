@@ -5,7 +5,7 @@
 // `--party N` imports ASK 52's recorded party (N-slow / N-fast) instead of the default L-fire one; test/helpers/oracleStart.js picks its character fixture by the entry's `party` field.
 // Files copied, per party (slow = L-fire-slow, fast = L-fire; N-slow/N-fast with --party N): <name>_<party>_<seed>_r<k>_prompt.{bin,json} into test/fixtures/heap/oracle_<name>_<slow|fast>/ (plus its hits.json when
 // --timed: <from>/<name>_<party>_hits.json), the cast files heap_after_move_words_<name>_<party>_cast_r<k>.txt into test/fixtures/heap/. Without --gap-* the gap ceilings start loose
-// (free 100, menu 6000): run the test, then tighten them to what the report shows.
+// (free 100, menu 6000): run the test, then tighten them to what the report shows. Re-importing a package keeps the entry's other fields (escapable, script, menuDelay, castSeeds, openSpells, timed, rounds, seeds).
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -72,8 +72,24 @@ for (const party of /** @type {('slow' | 'fast')[]} */ (
     gap: { free: Number(arg('--gap-free') ?? 100), menu: Number(arg('--gap-menu') ?? 6000) },
   };
   const at = entries.findIndex((e) => e.dir === entry.dir);
-  if (at >= 0) entries[at] = entry;
-  else entries.push(entry);
+  if (at >= 0) {
+    // (a re-import keeps what the entry holds that this script does not write, escapable / script / menuDelay / castSeeds / openSpells ..., and the flags it was not given again: timed, rounds, seeds)
+    const WRITTEN = new Set([
+      'name',
+      'label',
+      'dir',
+      'enemies',
+      'fast',
+      'party',
+      'index',
+      'casts',
+      'gap',
+    ]);
+    const kept = Object.fromEntries(
+      Object.entries(entries[at]).filter(([k]) => !WRITTEN.has(k) && !(k in entry)),
+    );
+    entries[at] = { ...entry, ...kept };
+  } else entries.push(entry);
   console.log(`${entry.dir}: ${prompts.length / 2} prompt arenas, ${casts.length} cast files`);
 }
 fs.writeFileSync(registry, `${JSON.stringify(entries, null, 1)}\n`);

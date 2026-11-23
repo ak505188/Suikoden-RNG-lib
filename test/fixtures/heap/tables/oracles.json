@@ -3238,5 +3238,44 @@
       "menu": 746
     },
     "escapable": false
+  },
+  {
+    "name": "dragon",
+    "label": "Dragon (boss)",
+    "dir": "oracle_dragon_slow",
+    "enemies": [
+      "DRAGON"
+    ],
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 1184
+    },
+    "escapable": false
+  },
+  {
+    "name": "dragon",
+    "label": "Dragon (boss), fast party",
+    "dir": "oracle_dragon_fast",
+    "enemies": [
+      "DRAGON"
+    ],
+    "fast": true,
+    "index": 1,
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 1182
+    },
+    "escapable": false
   }
 ]

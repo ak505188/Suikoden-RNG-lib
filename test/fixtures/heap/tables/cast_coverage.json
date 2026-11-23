@@ -977,5 +977,15 @@
   "casts": 45,
   "unknown": 0,
   "bySpell": {}
+ },
+ "dragon": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "dragon/fast": {
+  "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
  }
 }

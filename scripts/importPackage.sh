@@ -47,7 +47,7 @@ import)
   ;;
 finish)
   [[ $# -eq 3 ]] || { echo "usage: $0 finish \"<commit subject>\" \"<commit body>\""; exit 2; }
-  step 1 node scripts/castCoverage.js
+  step 1 node --max-old-space-size=12000 scripts/castCoverage.js
   step 0 node scripts/heapCoverage.js
   step 0 npx prettier --write lib/Game/Heap/COVERAGE.md scripts/data/moveWordDrops.json
   step 1 node scripts/updateCoverageBaseline.js

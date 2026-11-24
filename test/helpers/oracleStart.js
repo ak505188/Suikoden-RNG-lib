@@ -103,6 +103,8 @@ const setRune = (/** @type {Battle} */ battle, /** @type {number} */ i, /** @typ
  * @type {Map<string, { battle: Battle, round: { n: number } }>}
  */
 const PREFIXES = new Map();
+/** The oracle the kept battles belong to @type {string | undefined} */
+let prefixOwner;
 
 /** @param {Battle} battle @param {{ n: number }} round @param {RNG} rng @param {string} seed @param {number} from @param {number} to @param {string} spell the spell the cast round is for (its casters' state) */
 function playRounds(battle, round, rng, seed, from, to, spell, before) {
@@ -150,6 +152,11 @@ function castFresh(oracle, seed, before, spell, cache) {
   const key = `${oracle.name}|${oracle.party ?? 'L'}|${oracle.fast ? 'fast' : 'slow'}|${seed}|${before}`;
   let from = 1;
   if (cache) {
+    // (the tests go oracle by oracle: the earlier oracles' battles are not needed again, and all of them kept were over the default 4 GB heap)
+    if (prefixOwner !== oracle.name) {
+      PREFIXES.clear();
+      prefixOwner = oracle.name;
+    }
     let kept = PREFIXES.get(key);
     if (!kept) {
       // (the rounds before the cast do not depend on the spell: the first spell's casters, the same for the five, are not touched before it)

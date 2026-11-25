@@ -376,9 +376,9 @@
  },
  "hell_hound_2/fast": {
   "casts": 45,
-  "unknown": 4,
+  "unknown": 2,
   "bySpell": {
-   "Explosion": 4
+   "Explosion": 2
   }
  },
  "sorcerer": {
@@ -480,10 +480,10 @@
  },
  "flying_squirrel/fast": {
   "casts": 45,
-  "unknown": 4,
+  "unknown": 3,
   "bySpell": {
-   "Explosion": 2,
-   "Thor": 2
+   "Thor": 2,
+   "Explosion": 1
   }
  },
  "oannes": {

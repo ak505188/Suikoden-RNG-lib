@@ -222,18 +222,15 @@
  },
  "rabbit_bird": {
   "casts": 45,
-  "unknown": 6,
+  "unknown": 5,
   "bySpell": {
-   "BlackShadow": 5,
-   "Explosion": 1
+   "BlackShadow": 5
   }
  },
  "rabbit_bird/fast": {
   "casts": 45,
-  "unknown": 1,
-  "bySpell": {
-   "Explosion": 1
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "dagon": {
   "casts": 45,
@@ -252,37 +249,35 @@
  },
  "holly_fairy/fast": {
   "casts": 45,
-  "unknown": 2,
-  "bySpell": {
-   "Explosion": 2
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "ninja": {
   "casts": 45,
-  "unknown": 2,
+  "unknown": 1,
   "bySpell": {
-   "Explosion": 2
+   "Explosion": 1
   }
  },
  "ninja/fast": {
   "casts": 45,
-  "unknown": 2,
+  "unknown": 1,
   "bySpell": {
-   "Explosion": 2
+   "Explosion": 1
   }
  },
  "ninja_master": {
   "casts": 45,
-  "unknown": 2,
+  "unknown": 1,
   "bySpell": {
-   "Explosion": 2
+   "Explosion": 1
   }
  },
  "ninja_master/fast": {
   "casts": 45,
-  "unknown": 2,
+  "unknown": 1,
   "bySpell": {
-   "Explosion": 2
+   "Explosion": 1
   }
  },
  "hawk_man": {
@@ -473,9 +468,9 @@
  },
  "flying_squirrel": {
   "casts": 45,
-  "unknown": 3,
+  "unknown": 1,
   "bySpell": {
-   "Explosion": 3
+   "Explosion": 1
   }
  },
  "flying_squirrel/fast": {
@@ -488,16 +483,16 @@
  },
  "oannes": {
   "casts": 45,
-  "unknown": 2,
+  "unknown": 1,
   "bySpell": {
-   "Explosion": 2
+   "Explosion": 1
   }
  },
  "oannes/fast": {
   "casts": 45,
-  "unknown": 3,
+  "unknown": 1,
   "bySpell": {
-   "Explosion": 3
+   "Explosion": 1
   }
  },
  "devil_shield": {
@@ -532,10 +527,8 @@
  },
  "kobold_mage/fast": {
   "casts": 45,
-  "unknown": 1,
-  "bySpell": {
-   "Explosion": 1
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "whip_master": {
   "casts": 45,
@@ -697,18 +690,17 @@
  },
  "mosquito": {
   "casts": 45,
-  "unknown": 6,
+  "unknown": 4,
   "bySpell": {
    "Thor": 3,
-   "Explosion": 3
+   "Explosion": 1
   }
  },
  "mosquito/fast": {
   "casts": 45,
-  "unknown": 5,
+  "unknown": 4,
   "bySpell": {
-   "Thor": 4,
-   "Explosion": 1
+   "Thor": 4
   }
  },
  "imperial_guards_sword": {
@@ -723,17 +715,13 @@
  },
  "bandit_red": {
   "casts": 45,
-  "unknown": 1,
-  "bySpell": {
-   "Explosion": 1
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "bandit_red/fast": {
   "casts": 45,
-  "unknown": 2,
-  "bySpell": {
-   "Explosion": 2
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "demon_hound": {
   "casts": 45,
@@ -801,31 +789,29 @@
  },
  "soldier_ant": {
   "casts": 45,
-  "unknown": 3,
+  "unknown": 1,
   "bySpell": {
-   "Explosion": 3
+   "Explosion": 1
   }
  },
  "soldier_ant/fast": {
   "casts": 45,
-  "unknown": 3,
+  "unknown": 1,
   "bySpell": {
-   "Explosion": 3
+   "Explosion": 1
   }
  },
  "killer_slime": {
   "casts": 45,
-  "unknown": 3,
+  "unknown": 1,
   "bySpell": {
-   "Explosion": 3
+   "Explosion": 1
   }
  },
  "killer_slime/fast": {
   "casts": 45,
-  "unknown": 2,
-  "bySpell": {
-   "Explosion": 2
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "slasher_rabbit": {
   "casts": 45,
@@ -855,30 +841,28 @@
  },
  "robot_soldier_sword": {
   "casts": 45,
+  "unknown": 0,
+  "bySpell": {}
+ },
+ "robot_soldier_sword/fast": {
+  "casts": 45,
   "unknown": 1,
   "bySpell": {
    "Explosion": 1
   }
  },
- "robot_soldier_sword/fast": {
-  "casts": 45,
-  "unknown": 3,
-  "bySpell": {
-   "Explosion": 3
-  }
- },
  "bandit_yellow": {
   "casts": 45,
-  "unknown": 4,
+  "unknown": 1,
   "bySpell": {
-   "Explosion": 4
+   "Explosion": 1
   }
  },
  "bandit_yellow/fast": {
   "casts": 45,
-  "unknown": 3,
+  "unknown": 1,
   "bySpell": {
-   "Explosion": 3
+   "Explosion": 1
   }
  },
  "bonbon": {
@@ -903,17 +887,13 @@
  },
  "kobold_group5": {
   "casts": 45,
-  "unknown": 1,
-  "bySpell": {
-   "Explosion": 1
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "kobold_group5/fast": {
   "casts": 45,
-  "unknown": 1,
-  "bySpell": {
-   "Explosion": 1
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "ekidonna": {
   "casts": 33,

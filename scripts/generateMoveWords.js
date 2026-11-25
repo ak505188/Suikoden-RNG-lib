@@ -56,15 +56,23 @@ function sampleAllocations(type) {
  * A move table's pointers into the move's own allocations (the loader's relocated offsets: the 16384-byte block of a Special holds addresses of itself and of the blocks allocated next to it) as offsets from the
  * allocation they point into, flagged RELATIVE (LINK for a link of the ordering table, whose size byte is on top; MoveWordFlags.js) with that allocation's index (omitted for the word's own): they hold the recorded value only where the blocks lie at the recorded addresses, and follow the blocks
  * elsewhere (the Strong Arm group's Kobold Mage: its blocks 160 bytes lower than the Kobold Mage group's).
- * @param {[number, [number, number, number?, number?][]][]} table @param {{ rounds: [string, number][], allocs?: { size: number, ra: string }[] }} type
+ * @param {[number, [number, number, number?, number?][]][]} table @param {{ rounds: [string, number][], allocs?: { size: number, ra: string }[] }} type @param {boolean} [loaderFreed] - the move's loader block is freed within it and its addresses are reused by the blocks that follow (Neclord's Lightning: the pointers into the chain take the chain's block)
  * @returns {[number, [number, number, number?, number?][]][]}
  */
-function pointersRelative(table, type) {
+function pointersRelative(table, type, loaderFreed = false) {
   const allocs = sampleAllocations(type);
   const own = type.allocs?.length ?? 0;
   if (!allocs) return table;
-  const into = (/** @type {number} */ address) =>
-    allocs.slice(0, own).findIndex((a) => address >= a.addr && address < a.addr + a.size);
+  // (the blocks the address lies in overlap when one is freed before the next is allocated: the loader's block, freed within the move, shares addresses with the blocks that follow it: a pointer out of another block takes the last, which is the one that lives on)
+  const into = (/** @type {number} */ address, /** @type {number} */ own_) => {
+    const hits = allocs
+      .slice(0, own)
+      .flatMap((a, i) => (address >= a.addr && address < a.addr + a.size ? [i] : []));
+    // (Neclord's Lightning only: the other moves' pointers keep the first block, which they were calibrated on)
+    if (loaderFreed && hits.length > 1 && allocs[hits[0]].size === 16384 && !hits.includes(own_))
+      return /** @type {number} */ (hits.at(-1));
+    return hits[0] ?? -1;
+  };
   // (the sample round's first allocations are the move's: the table's own, same sizes and return addresses)
   const ok = (type.allocs ?? []).every(
     (a, i) => allocs[i]?.size === a.size && allocs[i]?.ra === a.ra,
@@ -77,7 +85,7 @@ function pointersRelative(table, type) {
         return /** @type {[number, number, number?, number?]} */ ([offset, word, partial]);
       // (a link in the packets' ordering table: the size byte (below 0x20) on top and the address, the arena's, in the low 24 bits: WORD_FLAG.LINK, the offset taken from the block's low 24 bits)
       const tagged = word >>> 24 !== KSEG0 >>> 24 && word >>> 24 < 0x20;
-      const j = into(tagged ? (KSEG0 | (word & 0xffffff)) >>> 0 : word);
+      const j = into(tagged ? (KSEG0 | (word & 0xffffff)) >>> 0 : word, index);
       if (j < 0) return /** @type {[number, number, number?, number?]} */ ([offset, word]);
       const base = tagged ? allocs[j].addr & 0xffffff : allocs[j].addr;
       const flag = tagged ? WORD_FLAG.LINK : WORD_FLAG.RELATIVE;
@@ -268,7 +276,11 @@ for (const [file, moves] of Object.entries(MOVES)) {
       // (a missed Attack's table states a wrong word in the Death Boar, Death Machine, Kobold, Ninja, Earth Golem and Rock Buster oracles, and the Ninja's Special: events only there)
       if (name === 'Special' && key.startsWith('NINJA')) continue;
       if (table.length && !SKIP.has(`${key}.${name}`)) {
-        (out[key] ??= {})[name === 'Attack' ? 'AttackMiss' : name] = pointersRelative(table, type);
+        (out[key] ??= {})[name === 'Attack' ? 'AttackMiss' : name] = pointersRelative(
+          table,
+          type,
+          key === 'NECLORD_L' && name === 'Lightning',
+        );
       }
     }
   }

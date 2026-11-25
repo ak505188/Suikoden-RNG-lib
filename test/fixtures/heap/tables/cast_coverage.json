@@ -972,12 +972,12 @@
  },
  "neclord_hp10000": {
   "casts": 45,
-  "unknown": 17,
+  "unknown": 14,
   "bySpell": {
    "FlamingArrow": 2,
-   "Thor": 3,
-   "BlackShadow": 6,
-   "Hell": 6
+   "BlackShadow": 5,
+   "Hell": 6,
+   "Thor": 1
   }
  },
  "neclord_hp10000/fast": {

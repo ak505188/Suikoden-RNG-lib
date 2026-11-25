@@ -11,9 +11,10 @@
  },
  "banshee": {
   "casts": 45,
-  "unknown": 6,
+  "unknown": 12,
   "bySpell": {
-   "Explosion": 6
+   "Explosion": 6,
+   "Hell": 6
   }
  },
  "wyvern": {
@@ -221,10 +222,9 @@
  },
  "rabbit_bird": {
   "casts": 45,
-  "unknown": 11,
+  "unknown": 6,
   "bySpell": {
    "BlackShadow": 5,
-   "Hell": 5,
    "Explosion": 1
   }
  },

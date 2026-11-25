@@ -73,7 +73,8 @@ for (const oracle of ORACLES.filter((o) => only === undefined || o.name === only
             assert.strictEqual(wrong, 0, 'known words wrong');
             // (a cast that read a word the model could not give is counted: the search rates such a path uncertain)
             // (the soul eaters' accumulator word, whose low 12 bits every active slot's scale takes, is the model's input too: a cast is uncertain when it is unknown)
-            const unknown = flags.some(Boolean) || p.accumUnknown === true;
+            const unknown =
+              flags.some(Boolean) || p.accumUnknown === true || p.windupUnknown === true;
             assert.strictEqual(sim.uncertain, unknown ? 1 : 0, 'uncertain casts');
             if (!unknown) assert.strictEqual(sim.calls, live[spell][seed].calls, 'calls');
           });

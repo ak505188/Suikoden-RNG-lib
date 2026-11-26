@@ -982,10 +982,8 @@
  },
  "neclord_hp10000/fast": {
   "casts": 45,
-  "unknown": 6,
+  "unknown": 4,
   "bySpell": {
-   "FlamingArrow": 1,
-   "Thor": 1,
    "BlackShadow": 2,
    "Hell": 2
   }

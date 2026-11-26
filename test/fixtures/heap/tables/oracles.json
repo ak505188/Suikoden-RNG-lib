@@ -3405,8 +3405,8 @@
       3
     ],
     "gap": {
-      "free": 141,
-      "menu": 1598
+      "free": 20,
+      "menu": 1433
     },
     "script": "neclord",
     "menuDelay": 1,
@@ -3427,7 +3427,7 @@
       3
     ],
     "gap": {
-      "free": 278,
+      "free": 210,
       "menu": 1558
     },
     "script": "neclord",

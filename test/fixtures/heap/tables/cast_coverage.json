@@ -982,9 +982,9 @@
  },
  "neclord_hp7500": {
   "casts": 45,
-  "unknown": 8,
+  "unknown": 7,
   "bySpell": {
-   "Hell": 4,
+   "Hell": 3,
    "FlamingArrow": 2,
    "Thor": 1,
    "BlackShadow": 1
@@ -992,9 +992,9 @@
  },
  "neclord_hp7500/fast": {
   "casts": 45,
-  "unknown": 7,
+  "unknown": 6,
   "bySpell": {
-   "Hell": 4,
+   "Hell": 3,
    "FlamingArrow": 1,
    "Thor": 1,
    "BlackShadow": 1

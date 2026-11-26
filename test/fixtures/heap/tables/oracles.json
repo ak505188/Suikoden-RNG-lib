@@ -3367,7 +3367,7 @@
     ],
     "gap": {
       "free": 30,
-      "menu": 725
+      "menu": 723
     },
     "escapable": false
   },
@@ -3386,7 +3386,7 @@
       3
     ],
     "gap": {
-      "free": 106,
+      "free": 95,
       "menu": 1068
     },
     "escapable": false

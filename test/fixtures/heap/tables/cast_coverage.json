@@ -972,10 +972,8 @@
  },
  "neclord_hp10000": {
   "casts": 45,
-  "unknown": 4,
+  "unknown": 2,
   "bySpell": {
-   "Thor": 1,
-   "BlackShadow": 1,
    "Hell": 2
   }
  },

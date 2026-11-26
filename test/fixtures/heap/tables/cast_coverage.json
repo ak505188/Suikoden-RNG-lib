@@ -982,10 +982,9 @@
  },
  "neclord_hp7500": {
   "casts": 45,
-  "unknown": 2,
+  "unknown": 1,
   "bySpell": {
-   "FlamingArrow": 1,
-   "BlackShadow": 1
+   "FlamingArrow": 1
   }
  },
  "neclord_hp7500/fast": {

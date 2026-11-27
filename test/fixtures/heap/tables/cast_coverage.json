@@ -59,10 +59,9 @@
  },
  "devil_armor": {
   "casts": 45,
-  "unknown": 18,
+  "unknown": 5,
   "bySpell": {
-   "BlackShadow": 9,
-   "Hell": 9
+   "BlackShadow": 5
   }
  },
  "devil_armor/fast": {
@@ -617,11 +616,8 @@
  },
  "ghost_armor": {
   "casts": 45,
-  "unknown": 18,
-  "bySpell": {
-   "BlackShadow": 9,
-   "Hell": 9
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "ghost_armor/fast": {
   "casts": 45,

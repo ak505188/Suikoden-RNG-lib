@@ -719,19 +719,13 @@
  },
  "demon_hound": {
   "casts": 45,
-  "unknown": 6,
-  "bySpell": {
-   "BlackShadow": 3,
-   "Hell": 3
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "demon_hound/fast": {
   "casts": 45,
-  "unknown": 2,
-  "bySpell": {
-   "BlackShadow": 1,
-   "Hell": 1
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "slot_man": {
   "casts": 30,
@@ -819,19 +813,13 @@
  },
  "kerberos": {
   "casts": 45,
-  "unknown": 10,
-  "bySpell": {
-   "BlackShadow": 5,
-   "Hell": 5
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "kerberos/fast": {
   "casts": 45,
-  "unknown": 10,
-  "bySpell": {
-   "BlackShadow": 5,
-   "Hell": 5
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "robot_soldier_sword": {
   "casts": 45,

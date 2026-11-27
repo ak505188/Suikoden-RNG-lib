@@ -81,7 +81,15 @@ export function startOracle(oracle, seed) {
         }
       : undefined,
     party: PlayerParty.fromCharacterJSON(characters),
-    enemies: new EnemyParty(oracle.enemies.map((key) => new Enemy(/** @type {any} */ (key)))),
+    enemies: new EnemyParty(
+      oracle.enemies.map((key, i) => {
+        const enemy = new Enemy(/** @type {any} */ (key));
+        // (the recorded group's slot where it is not the first: Areas.js lists [null, DEMON_HOUND] for the Demon Hound's)
+        const at = oracle.positions?.[i];
+        if (at !== undefined) enemy.position = at;
+        return enemy;
+      }),
+    ),
     rng,
     freeWillGate: 10,
     escapable: oracle.escapable ?? true,

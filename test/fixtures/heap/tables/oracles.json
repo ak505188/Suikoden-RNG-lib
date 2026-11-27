@@ -2476,6 +2476,9 @@
     "enemies": [
       "DEMON_HOUND"
     ],
+    "positions": [
+      2
+    ],
     "index": 0,
     "casts": [
       1,
@@ -2483,7 +2486,7 @@
       3
     ],
     "gap": {
-      "free": 20,
+      "free": 10,
       "menu": 15
     }
   },
@@ -2494,6 +2497,9 @@
     "enemies": [
       "DEMON_HOUND"
     ],
+    "positions": [
+      2
+    ],
     "fast": true,
     "index": 0,
     "casts": [
@@ -2502,7 +2508,7 @@
       3
     ],
     "gap": {
-      "free": 11,
+      "free": 0,
       "menu": 15
     }
   },
@@ -2802,6 +2808,9 @@
     "enemies": [
       "KERBEROS"
     ],
+    "positions": [
+      2
+    ],
     "index": 0,
     "casts": [
       1,
@@ -2809,7 +2818,7 @@
       3
     ],
     "gap": {
-      "free": 16,
+      "free": 10,
       "menu": 14
     }
   },
@@ -2820,6 +2829,9 @@
     "enemies": [
       "KERBEROS"
     ],
+    "positions": [
+      2
+    ],
     "fast": true,
     "index": 0,
     "casts": [
@@ -2828,7 +2840,7 @@
       3
     ],
     "gap": {
-      "free": 16,
+      "free": 10,
       "menu": 14
     }
   },

@@ -331,9 +331,8 @@
  },
  "grave_master": {
   "casts": 45,
-  "unknown": 27,
+  "unknown": 18,
   "bySpell": {
-   "Thor": 9,
    "BlackShadow": 9,
    "Hell": 9
   }

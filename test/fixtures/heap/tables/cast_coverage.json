@@ -11,10 +11,9 @@
  },
  "banshee": {
   "casts": 45,
-  "unknown": 12,
+  "unknown": 6,
   "bySpell": {
-   "Explosion": 6,
-   "Hell": 6
+   "Explosion": 6
   }
  },
  "wyvern": {

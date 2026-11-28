@@ -218,10 +218,8 @@
  },
  "rabbit_bird": {
   "casts": 45,
-  "unknown": 3,
-  "bySpell": {
-   "BlackShadow": 3
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "rabbit_bird/fast": {
   "casts": 45,
@@ -733,11 +731,11 @@
  },
  "slot_man/fast": {
   "casts": 30,
-  "unknown": 6,
+  "unknown": 5,
   "bySpell": {
-   "Thor": 2,
    "BlackShadow": 2,
-   "Hell": 2
+   "Hell": 2,
+   "Thor": 1
   }
  },
  "whip_wolf": {

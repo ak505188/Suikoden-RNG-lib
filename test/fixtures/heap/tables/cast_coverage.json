@@ -218,9 +218,9 @@
  },
  "rabbit_bird": {
   "casts": 45,
-  "unknown": 5,
+  "unknown": 3,
   "bySpell": {
-   "BlackShadow": 5
+   "BlackShadow": 3
   }
  },
  "rabbit_bird/fast": {

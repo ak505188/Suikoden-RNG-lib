@@ -731,11 +731,11 @@
  },
  "slot_man/fast": {
   "casts": 30,
-  "unknown": 5,
+  "unknown": 3,
   "bySpell": {
-   "BlackShadow": 2,
-   "Hell": 2,
-   "Thor": 1
+   "Thor": 1,
+   "BlackShadow": 1,
+   "Hell": 1
   }
  },
  "whip_wolf": {

@@ -330,10 +330,8 @@
  },
  "grave_master": {
   "casts": 45,
-  "unknown": 9,
-  "bySpell": {
-   "BlackShadow": 9
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "grave_master/fast": {
   "casts": 45,

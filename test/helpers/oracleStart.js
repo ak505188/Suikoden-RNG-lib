@@ -127,7 +127,11 @@ function playRounds(battle, round, rng, seed, from, to, spell, before) {
       if (c.HP > 0) c.HP = c.stats.HP - 1;
       // (the recording's casters are never silenced: the monsters' status rolls of the earlier rounds may land on them, the harness casts anyway;
       // the other members keep their status, so no second icon is made for them)
-      if (r === before + 1 && casters.has(i)) c.status[STATUS.SILENCE] = false;
+      if (r === before + 1 && casters.has(i)) {
+        // (the recording keeps the icon the member's Silence built and makes no second one: the cleared status must not build another)
+        if (c.status[STATUS.SILENCE] && battle.heap) battle.heap.suppressedIcons.add(i);
+        c.status[STATUS.SILENCE] = false;
+      }
     });
     const actions = Array(6).fill(defend);
     if (r === before + 1) {

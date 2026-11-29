@@ -129,7 +129,10 @@ function playRounds(battle, round, rng, seed, from, to, spell, before) {
       // the other members keep their status, so no second icon is made for them)
       if (r === before + 1 && casters.has(i)) {
         // (the recording keeps the icon the member's Silence built and makes no second one: the cleared status must not build another)
-        if (c.status[STATUS.SILENCE] && battle.heap) battle.heap.suppressedIcons.add(i);
+        if (c.status[STATUS.SILENCE] && battle.heap)
+          /** @type {import('../../lib/Game/Heap/VfxHeap.js').default} */ (
+            battle.heap
+          ).suppressedIcons.add(i);
         c.status[STATUS.SILENCE] = false;
       }
     });

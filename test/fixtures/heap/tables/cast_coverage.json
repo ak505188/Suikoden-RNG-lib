@@ -453,10 +453,8 @@
  },
  "flying_squirrel/fast": {
   "casts": 45,
-  "unknown": 2,
-  "bySpell": {
-   "Thor": 2
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "oannes": {
   "casts": 45,

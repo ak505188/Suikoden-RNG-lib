@@ -248,31 +248,23 @@
  },
  "ninja": {
   "casts": 45,
-  "unknown": 1,
-  "bySpell": {
-   "Explosion": 1
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "ninja/fast": {
   "casts": 45,
-  "unknown": 1,
-  "bySpell": {
-   "Explosion": 1
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "ninja_master": {
   "casts": 45,
-  "unknown": 1,
-  "bySpell": {
-   "Explosion": 1
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "ninja_master/fast": {
   "casts": 45,
-  "unknown": 1,
-  "bySpell": {
-   "Explosion": 1
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "hawk_man": {
   "casts": 45,
@@ -361,10 +353,8 @@
  },
  "hell_hound_2/fast": {
   "casts": 45,
-  "unknown": 2,
-  "bySpell": {
-   "Explosion": 2
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "sorcerer": {
   "casts": 45,
@@ -458,32 +448,25 @@
  },
  "flying_squirrel": {
   "casts": 45,
-  "unknown": 1,
-  "bySpell": {
-   "Explosion": 1
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "flying_squirrel/fast": {
   "casts": 45,
-  "unknown": 3,
+  "unknown": 2,
   "bySpell": {
-   "Thor": 2,
-   "Explosion": 1
+   "Thor": 2
   }
  },
  "oannes": {
   "casts": 45,
-  "unknown": 1,
-  "bySpell": {
-   "Explosion": 1
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "oannes/fast": {
   "casts": 45,
-  "unknown": 1,
-  "bySpell": {
-   "Explosion": 1
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "devil_shield": {
   "casts": 45,
@@ -677,10 +660,8 @@
  },
  "mosquito": {
   "casts": 45,
-  "unknown": 1,
-  "bySpell": {
-   "Explosion": 1
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "mosquito/fast": {
   "casts": 45,
@@ -761,24 +742,18 @@
  },
  "soldier_ant": {
   "casts": 45,
-  "unknown": 1,
-  "bySpell": {
-   "Explosion": 1
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "soldier_ant/fast": {
   "casts": 45,
-  "unknown": 1,
-  "bySpell": {
-   "Explosion": 1
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "killer_slime": {
   "casts": 45,
-  "unknown": 1,
-  "bySpell": {
-   "Explosion": 1
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "killer_slime/fast": {
   "casts": 45,
@@ -812,24 +787,18 @@
  },
  "robot_soldier_sword/fast": {
   "casts": 45,
-  "unknown": 1,
-  "bySpell": {
-   "Explosion": 1
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "bandit_yellow": {
   "casts": 45,
-  "unknown": 1,
-  "bySpell": {
-   "Explosion": 1
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "bandit_yellow/fast": {
   "casts": 45,
-  "unknown": 1,
-  "bySpell": {
-   "Explosion": 1
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "bonbon": {
   "casts": 45,

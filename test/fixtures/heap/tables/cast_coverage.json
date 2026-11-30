@@ -661,10 +661,8 @@
  },
  "mosquito/fast": {
   "casts": 45,
-  "unknown": 1,
-  "bySpell": {
-   "Thor": 1
-  }
+  "unknown": 0,
+  "bySpell": {}
  },
  "imperial_guards_sword": {
   "casts": 45,

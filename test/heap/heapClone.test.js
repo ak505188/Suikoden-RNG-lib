@@ -82,3 +82,27 @@ describe('VfxHeap.clone', () => {
     assert.equal(arrows.pendingMoves.at(-1)?.deathAt, undefined, 'the original is not cut');
   });
 });
+
+// (a flush sets `seq0` and fills `prior` on the moves it applies: a clone taken mid-round shares the pending move objects, so the flush works on copies)
+describe('VfxHeap.clone shares no pending move state', () => {
+  it('flushing the original leaves the clone’s pending moves (seq0, prior) as they were', () => {
+    const heap = slowHeap({ index: 0 });
+    heap.roundStart();
+    heap.setFormation([{ key: 'BANSHEE', position: 2 }]);
+    heap.partyHit({ member: 1, enemyKey: 'BANSHEE', character: 'VIKTOR', start: 0, tick: 46 });
+    const copy = heap.clone();
+    const before = copy.pendingMoves.map((m) => [
+      m.seq0,
+      m.prior ? [...m.prior] : undefined,
+      m.prior?.first,
+    ]);
+    assert.ok(before.length > 0);
+    heap.flushEnemyMoves();
+    const after = copy.pendingMoves.map((m) => [
+      m.seq0,
+      m.prior ? [...m.prior] : undefined,
+      m.prior?.first,
+    ]);
+    assert.deepStrictEqual(after, before);
+  });
+});

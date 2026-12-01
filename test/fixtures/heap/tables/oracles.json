@@ -3445,5 +3445,57 @@
     "script": "neclord",
     "menuDelay": 1,
     "escapable": false
+  },
+  {
+    "name": "holly_boy_1",
+    "label": "Holly Boy 1",
+    "dir": "oracle_holly_boy_1_slow",
+    "enemies": [
+      "HOLLY_BOY_1",
+      "HOLLY_BOY_1",
+      "HOLLY_BOY_1",
+      "HOLLY_BOY_1"
+    ],
+    "index": 0,
+    "rounds": 3,
+    "seeds": [
+      "9e3779b1",
+      "daa66d13"
+    ],
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 336
+    }
+  },
+  {
+    "name": "holly_boy_1",
+    "label": "Holly Boy 1, fast party",
+    "dir": "oracle_holly_boy_1_fast",
+    "enemies": [
+      "HOLLY_BOY_1",
+      "HOLLY_BOY_1",
+      "HOLLY_BOY_1",
+      "HOLLY_BOY_1"
+    ],
+    "fast": true,
+    "index": 0,
+    "rounds": 3,
+    "seeds": [
+      "daa66d13"
+    ],
+    "casts": [
+      1,
+      2,
+      3
+    ],
+    "gap": {
+      "free": 0,
+      "menu": 323
+    }
   }
 ]

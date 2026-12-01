@@ -918,5 +918,19 @@
   "casts": 45,
   "unknown": 0,
   "bySpell": {}
+ },
+ "holly_boy_1": {
+  "casts": 37,
+  "unknown": 7,
+  "bySpell": {
+   "Explosion": 7
+  }
+ },
+ "holly_boy_1/fast": {
+  "casts": 25,
+  "unknown": 5,
+  "bySpell": {
+   "Explosion": 5
+  }
  }
 }

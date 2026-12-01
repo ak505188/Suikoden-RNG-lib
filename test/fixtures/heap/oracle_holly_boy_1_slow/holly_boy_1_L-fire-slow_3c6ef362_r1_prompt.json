@@ -1,0 +1,28 @@
+{
+  "arenaBase": "0x80182000",
+  "arenaSize": 98304,
+  "battleBlocks": ["0x80186f48", "0x801857d0"],
+  "build": "v10",
+  "drawIdx": 1,
+  "fight": "holly_boy_1, forced from HeapTestingV1_0.State",
+  "fightMenuFrees": ["0x8018a658", "0x8018a5e8", "0x8018a478", "0x8018a308", "0x8018a730", "0x8018a228", "0x8018a1e0", "0x8018a070", "0x80189f00", "0x8018a2a8", "0x80189e48", "0x80189e18", "0x80189ca8", "0x80189b38", "0x80189ea0", "0x80189a88", "0x80189a58", "0x801898e8", "0x80189778", "0x80189ad8", "0x801896a8", "0x80189668", "0x801894f8", "0x80189388", "0x80189718", "0x801892e8", "0x801892c0", "0x80189150", "0x80188fe0", "0x80189328", "0x80188f58", "0x80188f40", "0x80188dd0", "0x80188c60", "0x80188f80", "0x80188a90", "0x801889d0", "0x80188860", "0x801886f0", "0x80188c00", "0x801886c0", "0x8018a790", "0x80186f48", "0x801857d0"],
+  "file": "holly_boy_1_L-fire-slow_3c6ef362_r1_prompt.bin",
+  "freeListAfterMenuFrees": [["0x80182000", 5935]],
+  "freeListRaw": [["0x80182000", 1785]],
+  "menuState": "0x8018a790",
+  "moment": "Fight prompt of round 1",
+  "name": "holly_boy_1_L-fire-slow_3c6ef362_r1_prompt",
+  "note": "free lists are { address, units of 8 bytes } as HeapModel:freeList() returns them, in list order",
+  "party": "L-fire-slow",
+  "previousRoundTiming": {
+    "drawIdxEnd": 1,
+    "drawIdxStart": 0,
+    "frames": 785,
+    "lag": 0,
+    "lagAt": "-",
+    "ticks": 785
+  },
+  "round": 1,
+  "rover": "0x80182000",
+  "seed": "0x3c6ef362"
+}

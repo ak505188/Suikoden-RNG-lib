@@ -9,6 +9,8 @@ import { defend } from '../test/helpers/heapScenarios.js';
 import { startOracle } from '../test/helpers/oracleStart.js';
 
 const packages = (process.argv[2] ?? '').split(',').filter(Boolean);
+// (WILDCARD=<ENEMY_KEY>: learn the words of every round that enemy moved in, hits included, under the one name `<KEY>.*`; for an enemy whose hit blocks' stale words and sprite packets cannot be told apart per move, Holly Boy 1)
+const WILDCARD = process.env.WILDCARD;
 const old = structuredClone(PACKET_SCRATCH);
 for (const k of Object.keys(PACKET_SCRATCH)) delete PACKET_SCRATCH[k];
 /** @type {Record<string, Record<string, Set<number>>>} */
@@ -31,7 +33,11 @@ for (const oracle of ORACLES.filter((o) => packages.includes(o.name))) {
       rng.raw = (parseInt(seed, 16) + r) >>> 0;
       battle.playTurn(Array(6).fill(defend));
       const report = diffArena(heap, load(r + 1));
-      const special = [...new Set(moves.filter((m) => !/\.AttackHit(x2)?$/.test(m)))];
+      const special = WILDCARD
+        ? moves.some((m) => m.startsWith(`${WILDCARD}.`))
+          ? [`${WILDCARD}.*`]
+          : []
+        : [...new Set(moves.filter((m) => !/\.AttackHit(x2)?$/.test(m)))];
       if (special.length === 0 || report.wrongWords.length === 0 || report.layoutDiffers) continue;
       let taken = 0;
       for (const a of report.wrongWords) {

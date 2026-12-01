@@ -2357,13 +2357,9 @@
       3
     ],
     "gap": {
-      "free": 50,
-      "menu": 464
-    },
-    "seeds": [
-      "9e3779b1",
-      "daa66d13"
-    ]
+      "free": 230,
+      "menu": 442
+    }
   },
   {
     "name": "mosquito",
@@ -2384,12 +2380,8 @@
     ],
     "gap": {
       "free": 234,
-      "menu": 418
-    },
-    "seeds": [
-      "9e3779b1",
-      "3c6ef362"
-    ]
+      "menu": 389
+    }
   },
   {
     "name": "imperial_guards_sword",

@@ -180,7 +180,7 @@ describe('Ain Gide in a battle', () => {
   // Seed 0x12df7e47 reaches his turn with a Special on the first scan: 48 particle rolls and 6 damage
   // rolls at t0 + 216 (S + 190, S = T0 + 27: a handler's hit, the rolls a tick before the HP change at
   // S + 191), and the next turn-order roll at t0 + 261 (S + 235)
-  it('rolls the Special 216 ticks after its AI tick and the next turn-order roll 44 later', () => {
+  it('rolls the Special 216 ticks after its AI tick and the next turn-order roll 45 later', () => {
     const list = rolls(begin(0x12df7e47));
     const ai = list.findIndex((r) => r.rolls === 2);
     const t0 = list[ai].tick;

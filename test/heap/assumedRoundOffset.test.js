@@ -21,8 +21,8 @@ describe('the draw index after a basic Attack of a monster without a recorded ro
     assert.equal(attackRound('EMPIRE_CAPTAIN', 182).index, 1);
   });
 
-  it('a recorded monster is not assumed, and its offset is its own (Banshee 24)', () => {
-    const heap = attackRound('BANSHEE');
+  it('a recorded monster is not assumed, and its offset is its own (Devil Armor 24)', () => {
+    const heap = attackRound('DEVIL_ARMOR');
     assert.equal(heap.indexAssumed, false);
     assert.equal(heap.index, 1);
   });

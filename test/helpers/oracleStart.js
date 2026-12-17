@@ -69,15 +69,17 @@ export function startOracle(oracle, seed) {
   const hits = oracle.timed
     ? JSON.parse(fs.readFileSync(new URL('hits.json', dir), 'utf8'))
     : undefined;
+  // (the frames the recorded damage rolls are ahead of the hit tick: 2, or 1 for the Banshee and Wyvern, whose hit is the HP change one after the rolls)
+  const rollLead = oracle.rollLead ?? 2;
   const battle = new Battle({
-    // (a timed move's hit tick is the recorded input: the frame of its damage rolls, two ahead of the tick)
+    // (a timed move's hit tick is the recorded input: the frame of its damage rolls, rollLead ahead of the tick)
     timingEvents: hits
       ? () => {
           const { damageFrame: frame, lag = 0 } = /** @type {any} */ (
             hits.rounds[seed][round.n - 1]
           );
           // (a lag frame before the hit is a frame the battle's ticks do not have)
-          return frame === null ? undefined : { hit: frame - 2 - lag };
+          return frame === null ? undefined : { hit: frame - rollLead - lag };
         }
       : undefined,
     party: PlayerParty.fromCharacterJSON(characters),

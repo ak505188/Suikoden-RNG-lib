@@ -12,7 +12,9 @@ import { ENEMY_KEYS } from '../../lib/Game/Keys.js';
  *  - a Clay Doll (Attack and Special rounds, the Special's recorded hit frame as timing input): the layout and free memory are exact in rounds 1-2; the Special's wrapper objects' words are not
  *    modelled yet (menu gap ceiling)
  *  - a Wyvern, the breath (Wind or Fire by the script's roll, the move's recorded hit frame as the battle's timing input): the layout, the HP, free memory and the menu are exact (the draw index follows the battle's ticks)
- * @type {{ name: string, label: string, dir: string, enemies: string[], positions?: number[], timed?: boolean, fast?: boolean, party?: string, index: number, rounds?: number, seeds?: string[], castSeeds?: string[], escapable?: boolean, script?: 'neclord', menuDelay?: number, casts?: number[], gap: { free: number, menu: number }, }[]}
+ * `rollLead` (default 2) is how many frames ahead of the hit tick the recorded damage rolls are (`frame - rollLead - lag` is the hit tick); the Banshee's and Wyvern's are 1: ASK timed their rolls, and the hit is
+ * the HP change, one tick after them
+ * @type {{ name: string, label: string, dir: string, enemies: string[], positions?: number[], timed?: boolean, fast?: boolean, party?: string, index: number, rounds?: number, seeds?: string[], castSeeds?: string[], escapable?: boolean, script?: 'neclord', menuDelay?: number, casts?: number[], rollLead?: number, gap: { free: number, menu: number }, }[]}
  */
 const HAND_WRITTEN = [
   {
@@ -42,6 +44,7 @@ const HAND_WRITTEN = [
     enemies: [ENEMY_KEYS.BANSHEE],
     index: 0,
     timed: true,
+    rollLead: 1,
     gap: { free: 1, menu: 2150 },
   },
   {
@@ -51,6 +54,7 @@ const HAND_WRITTEN = [
     enemies: [ENEMY_KEYS.WYVERN],
     index: 1,
     timed: true,
+    rollLead: 1,
     gap: { free: 0, menu: 940 },
   },
   // the fast party (L-fire: McDohl and Luc act before the monsters): the same fights
@@ -70,6 +74,7 @@ const HAND_WRITTEN = [
     casts: [], // (the cast round's own hit tick, delayed by the fast caster, is not in the recording)
     enemies: [ENEMY_KEYS.BANSHEE],
     timed: true,
+    rollLead: 1,
     fast: true,
     index: 0,
     gap: { free: 1, menu: 2230 },
@@ -81,6 +86,7 @@ const HAND_WRITTEN = [
     casts: [], // (the cast round's own hit tick, delayed by the fast caster, is not in the recording)
     enemies: [ENEMY_KEYS.WYVERN],
     timed: true,
+    rollLead: 1,
     fast: true,
     index: 1,
     gap: { free: 0, menu: 940 },

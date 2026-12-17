@@ -121,7 +121,7 @@ describe('moveRoundOffset: the order of the tables', () => {
     assert.deepEqual(offset('SORCERER', 'Special'), { offset: 20, assumed: false, decides: true });
     assert.deepEqual(offset('SORCERER', 'Attack'), { offset: 23, assumed: false, decides: false });
     assert.deepEqual(offset('WYVERN', 'BreathFire'), {
-      offset: 24,
+      offset: 23,
       assumed: false,
       decides: false,
     });

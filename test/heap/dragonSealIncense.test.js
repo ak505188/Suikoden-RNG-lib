@@ -25,7 +25,7 @@ const SCENES = {
     seed: '78dde6c4',
     arena: '9e3779b1',
     ticks: { DragonSeal: 506, DefendCtl: 382 },
-    offset: 0,
+    offset: 1,
   },
 };
 const CASTS = {

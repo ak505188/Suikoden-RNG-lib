@@ -6,7 +6,7 @@ import { liveList, liveWords } from '../helpers/heapAfterMoves.js';
 import { defend } from '../helpers/heapScenarios.js';
 import { ENEMY_MOVES } from '../../lib/Game/Battle/EnemyAI.js';
 
-// ASK 111: the Banshee Special's hit rolls come at the pick roll + 233 / + 234, so with no recorded hit frame (timed: false) the battle derives the hit and the round's end, and the five spells' words
+// ASK 111: the Banshee Special's hit rolls come at the pick roll + 233, and the HP changes one tick after them, so with no recorded hit frame (timed: false) the battle derives the hit and the round's end, and the five spells' words
 // after one and two Defend rounds are the recorded ones (the recorded-hit oracle test passes the same words with `timed`).
 const base = /** @type {(typeof ORACLES)[number]} */ (
   ORACLES.find((o) => o.name === 'banshee' && !o.fast)
@@ -14,7 +14,7 @@ const base = /** @type {(typeof ORACLES)[number]} */ (
 const oracle = { ...base, timed: false };
 
 describe('the Banshee Special with no recorded hit frame', () => {
-  it('hits on tick 273 and the round ends on tick 360 in a round of Defends (seed 9e3779b1)', () => {
+  it('hits on tick 274 and the round ends on tick 361 in a round of Defends (seed 9e3779b1)', () => {
     const { battle, rng, round } = startOracle(oracle, '9e3779b1');
     const move = ENEMY_MOVES.BANSHEE_SPECIAL;
     const apply = move.apply;
@@ -32,8 +32,8 @@ describe('the Banshee Special with no recorded hit frame', () => {
     } finally {
       move.apply = apply;
     }
-    assert.deepEqual(hits, [273]);
-    assert.equal(battle.turn.tick, 360);
+    assert.deepEqual(hits, [274]);
+    assert.equal(battle.turn.tick, 361);
   });
 
   for (const before of [1, 2]) {

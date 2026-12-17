@@ -13,8 +13,8 @@ import { SPELLS } from '../../lib/Game/Magic/Spells.js';
 import { parseCsv } from '../../scripts/generateSpellLag.js';
 import Rounds from '../fixtures/enemies/crystal_core_lv60_hp5000_rounds.json' with { type: 'json' };
 
-// Every party spell's round length in battle ticks (ASK 128: McDohl casts it in round 2 of the party L-fire-slow, the enemies' HP at 30000, round 1 all Defend; the magic Unites are two members on their Lv4 slots: McDohl and Luc, Viktor and Luc for Water Dragon), replayed without a heap against the recorded rounds of the Banshee (two seeds), two Kobolds (two seeds), a Clay Doll and a Wyvern. The simulator's round-complete tick (last tick + 23) is one over the
-// recording's ticks on the Banshee and the Wyvern, two over on the Kobolds and the Clay Doll (the scenes' own offsets, the same for every spell).
+// Every party spell's round length in battle ticks (ASK 128: McDohl casts it in round 2 of the party L-fire-slow, the enemies' HP at 30000, round 1 all Defend; the magic Unites are two members on their Lv4 slots: McDohl and Luc, Viktor and Luc for Water Dragon), replayed without a heap against the recorded rounds of the Banshee (two seeds), two Kobolds (two seeds), a Clay Doll and a Wyvern. The simulator's round-complete tick (last tick + 23) is two over the
+// recording's ticks on every scene (the scenes' own offsets, the same for every spell).
 const run = /** @type {any} */ (Rounds).runs.find(
   (/** @type {any} */ r) => r.scenario === 'kill_spell',
 );
@@ -32,7 +32,7 @@ const ENEMIES = {
   neclord: ['NECLORD'],
 };
 /** the simulator's tick over the recorded ticks, per scene */
-const OFFSET = { banshee: 1, kobold2: 2, claydoll: 2, wyvern: 1, crystalcore: 2, neclord: 2 };
+const OFFSET = { banshee: 2, kobold2: 2, claydoll: 2, wyvern: 2, crystalcore: 2, neclord: 2 };
 /** a magic Unite's two casters: [member, rune id] each, both on their Lv4 slot (McDohl 0, Viktor 1, Luc 3; Water Dragon is Viktor's Wind rune and Luc's Water rune, as in ASK 124) */
 const UNITE = {
   'Scorched Earth': [

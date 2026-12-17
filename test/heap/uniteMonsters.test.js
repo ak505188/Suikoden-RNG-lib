@@ -29,7 +29,7 @@ const TAGS = /** @type {[string, string][]} */ ([
   ['U27BeatEmUp', 'UX-27-slow'],
 ]);
 /** the simulator's last tick + 22 over the recorded ticks, by scene */
-const OFFSET = { claydoll: 1, wyvern: 0, rb3: 1, six: 1, kobold2: 1 };
+const OFFSET = { claydoll: 1, wyvern: 1, rb3: 1, six: 1, kobold2: 1 };
 /** The rounds the simulator still gets ticks wrong (none now: the Wild Arrow with Rubi was 1 long until ASK 132, see the Unbalanced roll in PartyActions.js) */
 const TICKS_EXTRA = /** @type {Record<string, number>} */ ({});
 

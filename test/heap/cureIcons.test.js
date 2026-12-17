@@ -5,7 +5,7 @@ import { CURE_SCENARIOS, playCure, recordedSpells } from '../helpers/cureOracle.
 // ASK 124: the party's cures and deaths with a status icon on a member, on a Banshee (Silence on Tengaar and Hellion), two Oannes (Flik poisoned) and a Holly Fairy (a Balloon). Round 1 all Defend,
 // the action in round 2 (3 for the deaths), the five casts after it. What the simulator must do: free the icons one tick after the clear (the clear 3 ticks after the heal for the +300 / +500 spells
 // and the Unites' party half, 31 / 12 after an Antitoxin's / a Needle's resolve, the hit's own tick for a death), leave the arena at the next prompt in the recorded layout, the round the recorded
-// number of ticks (over the control's: the simulator's own offset to the recording is 1 on the Banshee and 2 on the Oannes and the Holly Fairy) and the casts with no known word wrong.
+// number of ticks (over the control's: the simulator's own offset to the recording is 2 on all three) and the casts with no known word wrong.
 /** @type {Record<string, { free: number, menu: number }>} the wrong words the arena diff still finds at the prompt (the Fight menu's HP digits after an item, a dead member's row...) */
 const ARENA = {
   control: { free: 0, menu: 0 },
@@ -28,7 +28,7 @@ const ARENA = {
   DeathWaterDragon: { free: 0, menu: 1 },
 };
 /** The simulator's round-complete tick over the recording's, by monster (its own offset: the controls) */
-const OFFSET = { banshee: 1, oannes: 2, holly_fairy: 2 };
+const OFFSET = { banshee: 2, oannes: 2, holly_fairy: 2 };
 
 for (const [tag, sc] of Object.entries(CURE_SCENARIOS)) {
   describe(`${tag} (${sc.monster})`, () => {
@@ -56,9 +56,9 @@ for (const [tag, sc] of Object.entries(CURE_SCENARIOS)) {
 describe('the cures the heap is told of', () => {
   it('the party-wide spells clear both silenced members on one tick, 3 after the heal', () => {
     for (const [tag, tick] of /** @type {const} */ ([
-      ['WaterOfKindness', 588],
-      ['RainOfKindness', 738],
-      ['MotherOcean', 708],
+      ['WaterOfKindness', 589],
+      ['RainOfKindness', 739],
+      ['MotherOcean', 709],
       ['ShiningWindRig', 430],
     ])) {
       const { cures } = playCure(tag, 'FlamingArrow');
@@ -77,19 +77,19 @@ describe('the cures the heap is told of', () => {
     assert.equal(cures.length, 1);
     assert.equal(cures[0].member, 4);
   });
-  it('Water Dragon and Thor cure the party like Mother Ocean (the Unites cleared the Silence at 369 and 720)', () => {
+  it('Water Dragon and Thor cure the party like Mother Ocean (the Unites cleared the Silence at 369 and 721)', () => {
     assert.deepEqual(
       playCure('DeathWaterDragon', 'FlamingArrow').cures.map((c) => [c.member, c.tick]),
       [
-        [4, 273],
+        [4, 274],
         [5, 369],
       ],
     );
     assert.deepEqual(
       playCure('DeathThor', 'FlamingArrow').cures.map((c) => [c.member, c.tick]),
       [
-        [4, 273],
-        [5, 720],
+        [4, 274],
+        [5, 721],
       ],
     );
   });

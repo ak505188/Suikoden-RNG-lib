@@ -5,10 +5,10 @@ import { liveList, liveWords } from '../helpers/heapAfterMoves.js';
 import { CASTS, SEED, playUniteAnywhere, uniteAnywhereArena } from '../helpers/uniteAnywhere.js';
 
 // ASK 130 part 5: Valeria's Falcon Rune (id 10, slot 0: it lands no status, no icon) on two Kobolds and on the Banshee (the enemies' HP at 30000), party UX-09-slow, in round 1; the casts follow in round 2, or in
-// round 3 after a Defend round. The cast has its recorded events (all freed, 30 allocations from S + 65): the round has the recorded length (the Kobolds' own offset 1, the Banshee's 0), both prompts' arenas are the
+// round 3 after a Defend round. The cast has its recorded events (all freed, 30 allocations from S + 65): the round has the recorded length (the simulator's offset of 1 on both), both prompts' arenas are the
 // recording's, nothing is flagged and the casts have no known word wrong and the recorded RNG counts (the Banshee's casts read some of the unknown words the cast's blocks left).
 const RECORDED = { kobold2: { 1: 419, 2: 207 }, banshee: { 1: 578, 2: 379 } };
-const OFFSET = { kobold2: 1, banshee: 0 };
+const OFFSET = { kobold2: 1, banshee: 1 };
 
 describe("Valeria's Falcon Rune", () => {
   it('has a recorded list that frees every block it allocates', () => {

@@ -7,7 +7,7 @@ import { liveList, liveWords } from '../helpers/heapAfterMoves.js';
 import { defend } from '../helpers/heapScenarios.js';
 
 // ASK 118: the Wyvern has one move, its breath, and its own script rolls once (the 21st-25th rand() of an undisturbed round, 71 ticks after its AI tick): (r * 100) // 32767 < 51 is the long breath (the six hit
-// rolls 180 ticks after the AI tick, the round 305 frames), else the short one (115 ticks, 262 frames). With no recorded hit frame (timed: false) the battle derives the hit, the round's end and the words
+// rolls 180 ticks after the AI tick, the round 305 frames), else the short one (115 ticks, 262 frames); the HP changes one tick after the rolls. With no recorded hit frame (timed: false) the battle derives the hit, the round's end and the words
 // after the round: the oracle's 18 recorded rounds' lengths (in ticks) and the four spells' words after one to three Defend rounds are the recorded ones.
 const base = /** @type {(typeof ORACLES)[number]} */ (
   ORACLES.find((o) => o.name === 'wyvern' && !o.fast)
@@ -29,7 +29,7 @@ describe('the Wyvern breath with no recorded hit frame', () => {
         rng.raw = (parseInt(seed, 16) + r) >>> 0;
         battle.playTurn(Array(6).fill(defend));
         const { frames, lag } = hits[seed][r - 1];
-        if (battle.turn.tick + 24 !== frames - lag) off.push(`${seed} r${r}`);
+        if (battle.turn.tick + 23 !== frames - lag) off.push(`${seed} r${r}`);
       }
     }
     // (ASK 119: the long breath's delay after its roll is 113 ticks in every round; 9e3779b1 round 5, 3c6ef362 round 6 and daa66d13 round 2 have 3 / 1 / 1 lag frames in the move's loader window)

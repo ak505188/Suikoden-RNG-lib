@@ -43,9 +43,9 @@ function play(rounds) {
 }
 
 describe('the Pannu Yakuta group of five (ASK 143 item 2)', () => {
-  it('has the recorded round lengths (frames - lag - 22 with a Special, 23 without)', () => {
+  it('has the recorded round lengths (frames - lag - 23: 662, 655, 652, 822 and 821 without the lag)', () => {
     const ticks = [1, 2, 3, 4, 5].map((r) => play(r).turn.tick);
-    assert.deepStrictEqual(ticks, [640, 632, 629, 800, 799]);
+    assert.deepStrictEqual(ticks, [639, 632, 629, 799, 798]);
   });
 
   it("starts a Mage's Special that follows the other Mage's Attack 112 ticks after that Attack's start", () => {
@@ -55,8 +55,8 @@ describe('the Pannu Yakuta group of five (ASK 143 item 2)', () => {
       (e) => e.type === LOG_TYPES.DAMAGE && /mage/.test(e.actor ?? '') && e.tick > 200,
     );
     assert.ok(attack && damage, 'a Mage attacked and a Mage cast');
-    // (the Special's damage roll comes 243 ticks after its start)
-    assert.equal(damage.tick, attack.tick + 112 + 243);
+    // (the Special's damage roll comes 242 ticks after its start)
+    assert.equal(damage.tick, attack.tick + 112 + 242);
   });
 
   it("the Strong Arm throws a Mage in every round of the recording: the Mage's busy has cleared by the throw", () => {

@@ -11,6 +11,7 @@ import NeclordScript, {
 import { ACTION_TYPES } from '../../lib/Game/Battle/Actions.js';
 import { LOG_TYPES } from '../../lib/Game/Battle/ActionLog.js';
 import { CHARACTER_KEYS, ENEMY_KEYS } from '../../lib/Game/Keys.js';
+import { STATUS } from '../../lib/Game/Constants.js';
 import RNG from '../../lib/rng.js';
 import { RUNES } from '../../lib/Game/Magic/Runes.js';
 import { SPELLS } from '../../lib/Game/Magic/Spells.js';
@@ -202,5 +203,54 @@ describe("Neclord's Castle", () => {
     const end = battle.log.ofType(LOG_TYPES.ROUND_END)[0].tick;
     // the sim's tick labels sit within one of the recording's
     assert.ok(Math.abs(end - busyClear - 63) <= 1, `round end ${end - busyClear} after busy clear`);
+  });
+
+  describe('Bats: the Poison roll 21 ticks after the hit', () => {
+    /**
+     * Seed 1: Neclord's first move after the special is Bats on Flik. The hit lands at its
+     * start + 145, the guaranteed Poison roll 21 ticks after the hit.
+     * @param {number} flikHP - Flik's HP before the hit
+     */
+    const batsRound = (flikHP) => {
+      const battle = fight(106, 1);
+      battle.party.combatants[0].HP = flikHP;
+      /** @type {number[]} */
+      const rollTicks = [];
+      const next = battle.rng.next.bind(battle.rng);
+      battle.rng.next = () => {
+        rollTicks.push(battle.turn.tick);
+        return next();
+      };
+      battle.playTurn([DEFEND, DEFEND]);
+      const hit = battle.log
+        .ofType(LOG_TYPES.DAMAGE)
+        .find((e) => e.actor === battle.enemies.combatants[0].label);
+      return { battle, flik: battle.party.combatants[0], hit, rollTicks };
+    };
+
+    it('poisons the member it hits when they survive', () => {
+      const { battle, flik, hit, rollTicks } = batsRound(9000);
+      assert.equal(flik.outOfFight, false);
+      assert.equal(flik.status[STATUS.POISON], true);
+      // the damage roll at the hit, then the Poison roll 21 ticks after it, nothing in between
+      assert.deepEqual(
+        rollTicks.filter((t) => t >= hit.tick && t <= hit.tick + 21),
+        [hit.tick, hit.tick + 21],
+      );
+      assert.equal(battle.rng.count, hit.rng + 1);
+    });
+
+    it('leaves a member it killed unpoisoned, and still spends the roll on them', () => {
+      const { battle, flik, hit, rollTicks } = batsRound(1);
+      assert.equal(flik.HP, 0);
+      assert.equal(flik.outOfFight, true);
+      assert.ok(!flik.status[STATUS.POISON], 'a member Bats killed ends the round unpoisoned');
+      // the roll is still spent 21 ticks after the hit: the RNG count does not change
+      assert.deepEqual(
+        rollTicks.filter((t) => t >= hit.tick && t <= hit.tick + 21),
+        [hit.tick, hit.tick + 21],
+      );
+      assert.equal(battle.rng.count, hit.rng + 1);
+    });
   });
 });

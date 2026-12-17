@@ -7,41 +7,20 @@ import { slowHeap } from '../helpers/heapFixtures.js';
 import { loadHeapDump } from '../helpers/heapAfterMoves.js';
 import {
   ENEMY_ROUND_OFFSET,
-  MOVE_IN_GROUP_ROUND_OFFSET,
   MOVE_BY_PARTY_ROUND_OFFSET,
-  GROUP_ATTACK_ROUND_OFFSET,
-  GROUP_ROUND_OFFSET,
   ASSUMED_ATTACK_ROUND_OFFSET,
   groupKey,
   moveRoundOffset,
 } from '../../lib/Game/Heap/RoundOffsets.js';
 
-// The round's offset (frames - lag - ticks) comes from several tables with a fixed precedence; the oracles check the result per fight (test/heap/drawIndex.test.js), this pins the precedence itself and the
-// tables' keys (a mistyped key would fall through to a shorter one, or to the assumed 23, without any error).
-const BLACK_ELEMENTALS = 'BLACK_ELEMENTAL,BLACK_ELEMENTAL,BLACK_ELEMENTAL,SUNSHINE_KING';
+// The round's offset (frames - lag - ticks) comes from the armors' move-by-party table, else the monster's; the oracles check the result per fight (test/heap/drawIndex.test.js), this pins the order and
+// the tables' keys (a mistyped key would fall through to the monster's, or to the assumed 23, without any error).
 
 /** @param {string} enemyKey @param {string} moveName @param {Partial<Parameters<typeof moveRoundOffset>[0]>} [more] */
 const offset = (enemyKey, moveName, more = {}) =>
   moveRoundOffset({ enemyKey, moveName, fastParty: false, firstRound: false, ...more });
 
 describe('moveRoundOffset: the order of the tables', () => {
-  it("a group's offset beats the monsters' own and decides the round (the oracle's slots and the game's, with its gap, are the same group)", () => {
-    for (const key of [
-      BLACK_ELEMENTALS,
-      'BLACK_ELEMENTAL,BLACK_ELEMENTAL,BLACK_ELEMENTAL,-,SUNSHINE_KING',
-    ]) {
-      assert.deepEqual(offset('SUNSHINE_KING', 'Attack', { formationKey: key }), {
-        offset: 23,
-        assumed: false,
-        decides: true,
-      });
-      assert.equal(offset('BLACK_ELEMENTAL', 'Attack', { formationKey: key }).offset, 23);
-    }
-    // (the Sunshine King alone is 23, the Black Elemental alone 22: the group is why two parities do not meet)
-    assert.equal(offset('SUNSHINE_KING', 'Attack').offset, 23);
-    assert.equal(offset('BLACK_ELEMENTAL', 'Attack').offset, 22);
-  });
-
   it("a move by party and round beats the monster's offset: the first round, then the party's later rounds", () => {
     assert.equal(offset('GHOST_ARMOR', 'Ghost Spirits', { firstRound: true }).offset, 44);
     assert.equal(
@@ -55,56 +34,24 @@ describe('moveRoundOffset: the order of the tables', () => {
     assert.equal(offset('DEVIL_ARMOR', 'Attack').offset, 24);
   });
 
-  it("a Special that has an offset only in a group decides the round there, a group's Attack-only offset covers both rounds of a party", () => {
-    const group = 'BLACK_ELEMENTAL,BLACK_ELEMENTAL,BLACK_ELEMENTAL,-,MAGIC_SHIELD,MAGIC_SHIELD';
-    assert.deepEqual(offset('MAGIC_SHIELD', 'Special', { formationKey: group }), {
-      offset: 23,
-      assumed: false,
-      decides: true,
-    });
-    // (alone the Shield's Special is its own 23 and decides nothing)
-    assert.deepEqual(offset('MAGIC_SHIELD', 'Special'), {
-      offset: 23,
-      assumed: false,
-      decides: false,
-    });
-    // (the Elementals' 22 and the Shields' 23 would leave the index unknown in a round of Attacks: the group's 23, both parties, first round or not)
-    for (const fastParty of [false, true])
-      for (const firstRound of [false, true])
-        assert.equal(
-          offset('BLACK_ELEMENTAL', 'Attack', { formationKey: group, fastParty, firstRound })
-            .offset,
-          23,
-        );
-  });
-
-  it("a monster's Special without an offset of its own does not decide the round", () => {
-    assert.deepEqual(offset('SORCERER', 'Special'), { offset: 23, assumed: false, decides: false });
-    assert.deepEqual(offset('SORCERER', 'Attack'), { offset: 23, assumed: false, decides: false });
-    assert.deepEqual(offset('WYVERN', 'BreathFire'), {
-      offset: 23,
-      assumed: false,
-      decides: false,
-    });
+  it("every move of a monster with an entry is the monster's: its Special as its Attack", () => {
+    assert.deepEqual(offset('SORCERER', 'Special'), { offset: 23, assumed: false });
+    assert.deepEqual(offset('SORCERER', 'Attack'), { offset: 23, assumed: false });
+    assert.deepEqual(offset('WYVERN', 'BreathFire'), { offset: 23, assumed: false });
+    assert.deepEqual(offset('NECLORD', 'Wind'), { offset: 22, assumed: false });
   });
 
   it('a basic Attack with no entry is assumed; any other move with none is unknown', () => {
     assert.deepEqual(offset('EMPIRE_CAPTAIN', 'Attack'), {
       offset: ASSUMED_ATTACK_ROUND_OFFSET,
       assumed: true,
-      decides: false,
     });
-    assert.deepEqual(offset('EMPIRE_CAPTAIN', 'Special'), {
-      offset: undefined,
-      assumed: false,
-      decides: false,
-    });
+    assert.deepEqual(offset('EMPIRE_CAPTAIN', 'Special'), { offset: undefined, assumed: false });
   });
 
-  it("a formation key drops the empty slots; an unknown formation is no group's", () => {
+  it('a formation key drops the empty slots', () => {
     assert.equal(groupKey('-,A,-,B,-'), 'A,B');
     assert.equal(groupKey('A'), 'A');
-    assert.equal(offset('SUNSHINE_KING', 'Attack', { formationKey: undefined }).offset, 23);
   });
 });
 
@@ -119,7 +66,6 @@ describe('the tables name real monsters and moves', () => {
   it('every monster key is an enemy key', () => {
     const bad = [
       ...Object.keys(ENEMY_ROUND_OFFSET),
-      ...Object.keys(MOVE_IN_GROUP_ROUND_OFFSET).map((k) => k.split('/')[0]),
       ...Object.keys(MOVE_BY_PARTY_ROUND_OFFSET).map((k) => k.split('/')[0]),
     ].filter((k) => !keyOk(k));
     assert.deepEqual(bad, []);
@@ -127,7 +73,6 @@ describe('the tables name real monsters and moves', () => {
 
   it("every move is Attack, Special or one the monster's events have", () => {
     const entries = [
-      ...Object.keys(MOVE_IN_GROUP_ROUND_OFFSET).map((k) => k.split('@')[0].split('/')),
       ...Object.keys(MOVE_BY_PARTY_ROUND_OFFSET).map((k) => k.split('/').slice(0, 2)),
     ];
     assert.deepEqual(
@@ -136,25 +81,7 @@ describe('the tables name real monsters and moves', () => {
     );
   });
 
-  it('every group key is a list of enemy keys without gaps, and every suffix is a party and round the lookup builds', () => {
-    const groups = [
-      ...Object.keys(GROUP_ROUND_OFFSET),
-      ...Object.keys(GROUP_ATTACK_ROUND_OFFSET).map((k) => k.split('/')[0]),
-      ...Object.keys(MOVE_IN_GROUP_ROUND_OFFSET).map((k) => k.split('@')[1]),
-    ];
-    for (const group of groups) {
-      assert.equal(groupKey(group), group, `${group} has a gap`);
-      assert.deepEqual(
-        group.split(',').filter((k) => !keyOk(k)),
-        [],
-        group,
-      );
-    }
-    const suffixes = Object.keys(GROUP_ATTACK_ROUND_OFFSET).map((k) => k.slice(k.indexOf('/') + 1));
-    assert.deepEqual(
-      suffixes.filter((s) => !['fast', 'slow', 'slow/first'].includes(s)),
-      [],
-    );
+  it('every suffix is a party and round the lookup builds', () => {
     const partySuffixes = Object.keys(MOVE_BY_PARTY_ROUND_OFFSET).map((k) =>
       k.split('/').slice(2).join('/'),
     );

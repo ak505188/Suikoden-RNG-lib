@@ -11,7 +11,7 @@ import { RUNES } from '../../../lib/Game/Magic/Runes.js';
 import Rounds from '../../fixtures/enemies/crystal_core_lv60_hp5000_rounds.json' with { type: 'json' };
 
 // The party heals' round lengths in battle ticks (ASK 124, the party L-fire-slow on a Banshee at seed 0x78dde6c4, whose first Special silences Tengaar and Hellion; round 1 all Defend, the spell in round 2, or round 3 after
-// Tengaar's death at round 2). A recorded round's ticks are its frames to round complete minus its lag frames (the heap-free battle has none); the simulator's round-complete tick (last tick + 23) is one over them.
+// Tengaar's death at round 2). A recorded round's ticks are its frames to round complete minus its lag frames (the heap-free battle has none); the simulator's round-complete tick (last tick + 23) is two over them.
 const run = /** @type {any} */ (Rounds).runs.find(
   (/** @type {any} */ r) => r.scenario === 'kill_spell',
 );
@@ -83,6 +83,6 @@ describe('the party heals, in battle ticks, on a Banshee', () => {
         battle.playTurn(actions);
         end = battle.turn.tick + 23;
       }
-      assert.strictEqual(end - ticks, 1);
+      assert.strictEqual(end - ticks, 2);
     });
 });

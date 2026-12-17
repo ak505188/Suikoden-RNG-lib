@@ -163,9 +163,10 @@ function playRound(battle, rng, idxOf, partyLen, round) {
   // HP changes: the log's amount is the raw roll, the fixture's delta is what the HP actually moved
   // (a hit that kills deals at most the target's HP), so take the delta from the log's hp field
   const hp = new Map(battle.combatants.map((c, i) => [c?.label, round.hpAtConfirm[i - 1]]));
-  // an entry that moves no HP (a heal on a full-HP combatant: the Slot Man's) is no HP change in the fixture
+  // an entry that moves no HP (a heal on a full-HP combatant: the Slot Man's) is no HP change in the fixture;
+  // the Crystal Core's second-form REVIVE carries its refill as the amount, and the fixture counts it as one
   const changes = entries
-    .filter((e) => e.type === LOG_TYPES.DAMAGE)
+    .filter((e) => e.type === LOG_TYPES.DAMAGE || (e.type === LOG_TYPES.REVIVE && e.amount))
     .map((e) => {
       const idx = /** @type {number} */ (idxOf.get(e.target));
       const before = /** @type {number} */ (hp.get(e.target));

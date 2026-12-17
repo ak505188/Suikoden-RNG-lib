@@ -1,5 +1,12 @@
 import Rounds from '../../fixtures/enemies/crystal_core_lv60_hp5000_rounds.json' with { type: 'json' };
 import { describeFixture, playRecordedRun } from '../../helpers/recordedRounds.js';
+import Character from '../../../lib/Game/Battle/Character.js';
+import Enemy from '../../../lib/Game/Battle/Enemy.js';
+import { EnemyParty, PlayerParty } from '../../../lib/Game/Battle/Party.js';
+import Battle, { BATTLE_STATUS } from '../../../lib/Game/Battle/Battle.js';
+import { ACTION_TYPES } from '../../../lib/Game/Battle/Actions.js';
+import { CHARACTER_KEYS, ENEMY_KEYS } from '../../../lib/Game/Keys.js';
+import RNG from '../../../lib/rng.js';
 import { describe, it } from 'node:test';
 import assert from 'node:assert';
 
@@ -43,4 +50,27 @@ describe('Crystal Core Lv60: the second form dies for good', () => {
       });
     }
   }
+});
+
+describe('Crystal Core Lv60: the second form is logged as a revive', () => {
+  it('the log says the Crystal Core is revived by its second form, keeping the refill', () => {
+    // The first death refills the core 2 ticks later (the recording, ENEMY_REVIVE_DELAY); the log must
+    // say what came back and why, with the refill's numbers. A 9000 PWR member one-shots each form
+    // (5000 HP + 90 DEF), and the core's phase-1 Attack (the member's own ATK - 90) cannot outlast
+    // 999999 HP, so the battle runs its two kills and ends.
+    const attacker = new Character(CHARACTER_KEYS.GREMIO)
+      .setLVL(60)
+      .setStats({ PWR: 9000, SKL: 200, DEF: 84, SPD: 49, MGC: 39, LUK: 66, HP: 999999 })
+      .rest();
+    const battle = new Battle({
+      party: new PlayerParty([attacker]),
+      enemies: new EnemyParty([new Enemy(ENEMY_KEYS.CRYSTAL_CORE)]),
+      rng: new RNG(1),
+      freeWillGate: 0,
+    });
+    for (let n = 0; n < 4 && battle.status === BATTLE_STATUS.IN_PROGRESS; n++)
+      battle.playTurn([{ type: ACTION_TYPES.ATTACK, target: 0 }]);
+    assert.strictEqual(battle.status, BATTLE_STATUS.WON, 'both forms died');
+    assert.match(battle.log.format(), /Crystal Core #1 is revived by its second form/);
+  });
 });

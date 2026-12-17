@@ -26,6 +26,8 @@ import { LOG_TYPES } from '../../lib/Game/Battle/ActionLog.js';
 // (ROUND_END_TOLERANCE).
 
 const TOLERANCE = 3;
+/** The most a start-to-hit gap of the sim may be shorter than the capture's: lag frames, which only make the capture longer */
+const LAG_EARLY = 5;
 /** Round ends add up the drift of every wait in the round (the sim runs 3-4 ticks long) */
 const ROUND_END_TOLERANCE = 6;
 const RNG_OFFSET = 7750;
@@ -293,8 +295,11 @@ describe('Dragon, a whole fight against a live capture', () => {
       const [capHit] = capIn(round, /^Dragon deals/);
       const [simStart] = simIn(round, (e) => e.type === LOG_TYPES.CAST && e.actor === 'Dragon #1');
       const [simHit] = simIn(round, (e) => e.type === LOG_TYPES.DAMAGE && e.actor === 'Dragon #1');
+      // the capture's frames include its lag frames (0 to 3 in each of the Dragon's moves, roundTicks.json), so the sim is
+      // level or early, never late
+      const early = capHit.tick - capStart.tick - (simHit.tick - simStart.tick);
       assert.ok(
-        Math.abs(simHit.tick - simStart.tick - (capHit.tick - capStart.tick)) <= TOLERANCE,
+        early >= 0 && early <= LAG_EARLY,
         `R${round}: sim ${simHit.tick - simStart.tick}, capture ${capHit.tick - capStart.tick}`,
       );
     }

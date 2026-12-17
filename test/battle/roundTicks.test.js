@@ -31,17 +31,10 @@ const TO_PROMPT = 23;
 
 /**
  * The groups with something still off, with their rounds right and all of them. Any other has every
- * round right. These are the exceptions left after brief 6: the ones suikoden-core's round_ticks.rs
- * keeps (its TODO.md), and the Banshee, whose handler-applied damage rolls the game makes a tick
- * before the HP changes (brief 7).
+ * round right. These are the exceptions left after brief 7: the ones suikoden-core's round_ticks.rs
+ * keeps (its TODO.md).
  */
 const OFF = [
-  // brief 7: the Banshee's Silence rolls come on the HP tick in the game, the damage rolls a tick before; the library makes
-  // them together
-  ['banshee', 0, 36],
-  // brief 7: the one-tick exception needs an enemy's damage entry, and a Dragon's Lightning that changes no HP leaves none
-  // (2 rounds)
-  ['dragon', 34, 36],
   // Viktor's special on Neclord: the game starts it on the turn roll that picks Viktor, the library (as suikoden-core) on his
   // dispatch two ticks later, so its 64 calls land a tick late in 6 rounds of 36
   ['neclord_hp7500', 30, 36],
@@ -159,35 +152,18 @@ function playRound(battle, rng) {
 const sumBy = (rolls, tick) =>
   rolls.reduce((sum, [t, calls]) => (t <= tick ? sum + calls : sum), 0);
 
-/** Whether the round's log has an enemy's damage entry on a tick. @param {LogEntry[]} log @param {Set<string>} enemyLabels @param {number} tick */
-const hasEnemyDamage = (log, enemyLabels, tick) =>
-  log.some(
-    (e) =>
-      e.type === LOG_TYPES.DAMAGE &&
-      e.tick === tick &&
-      enemyLabels.has(/** @type {string} */ (e.actor)),
-  );
-
 /**
  * Whether the played calls are the recorded ones: the same ticks with the same calls, in order.
- * One exception until brief 7 removes it: the library makes a handler-applied hit's damage rolls on
- * the tick its HP changes; the game makes them a tick before. So a played entry may be exactly one
- * tick later than the recorded one, with the same calls, only when the battle log has an enemy's
- * damage entry on the turn tick that made them (the played tick less 2).
  * @returns {string | null} null when they match, else the first difference
  * @param {[number, number][]} played
  * @param {[number, number][]} recorded
- * @param {LogEntry[]} log - the round's entries
- * @param {Set<string>} enemyLabels - the enemies' labels
  */
-function rollsMatch(played, recorded, log, enemyLabels) {
+function rollsMatch(played, recorded) {
   let i = 0;
   for (const [tick, calls] of recorded) {
     const p = played[i];
     if (!p) return `recorded ${tick}:${calls} with nothing played for it`;
     if (p[0] === tick && p[1] === calls) i += 1;
-    else if (p[0] === tick + 1 && p[1] === calls && hasEnemyDamage(log, enemyLabels, p[0] - 2))
-      i += 1;
     else return `recorded ${tick}:${calls} against played ${p[0]}:${p[1]}`;
   }
   return i === played.length
@@ -198,31 +174,19 @@ function rollsMatch(played, recorded, log, enemyLabels) {
 /**
  * The calls of a round whose move the library lumps: every tick it rolls on is one the game rolls on,
  * and the calls made by then agree on each of them, but where it makes a lump (more calls on its tick
- * than the game, which spread them before or after it: particle effects). The same calls in all, with
- * the brief 5 exception folded in as in rollsMatch: an entry one tick late, on a tick with an enemy's
- * damage entry, read on the recorded tick before (a lump there too).
+ * than the game, which spread them before or after it: particle effects). The same calls in all.
  * @returns {string | null} null when they match, else the first difference
  * @param {[number, number][]} played
  * @param {[number, number][]} recorded
- * @param {LogEntry[]} log
- * @param {Set<string>} enemyLabels
  */
-function lumpedMatch(played, recorded, log, enemyLabels) {
+function lumpedMatch(played, recorded) {
   for (const [tick, calls] of played) {
     const game = recorded.find(([t]) => t === tick);
     if (game) {
       if (calls > game[1] || sumBy(played, tick) === sumBy(recorded, tick)) continue;
       return `recorded ${game[0]}:${game[1]} against played ${tick}:${calls}`;
     }
-    // a handler's hit one tick late (brief 7), its lump included: read it on the tick before
-    const late = recorded.find(([t]) => t === tick - 1);
-    if (
-      late &&
-      hasEnemyDamage(log, enemyLabels, tick - 2) &&
-      (calls >= late[1] || sumBy(played, tick) === sumBy(recorded, tick - 1))
-    )
-      continue;
-    return `recorded ${late ? `${late[0]}:${late[1]}` : '-'} against played ${tick}:${calls}`;
+    return `recorded - against played ${tick}:${calls}`;
   }
   const playedTotal = sumBy(played, Infinity);
   const recordedTotal = sumBy(recorded, Infinity);
@@ -265,7 +229,6 @@ describe('recorded rounds, tick by tick', () => {
           (_enemy, tick) => ((-(idleClock + tick) % IDLE_PERIOD) + IDLE_PERIOD) % IDLE_PERIOD
         : undefined;
       const battle = makeBattle(case_, idleTimer);
-      const enemyLabels = new Set(battle.enemies.combatants.map((c) => c.label));
       for (const round of case_.rounds) {
         const where = `${group} party ${case_.party} seed ${case_.seed} round ${round.round}`;
         const { played, log } = playRound(battle, round.rng);
@@ -275,8 +238,8 @@ describe('recorded rounds, tick by tick', () => {
         );
         const lumped = LUMPED.includes(group);
         const diff = lumped
-          ? (turnsMatch(log, recorded) ?? lumpedMatch(played, recorded, log, enemyLabels))
-          : rollsMatch(played, recorded, log, enemyLabels);
+          ? (turnsMatch(log, recorded) ?? lumpedMatch(played, recorded))
+          : rollsMatch(played, recorded);
         // the engine's last tick to the next prompt is 23, the same for every enemy
         const off =
           battle.status === BATTLE_STATUS.IN_PROGRESS

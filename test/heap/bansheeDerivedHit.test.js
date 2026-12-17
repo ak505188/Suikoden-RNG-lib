@@ -14,7 +14,7 @@ const base = /** @type {(typeof ORACLES)[number]} */ (
 const oracle = { ...base, timed: false };
 
 describe('the Banshee Special with no recorded hit frame', () => {
-  it('hits on tick 274 and the round ends on tick 361 in a round of Defends (seed 9e3779b1)', () => {
+  it('rolls the hit on tick 273, its HP on 274, and the round ends on tick 361 in a round of Defends (seed 9e3779b1)', () => {
     const { battle, rng, round } = startOracle(oracle, '9e3779b1');
     const move = ENEMY_MOVES.BANSHEE_SPECIAL;
     const apply = move.apply;
@@ -32,7 +32,8 @@ describe('the Banshee Special with no recorded hit frame', () => {
     } finally {
       move.apply = apply;
     }
-    assert.deepEqual(hits, [274]);
+    // (apply is the handler's hit: it runs on the roll tick, the HP changes on the next)
+    assert.deepEqual(hits, [273]);
     assert.equal(battle.turn.tick, 361);
   });
 

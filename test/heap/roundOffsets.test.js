@@ -7,7 +7,6 @@ import { slowHeap } from '../helpers/heapFixtures.js';
 import { loadHeapDump } from '../helpers/heapAfterMoves.js';
 import {
   ENEMY_ROUND_OFFSET,
-  MOVE_ROUND_OFFSET,
   MOVE_IN_GROUP_ROUND_OFFSET,
   MOVE_BY_PARTY_ROUND_OFFSET,
   GROUP_ATTACK_ROUND_OFFSET,
@@ -32,24 +31,15 @@ describe('moveRoundOffset: the order of the tables', () => {
       'BLACK_ELEMENTAL,BLACK_ELEMENTAL,BLACK_ELEMENTAL,-,SUNSHINE_KING',
     ]) {
       assert.deepEqual(offset('SUNSHINE_KING', 'Attack', { formationKey: key }), {
-        offset: 22,
+        offset: 23,
         assumed: false,
         decides: true,
       });
-      assert.equal(offset('BLACK_ELEMENTAL', 'Attack', { formationKey: key }).offset, 22);
+      assert.equal(offset('BLACK_ELEMENTAL', 'Attack', { formationKey: key }).offset, 23);
     }
     // (the Sunshine King alone is 23, the Black Elemental alone 22: the group is why two parities do not meet)
     assert.equal(offset('SUNSHINE_KING', 'Attack').offset, 23);
     assert.equal(offset('BLACK_ELEMENTAL', 'Attack').offset, 22);
-  });
-
-  it("a Special with an offset of its own decides the round; the monster's Attack does not", () => {
-    assert.deepEqual(offset('CLAY_DOLL', 'Special'), { offset: 22, assumed: false, decides: true });
-    assert.deepEqual(offset('CLAY_DOLL', 'Attack'), {
-      offset: 23,
-      assumed: false,
-      decides: false,
-    });
   });
 
   it("a move by party and round beats the monster's offset: the first round, then the party's later rounds", () => {
@@ -89,7 +79,7 @@ describe('moveRoundOffset: the order of the tables', () => {
   });
 
   it("a monster's Special without an offset of its own does not decide the round", () => {
-    assert.deepEqual(offset('SORCERER', 'Special'), { offset: 20, assumed: false, decides: true });
+    assert.deepEqual(offset('SORCERER', 'Special'), { offset: 23, assumed: false, decides: false });
     assert.deepEqual(offset('SORCERER', 'Attack'), { offset: 23, assumed: false, decides: false });
     assert.deepEqual(offset('WYVERN', 'BreathFire'), {
       offset: 23,
@@ -129,7 +119,6 @@ describe('the tables name real monsters and moves', () => {
   it('every monster key is an enemy key', () => {
     const bad = [
       ...Object.keys(ENEMY_ROUND_OFFSET),
-      ...Object.keys(MOVE_ROUND_OFFSET).map((k) => k.split('/')[0]),
       ...Object.keys(MOVE_IN_GROUP_ROUND_OFFSET).map((k) => k.split('/')[0]),
       ...Object.keys(MOVE_BY_PARTY_ROUND_OFFSET).map((k) => k.split('/')[0]),
     ].filter((k) => !keyOk(k));
@@ -138,7 +127,6 @@ describe('the tables name real monsters and moves', () => {
 
   it("every move is Attack, Special or one the monster's events have", () => {
     const entries = [
-      ...Object.keys(MOVE_ROUND_OFFSET).map((k) => k.split('/')),
       ...Object.keys(MOVE_IN_GROUP_ROUND_OFFSET).map((k) => k.split('@')[0].split('/')),
       ...Object.keys(MOVE_BY_PARTY_ROUND_OFFSET).map((k) => k.split('/').slice(0, 2)),
     ];

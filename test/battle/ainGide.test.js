@@ -178,13 +178,13 @@ describe('Ain Gide in a battle', () => {
   });
 
   // Seed 0x12df7e47 reaches his turn with a Special on the first scan: 48 particle rolls and 6 damage
-  // rolls at t0 + 217 (S + 191, S = T0 + 27: the HP tick, where the library rolls them until brief 7; the game rolls
-  // at S + 190), and the next turn-order roll at t0 + 261 (S + 235)
-  it('rolls the Special 217 ticks after its AI tick and the next turn-order roll 44 later', () => {
+  // rolls at t0 + 216 (S + 190, S = T0 + 27: a handler's hit, the rolls a tick before the HP change at
+  // S + 191), and the next turn-order roll at t0 + 261 (S + 235)
+  it('rolls the Special 216 ticks after its AI tick and the next turn-order roll 44 later', () => {
     const list = rolls(begin(0x12df7e47));
     const ai = list.findIndex((r) => r.rolls === 2);
     const t0 = list[ai].tick;
-    assert.deepStrictEqual(list[ai + 1], { tick: t0 + 217, rolls: 54 });
+    assert.deepStrictEqual(list[ai + 1], { tick: t0 + 216, rolls: 54 });
     assert.deepStrictEqual(list[ai + 2], { tick: t0 + 261, rolls: 6 });
   });
 
@@ -198,9 +198,10 @@ describe('Ain Gide in a battle', () => {
     });
     // t0 is the tick after his AI tick, the Special's normal start: it starts the tick after the busy clears
     const delay = busyUntil + 1 - t0;
+    // the rolls a tick before the HP change (S + 190), as in the round above
     assert.deepStrictEqual(
       list.find((r) => r.rolls === 54),
-      { tick: t0 + 217 + delay, rolls: 54 },
+      { tick: t0 + 216 + delay, rolls: 54 },
     );
   });
 });

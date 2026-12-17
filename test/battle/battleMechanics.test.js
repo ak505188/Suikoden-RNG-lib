@@ -783,3 +783,75 @@ describe('Spell cast', () => {
     assert.throws(() => cleo.spendMP(3), /no level 4 MP/);
   });
 });
+
+describe('Handler hits', () => {
+  /**
+   * Plays one round against a Clay Doll from a fresh RNG(seed): both members Defend, so the Doll is
+   * the only combatant that rolls during its turn. Returns the Doll's log entries and the tick of
+   * every rand() call it made.
+   * @param {number} seed
+   */
+  const clayDollRound = (seed) => {
+    const battle = makeBattle(
+      [makeGremio(), makeMcDohl(68)],
+      [new Enemy(ENEMY_KEYS.CLAY_DOLL)],
+      seed,
+    );
+    assert.ok(
+      battle.beginRound([
+        { type: ACTION_TYPES.DEFEND, target: 0 },
+        { type: ACTION_TYPES.DEFEND, target: 0 },
+      ]),
+    );
+    /** @type {number[]} */
+    const rollTicks = [];
+    let count = battle.rng.count;
+    const from = battle.log.entries.length;
+    while (battle.phase !== PHASE_STATE.ROUND_OVER) {
+      battle.skipIdleTicks();
+      const tick = battle.turn.tick;
+      battle.tick();
+      if (battle.rng.count !== count) {
+        for (let n = count; n < battle.rng.count; n++) rollTicks.push(tick);
+        count = battle.rng.count;
+      }
+    }
+    const doll = battle.enemies.combatants[0].label;
+    return {
+      entries: battle.log.entries.slice(from).filter((e) => e.actor === doll),
+      rollTicks,
+    };
+  };
+
+  it('the Special rolls a tick before its HP change and logs on it; the basic Attack rolls on it', () => {
+    // The Special (a handler hit): startAfter 1, so with an idle party it starts a tick after its AI
+    // tick, and its damage 244 is the HP tick: the rolls run at start + 243, the HP and the log
+    // entries at start + 244, a tick after them.
+    const special = clayDollRound(2);
+    const cast = special.entries.find((e) => e.type === LOG_TYPES.CAST);
+    assert.ok(cast, 'seed 2: the Doll Specials on its first turn');
+    const start = cast.tick + 1;
+    assert.deepStrictEqual(
+      special.rollTicks.filter((t) => t >= start + 243 && t <= start + 244),
+      [start + 243, start + 243], // one damage roll per member, both a tick before the HP tick
+    );
+    assert.deepStrictEqual(
+      special.entries.filter((e) => e.type === LOG_TYPES.DAMAGE).map((e) => e.tick),
+      [start + 244, start + 244], // the log entries sit on the HP tick
+    );
+
+    // The basic Attack: its rolls run on its damage tick (the attack timing's damage, 54), and its
+    // log entry on the same tick — no tick between the roll and the HP change.
+    const attack = clayDollRound(14);
+    const hit = attack.entries.find((e) => e.type === LOG_TYPES.ATTACK);
+    assert.ok(hit, 'seed 14: the Doll Attacks on its first turn');
+    assert.deepStrictEqual(
+      attack.rollTicks.filter((t) => t === hit.tick + 54),
+      [hit.tick + 54], // the damage roll on the HP tick
+    );
+    assert.deepStrictEqual(
+      attack.entries.filter((e) => e.type === LOG_TYPES.DAMAGE).map((e) => e.tick),
+      [hit.tick + 54], // the roll and the log entry on the same tick
+    );
+  });
+});

@@ -207,8 +207,9 @@ describe("Neclord's Castle", () => {
 
   describe('Bats: the Poison roll 20 ticks after the hit', () => {
     /**
-     * Seed 1: Neclord's first move after the special is Bats on Flik. The hit lands at its
-     * start + 146 (the HP tick; the game rolls at + 145), the guaranteed Poison roll 20 ticks after the hit (+166).
+     * Seed 1: Neclord's first move after the special is Bats on Flik. The bite's rolls land at its
+     * start + 145, a tick before its HP change (+146), and the guaranteed Poison roll 21 ticks after
+     * them (+166, 20 after the HP tick).
      * @param {number} flikHP - Flik's HP before the hit
      */
     const batsRound = (flikHP) => {
@@ -232,10 +233,11 @@ describe("Neclord's Castle", () => {
       const { battle, flik, hit, rollTicks } = batsRound(9000);
       assert.equal(flik.outOfFight, false);
       assert.equal(flik.status[STATUS.POISON], true);
-      // the damage roll at the hit, then the Poison roll 20 ticks after it, nothing in between
+      // the damage roll a tick before the hit (the HP tick), then the Poison roll 20 ticks after the
+      // hit (21 after the damage roll), nothing in between
       assert.deepEqual(
-        rollTicks.filter((t) => t >= hit.tick && t <= hit.tick + 20),
-        [hit.tick, hit.tick + 20],
+        rollTicks.filter((t) => t >= hit.tick - 1 && t <= hit.tick + 20),
+        [hit.tick - 1, hit.tick + 20],
       );
       assert.equal(battle.rng.count, hit.rng + 1);
     });
@@ -245,10 +247,10 @@ describe("Neclord's Castle", () => {
       assert.equal(flik.HP, 0);
       assert.equal(flik.outOfFight, true);
       assert.ok(!flik.status[STATUS.POISON], 'a member Bats killed ends the round unpoisoned');
-      // the roll is still spent 20 ticks after the hit: the RNG count does not change
+      // the roll is still spent 20 ticks after the hit (21 after the damage roll): the RNG count does not change
       assert.deepEqual(
-        rollTicks.filter((t) => t >= hit.tick && t <= hit.tick + 20),
-        [hit.tick, hit.tick + 20],
+        rollTicks.filter((t) => t >= hit.tick - 1 && t <= hit.tick + 20),
+        [hit.tick - 1, hit.tick + 20],
       );
       assert.equal(battle.rng.count, hit.rng + 1);
     });

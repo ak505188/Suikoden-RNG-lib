@@ -90,7 +90,7 @@ describe("Neclord's Castle", () => {
     assert.equal(battle.enemies.combatants[0].recordStripped, true);
   });
 
-  it('strips the record 354 ticks after his turn starts', () => {
+  it('strips the record 352 ticks after his turn starts', () => {
     const battle = fight(106);
     battle.beginRound([DEFEND, DEFEND]);
     const neclord = battle.enemies.combatants[0];
@@ -102,8 +102,8 @@ describe("Neclord's Castle", () => {
       if (started < 0 && script(battle).specialStarted) started = script(battle).specialTick;
     }
     assert.ok(started >= 0 && neclord.recordStripped);
-    // the strip is queued for started + 354 and nothing earlier can flip it
-    assert.equal(strippedAt, started + 354);
+    // the strip is queued for started + 352 and nothing earlier can flip it
+    assert.equal(strippedAt, started + 352);
   });
 
   it('runs once: the record is not stripped again and the special does not repeat', () => {
@@ -205,10 +205,10 @@ describe("Neclord's Castle", () => {
     assert.ok(Math.abs(end - busyClear - 63) <= 1, `round end ${end - busyClear} after busy clear`);
   });
 
-  describe('Bats: the Poison roll 21 ticks after the hit', () => {
+  describe('Bats: the Poison roll 20 ticks after the hit', () => {
     /**
      * Seed 1: Neclord's first move after the special is Bats on Flik. The hit lands at its
-     * start + 145, the guaranteed Poison roll 21 ticks after the hit.
+     * start + 146 (the HP tick; the game rolls at + 145), the guaranteed Poison roll 20 ticks after the hit (+166).
      * @param {number} flikHP - Flik's HP before the hit
      */
     const batsRound = (flikHP) => {
@@ -232,10 +232,10 @@ describe("Neclord's Castle", () => {
       const { battle, flik, hit, rollTicks } = batsRound(9000);
       assert.equal(flik.outOfFight, false);
       assert.equal(flik.status[STATUS.POISON], true);
-      // the damage roll at the hit, then the Poison roll 21 ticks after it, nothing in between
+      // the damage roll at the hit, then the Poison roll 20 ticks after it, nothing in between
       assert.deepEqual(
-        rollTicks.filter((t) => t >= hit.tick && t <= hit.tick + 21),
-        [hit.tick, hit.tick + 21],
+        rollTicks.filter((t) => t >= hit.tick && t <= hit.tick + 20),
+        [hit.tick, hit.tick + 20],
       );
       assert.equal(battle.rng.count, hit.rng + 1);
     });
@@ -245,10 +245,10 @@ describe("Neclord's Castle", () => {
       assert.equal(flik.HP, 0);
       assert.equal(flik.outOfFight, true);
       assert.ok(!flik.status[STATUS.POISON], 'a member Bats killed ends the round unpoisoned');
-      // the roll is still spent 21 ticks after the hit: the RNG count does not change
+      // the roll is still spent 20 ticks after the hit: the RNG count does not change
       assert.deepEqual(
-        rollTicks.filter((t) => t >= hit.tick && t <= hit.tick + 21),
-        [hit.tick, hit.tick + 21],
+        rollTicks.filter((t) => t >= hit.tick && t <= hit.tick + 20),
+        [hit.tick, hit.tick + 20],
       );
       assert.equal(battle.rng.count, hit.rng + 1);
     });

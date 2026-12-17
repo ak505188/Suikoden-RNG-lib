@@ -9,9 +9,11 @@ import RNG from '../../lib/rng.js';
 import Party from '../fixtures/battle/ain_gide_proper_full_hp_party.json' with { type: 'json' };
 
 // skipIdleTicks only saves time: a round played tick by tick ends the same. Ekidonna's wait for the
-// party (held.idleMargin, ASK 141) is the case that needs care: her Special starts 3 ticks after
-// the last busy member clears (busyUntil + 1 + 2), whatever happens in between. The party is the
+// party (ASK 141) is the case that needs care: her Special starts on the first idle tick after the
+// last busy member clears (busyUntil + 1), whatever happens in between. The party is the
 // recorded groups' one (check.mjs's recorded_groups_party.json, HELLION and TENGAAR swapped).
+// (A second describe here tested her wait running an idleMargin out; it went with held.idleMargin,
+// removed in brief 6 b2 -- 102 / no margin / 79 give the same hit in every recording.)
 
 /** @typedef {import('../../lib/Game/Keys.js').EnemyKey} EnemyKey */
 /** @typedef {import('../../lib/Game/Battle/Actions.js').Round} Round */
@@ -79,38 +81,5 @@ describe('skipIdleTicks only saves time', () => {
         }
       }
     }
-  });
-});
-
-describe("Ekidonna's wait", () => {
-  it('runs its margin out when a member dies on the tick they clear', () => {
-    let waits = 0;
-    let deaths = 0;
-    for (let seed = 1; seed <= 600; seed++) {
-      // Members at 60 HP die to the Guards as their busy clears, which must not cut her wait short
-      const b = battle(GUARDS_AND_EKIDONNA, seed * 7919, 60);
-      b.beginRound(defend());
-      /** @type {{ busyUntil: number, slot: number } | undefined} */
-      let last; // the last tick a member was busy while she waited, and who it was
-      while (b.phase !== PHASE_STATE.ROUND_OVER) {
-        const tick = b.turn.tick;
-        const waiting = b.turn.hold?.pending && b.turn.hold.pending.from <= tick;
-        if (waiting)
-          for (const [slot, c] of b.party.combatants.entries())
-            if (!c.outOfFight && c.busyUntil >= tick && (!last || c.busyUntil > last.busyUntil))
-              last = { busyUntil: c.busyUntil, slot };
-        b.tick();
-        if (waiting && !b.turn.hold?.pending && last) {
-          // her Special starts 3 ticks after the last busy tick (busyUntil + 1 + idleMargin 2)
-          assert.strictEqual(tick, last.busyUntil + 3, `seed ${seed * 7919}`);
-          waits++;
-          if (b.party.combatants[last.slot].knockedOut) deaths++;
-          last = undefined;
-        }
-        b.skipIdleTicks();
-      }
-    }
-    // the death is what the margin rule is for: without one the test would prove nothing
-    assert.ok(waits > deaths && deaths > 0, `${waits} waits, ${deaths} deaths`);
   });
 });

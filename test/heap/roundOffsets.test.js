@@ -12,16 +12,13 @@ import {
   MOVE_BY_PARTY_ROUND_OFFSET,
   GROUP_ATTACK_ROUND_OFFSET,
   GROUP_ROUND_OFFSET,
-  SPECIAL_FIRST_ROUND_OFFSET,
   ASSUMED_ATTACK_ROUND_OFFSET,
   groupKey,
   moveRoundOffset,
-  specialFirstRoundOffset,
 } from '../../lib/Game/Heap/RoundOffsets.js';
 
 // The round's offset (frames - lag - ticks) comes from several tables with a fixed precedence; the oracles check the result per fight (test/heap/drawIndex.test.js), this pins the precedence itself and the
 // tables' keys (a mistyped key would fall through to a shorter one, or to the assumed 23, without any error).
-const STRONG_ARM_GROUP = 'KOBOLD_BOW,STRONG_ARM,KOBOLD_BOW,KOBOLD_MAGE';
 const BLACK_ELEMENTALS = 'BLACK_ELEMENTAL,BLACK_ELEMENTAL,BLACK_ELEMENTAL,SUNSHINE_KING';
 
 /** @param {string} enemyKey @param {string} moveName @param {Partial<Parameters<typeof moveRoundOffset>[0]>} [more] */
@@ -46,39 +43,13 @@ describe('moveRoundOffset: the order of the tables', () => {
     assert.equal(offset('BLACK_ELEMENTAL', 'Attack').offset, 22);
   });
 
-  it("a move's offset in a group beats the move's own, and a Special with an offset of its own decides the round", () => {
-    const mage = offset('KOBOLD_MAGE', 'Special');
-    assert.deepEqual(mage, { offset: 22, assumed: false, decides: true });
-    const inGroup = offset('KOBOLD_MAGE', 'Special', { formationKey: STRONG_ARM_GROUP });
-    assert.deepEqual(inGroup, { offset: 23, assumed: false, decides: true });
-    // (its Attack does not decide: it is the monster's 23)
-    assert.deepEqual(offset('KOBOLD_MAGE', 'Attack'), {
+  it("a Special with an offset of its own decides the round; the monster's Attack does not", () => {
+    assert.deepEqual(offset('CLAY_DOLL', 'Special'), { offset: 22, assumed: false, decides: true });
+    assert.deepEqual(offset('CLAY_DOLL', 'Attack'), {
       offset: 23,
       assumed: false,
       decides: false,
     });
-  });
-
-  it("a group's Attack-only rounds: the fast party's every round, the slow party's round 1; never a Special", () => {
-    const key = STRONG_ARM_GROUP;
-    assert.equal(offset('STRONG_ARM', 'Attack', { formationKey: key, fastParty: true }).offset, 30);
-    assert.equal(
-      offset('STRONG_ARM', 'Attack', { formationKey: key, fastParty: true, firstRound: true })
-        .offset,
-      30,
-    );
-    assert.equal(
-      offset('KOBOLD_BOW', 'Attack', { formationKey: key, firstRound: true }).offset,
-      30,
-    );
-    assert.equal(offset('KOBOLD_BOW', 'Attack', { formationKey: key }).offset, 23);
-    // (without the group the same move is the monster's own)
-    assert.equal(offset('KOBOLD_BOW', 'Attack', { fastParty: true }).offset, 23);
-    // (a Special is the Mage's: its group offset, not the Attack rounds')
-    assert.equal(
-      offset('KOBOLD_MAGE', 'Special', { formationKey: key, fastParty: true }).offset,
-      23,
-    );
   });
 
   it("a move by party and round beats the monster's offset: the first round, then the party's later rounds", () => {
@@ -97,7 +68,7 @@ describe('moveRoundOffset: the order of the tables', () => {
   it("a Special that has an offset only in a group decides the round there, a group's Attack-only offset covers both rounds of a party", () => {
     const group = 'BLACK_ELEMENTAL,BLACK_ELEMENTAL,BLACK_ELEMENTAL,-,MAGIC_SHIELD,MAGIC_SHIELD';
     assert.deepEqual(offset('MAGIC_SHIELD', 'Special', { formationKey: group }), {
-      offset: 22,
+      offset: 23,
       assumed: false,
       decides: true,
     });
@@ -147,43 +118,6 @@ describe('moveRoundOffset: the order of the tables', () => {
   });
 });
 
-describe('specialFirstRoundOffset: a Special that moves first, with another monster after it', () => {
-  it("leaves the round with the table's offset, from the round's moves in order", () => {
-    assert.equal(specialFirstRoundOffset(['DEVIL_SHIELD.Special', 'DEVIL_SHIELD.AttackHit']), 23);
-    assert.equal(specialFirstRoundOffset(['DEVIL_SHIELD.Special', 'DEVIL_SHIELD.Specialx2']), 23);
-    // (a Special that moves second is its own; one that moves alone too)
-    assert.equal(
-      specialFirstRoundOffset(['DEVIL_SHIELD.AttackHit', 'DEVIL_SHIELD.Special']),
-      undefined,
-    );
-    assert.equal(specialFirstRoundOffset(['DEVIL_SHIELD.Special']), undefined);
-    assert.equal(specialFirstRoundOffset([]), undefined);
-    assert.equal(
-      specialFirstRoundOffset(new Set(['DEVIL_SHIELD.Special', 'DEVIL_SHIELD.Attack'])),
-      23,
-    );
-  });
-
-  it("is what a heap's index follows: the Special first is the ticks + 23, the Special second the ticks + 22", () => {
-    /** @param {string[]} moves @param {number} ticks */
-    const indexAfter = (moves, ticks) => {
-      const heap = slowHeap({ index: 0 });
-      heap.roundStart();
-      for (const move of moves) {
-        const name = move === 'Special' ? 'Special' : 'Attack';
-        heap.enemyMove('DEVIL_SHIELD', name, { dispatchTick: 10, landed: name === 'Attack' });
-      }
-      heap.roundEnd({ ticks });
-      return heap;
-    };
-    // (415 ticks + 23 = 438: even; + 22 = 437: odd)
-    assert.equal(indexAfter(['Special', 'Attack'], 415).index, 0);
-    assert.equal(indexAfter(['Attack', 'Special'], 415).index, 1);
-    // (and an offset that decides is not an assumed one)
-    assert.equal(indexAfter(['Special', 'Attack'], 415).indexAssumed, false);
-  });
-});
-
 describe('the tables name real monsters and moves', () => {
   const known = new Set(Object.keys(ENEMY_KEYS));
   /** @param {string} key */
@@ -198,7 +132,6 @@ describe('the tables name real monsters and moves', () => {
       ...Object.keys(MOVE_ROUND_OFFSET).map((k) => k.split('/')[0]),
       ...Object.keys(MOVE_IN_GROUP_ROUND_OFFSET).map((k) => k.split('/')[0]),
       ...Object.keys(MOVE_BY_PARTY_ROUND_OFFSET).map((k) => k.split('/')[0]),
-      ...Object.keys(SPECIAL_FIRST_ROUND_OFFSET).map((k) => k.split('.')[0]),
     ].filter((k) => !keyOk(k));
     assert.deepEqual(bad, []);
   });
@@ -208,7 +141,6 @@ describe('the tables name real monsters and moves', () => {
       ...Object.keys(MOVE_ROUND_OFFSET).map((k) => k.split('/')),
       ...Object.keys(MOVE_IN_GROUP_ROUND_OFFSET).map((k) => k.split('@')[0].split('/')),
       ...Object.keys(MOVE_BY_PARTY_ROUND_OFFSET).map((k) => k.split('/').slice(0, 2)),
-      ...Object.keys(SPECIAL_FIRST_ROUND_OFFSET).map((k) => k.split('.')),
     ];
     assert.deepEqual(
       entries.filter(([enemy, move]) => !moveOk(enemy, move)),

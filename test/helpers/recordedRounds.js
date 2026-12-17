@@ -7,6 +7,7 @@ import { ENEMY_KEYS } from '../../lib/Game/Keys.js';
 import { STATUS } from '../../lib/Game/Constants.js';
 import RNG from '../../lib/rng.js';
 import { describe, it } from 'node:test';
+import { lumpedMatch, rollsMatch } from './rolls.js';
 import assert from 'node:assert';
 
 /**
@@ -66,6 +67,18 @@ const rawAfter = (/** @type {number} */ from, /** @type {number} */ calls) =>
 /** The fixture's move label as the log's cast detail reads: the path's "(clone)" note and spaces dropped */
 const moveName = (/** @type {string} */ move) => move.replace(/ \(clone\)$/, '').replace(' ', '');
 
+/** The enemies whose moves make their particle rolls (or a move roll) at once, where the game spreads them: their fights' calls by
+ * frame are compared as `lumpedMatch` does (suikoden-core's enemy_rounds.rs `LUMPED`) */
+const LUMPED = new Set([
+  'AIN_GIDE',
+  'CRYSTAL_CORE',
+  'HELL_UNICORN',
+  'MAGUS',
+  'NIGHTMARE',
+  'SLOT_MAN',
+  'SORCERER',
+]);
+
 /** frame -> rand() calls, from a round's rand_timeline */
 const timeline = (/** @type {string} */ text) =>
   Object.fromEntries(
@@ -101,6 +114,25 @@ function playRound(battle, rng, idxOf, partyLen, round) {
   });
   const from = battle.log.entries.length;
   const startCount = rng.count; // the log's rng counts are cumulative over the battle
+  // each tick's rand() calls, as [frame, calls]; the calls before the first tick (the round's start) are on the
+  // frame before it
+  /** @type {[number, number][]} */
+  const played = [];
+  let count = rng.count;
+  const tick = battle.tick.bind(battle);
+  battle.tick = () => {
+    if (rng.count !== count) {
+      played.push([(played.length ? battle.turn.tick : -1) + CLOCK, rng.count - count]);
+      count = rng.count;
+    }
+    const t = battle.turn.tick;
+    const out = tick();
+    if (rng.count !== count) {
+      played.push([t + CLOCK, rng.count - count]);
+      count = rng.count;
+    }
+    return out;
+  };
   battle.playTurn(
     battle.party.combatants.map((_, i) => {
       const [type, slot, target] = (round.partyActions?.[i] ?? '1.0.0').split('.').map(Number);
@@ -112,6 +144,7 @@ function playRound(battle, rng, idxOf, partyLen, round) {
       return { type: ACTION_TYPES.DEFEND };
     }),
   );
+  delete (/** @type {any} */ (battle).tick);
   const entries = battle.log.entries.slice(from);
 
   const roundEnd = /** @type {number} | undefined */ (
@@ -215,6 +248,16 @@ function playRound(battle, rng, idxOf, partyLen, round) {
         ? []
         : counters,
     expectedCounters: round.counters.map((c) => [c[0], c[1], c[2]]),
+    // each frame's rand() calls: lumped where the fight's moves make their particle rolls at once; none in a round where
+    // a member casts (its randTimeline isn't the game's whole call list, and a spell's particles are lumped on its hit)
+    rolls: round.partyActions?.some((a) => a.startsWith('2.'))
+      ? null
+      : (battle.enemies.combatants.some((e) => LUMPED.has(e.key)) ? lumpedMatch : rollsMatch)(
+          played,
+          Object.entries(calls)
+            .map(([f, n]) => /** @type {[number, number]} */ ([Number(f), n]))
+            .sort((a, b) => a[0] - b[0]),
+        ),
     rngEnd: rng.raw,
     expectedRngEnd: round.rngAtRoundEnd,
     frames: roundEnd === undefined ? null : roundEnd + CLOCK + 19,
@@ -281,7 +324,7 @@ export function playRecordedRun(run, { ownResolves = false } = {}) {
       castBurst: () => (castBurst === undefined ? undefined : castBurst - CLOCK),
       timingEvents: () => {
         const e = timingEvents.shift();
-        return e && { burst: e[2] === null ? undefined : e[2] - CLOCK - 1, hit: e[3] - CLOCK };
+        return e && { burst: e[2] === null ? undefined : e[2] - CLOCK, hit: e[3] - CLOCK };
       },
     });
     const idxOf = new Map(battle.combatants.map((c, i) => [c?.label, i]));
@@ -334,6 +377,7 @@ export function describeFixture(data, title, options = {}) {
               r.expectedCounters,
               'counter-attacks: frame, attacker, retaliator',
             );
+            assert.strictEqual(r.rolls ?? null, null, `rand() calls by frame: ${r.rolls}`);
             assert.strictEqual(r.rngEnd, r.expectedRngEnd, 'RNG at the round end');
             // the victory wait after a round that ends the battle isn't modelled
             if (!r.expectedEnded) assert.strictEqual(r.frames, r.expectedFrames, 'round length');

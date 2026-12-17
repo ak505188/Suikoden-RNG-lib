@@ -113,13 +113,14 @@ describe('Queen Ant (Mt. Seifu) turn timing', () => {
     return found;
   };
 
-  it('AoE Earth: all damage rolls on one tick, A + 175 after the wind-up starts, 57 + 175 with an idle party', () => {
+  it('AoE Earth: all damage rolls on one tick, A + 175 after the wind-up starts, 58 + 175 with an idle party', () => {
     for (const b of seeds(true)) {
       const cast = b.log.ofType(LOG_TYPES.CAST)[0];
       const hits = b.log.ofType(LOG_TYPES.DAMAGE);
       assert.strictEqual(hits.length, 2);
       assert.strictEqual(hits[0].tick, hits[1].tick);
-      assert.strictEqual(hits[0].tick - cast.tick, 57 + 175);
+      // (the wait starts the tick after the AI's: A = 58 with nobody busy, the decompile's "58 = idle at once")
+      assert.strictEqual(hits[0].tick - cast.tick, 1 + 57 + 175);
     }
   });
 

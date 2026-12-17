@@ -22,14 +22,12 @@ import { LOG_TYPES } from '../../lib/Game/Battle/ActionLog.js';
 //
 // RNG, damage and HP match the sim everywhere. Falcon Rune and the Dragon's moves wait for the
 // party to be idle (Falcon: until the previous attack's busy clears; the Dragon: e.g. Valeria's
-// Falcon busy), which explains the old +110 / +25 tick gaps. Round ends run 3-4 ticks long
-// (ROUND_END_TOLERANCE).
+// Falcon busy), which explains the old +110 / +25 tick gaps. Round ends are level or early, by at
+// most the capture's lag frames (LAG_EARLY: they are 1 to 5 early).
 
 const TOLERANCE = 3;
 /** The most a start-to-hit gap of the sim may be shorter than the capture's: lag frames, which only make the capture longer */
 const LAG_EARLY = 5;
-/** Round ends add up the drift of every wait in the round (the sim runs 3-4 ticks long) */
-const ROUND_END_TOLERANCE = 6;
 const RNG_OFFSET = 7750;
 /** The capture's names for the sim's */
 const NAMES = { Hero: 'McDohl', Dragon: 'Dragon #1' };
@@ -309,7 +307,7 @@ describe('Dragon, a whole fight against a live capture', () => {
     for (const cap of capture.filter((c) => /Round \d ends/.test(c.text))) {
       const [sim] = simIn(cap.round, (e) => e.type === LOG_TYPES.ROUND_END);
       assert.ok(
-        Math.abs(sim.tick - cap.tick) <= ROUND_END_TOLERANCE,
+        cap.tick - sim.tick >= 0 && cap.tick - sim.tick <= LAG_EARLY,
         `round ${cap.round}: sim t${sim.tick}, capture t${cap.tick}`,
       );
     }

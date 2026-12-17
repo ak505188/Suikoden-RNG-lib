@@ -11,6 +11,7 @@ import NeclordScript from '../../lib/Game/Battle/Scripts/Neclord.js';
 import QueenAntScript from '../../lib/Game/Battle/Scripts/QueenAnt.js';
 import RoundTicks from '../fixtures/battle/roundTicks.json' with { type: 'json' };
 import Party from '../fixtures/battle/recorded_groups_party.json' with { type: 'json' };
+import { lumpedMatch, rollsMatch, sumBy } from '../helpers/rolls.js';
 
 /** @typedef {import('../../lib/Game/Keys.js').EnemyKey} EnemyKey */
 /** @typedef {import('../../lib/Game/Battle/Actions.js').Round} Round */
@@ -146,53 +147,6 @@ function playRound(battle, rng) {
   }
   battle.endRound();
   return { played, log: battle.log.entries.slice(from) };
-}
-
-/** The calls made by a tick, in all. @param {[number, number][]} rolls @param {number} tick */
-const sumBy = (rolls, tick) =>
-  rolls.reduce((sum, [t, calls]) => (t <= tick ? sum + calls : sum), 0);
-
-/**
- * Whether the played calls are the recorded ones: the same ticks with the same calls, in order.
- * @returns {string | null} null when they match, else the first difference
- * @param {[number, number][]} played
- * @param {[number, number][]} recorded
- */
-function rollsMatch(played, recorded) {
-  let i = 0;
-  for (const [tick, calls] of recorded) {
-    const p = played[i];
-    if (!p) return `recorded ${tick}:${calls} with nothing played for it`;
-    if (p[0] === tick && p[1] === calls) i += 1;
-    else return `recorded ${tick}:${calls} against played ${p[0]}:${p[1]}`;
-  }
-  return i === played.length
-    ? null
-    : `the played calls run on past the recording, from ${played[i][0]}:${played[i][1]}`;
-}
-
-/**
- * The calls of a round whose move the library lumps: every tick it rolls on is one the game rolls on,
- * and the calls made by then agree on each of them, but where it makes a lump (more calls on its tick
- * than the game, which spread them before or after it: particle effects). The same calls in all.
- * @returns {string | null} null when they match, else the first difference
- * @param {[number, number][]} played
- * @param {[number, number][]} recorded
- */
-function lumpedMatch(played, recorded) {
-  for (const [tick, calls] of played) {
-    const game = recorded.find(([t]) => t === tick);
-    if (game) {
-      if (calls > game[1] || sumBy(played, tick) === sumBy(recorded, tick)) continue;
-      return `recorded ${game[0]}:${game[1]} against played ${tick}:${calls}`;
-    }
-    return `recorded - against played ${tick}:${calls}`;
-  }
-  const playedTotal = sumBy(played, Infinity);
-  const recordedTotal = sumBy(recorded, Infinity);
-  return playedTotal === recordedTotal
-    ? null
-    : `recorded ${recordedTotal} calls in all against played ${playedTotal}`;
 }
 
 /**
